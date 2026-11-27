@@ -364,7 +364,7 @@ function animateCount(el) {
   const FILMS = {
     cs: { src: "assets/video/cs-planning-v3.mp4", poster: "assets/video/cs-planning-v3-poster.jpg", naam: "CS Planning" },
     rc: { src: "assets/video/reformed-nl-v3.mp4", poster: "assets/video/reformed-nl-v3-poster.jpg", naam: "Reformed Collective" },
-    via: { src: "assets/video/via-nl-v1.mp4", poster: "assets/video/via-nl-v1-poster.jpg", naam: "VIA Vastgoed" },
+    via: { src: "assets/video/via-nl-v2.mp4", poster: "assets/video/via-nl-v2-poster.jpg", naam: "VIA Vastgoed" },
   };
   function kiesFilm(knop) {
     const f = FILMS[knop.dataset.appfilm] || FILMS.cs, bronEl = video.querySelector("source");
