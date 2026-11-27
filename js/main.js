@@ -364,10 +364,11 @@ function animateCount(el) {
   const FILMS = {
     cs: { src: "assets/video/cs-planning-v3.mp4", poster: "assets/video/cs-planning-v3-poster.jpg", naam: "CS Planning" },
     rc: { src: "assets/video/reformed-nl-v3.mp4", poster: "assets/video/reformed-nl-v3-poster.jpg", naam: "Reformed Collective" },
-    via: { src: "assets/video/via-nl-v2.mp4", poster: "assets/video/via-nl-v2-poster.jpg", naam: "VIA Vastgoed" },
+    via: { src: "assets/video/via-nl-v3.mp4", poster: "assets/video/via-nl-v3-poster.jpg", naam: "VIA Vastgoed", morph: false },   /* begint met een hook, niet op het icoon */
   };
+  let film = FILMS.cs;
   function kiesFilm(knop) {
-    const f = FILMS[knop.dataset.appfilm] || FILMS.cs, bronEl = video.querySelector("source");
+    const f = FILMS[knop.dataset.appfilm] || FILMS.cs, bronEl = video.querySelector("source"); film = f;
     if (bronEl.getAttribute("src") === f.src) return;
     bronEl.setAttribute("src", f.src); video.poster = f.poster;
     dialog.style.setProperty("--appfilm-poster", `url(/${f.poster})`); dialog.setAttribute("aria-label", "Film: de app " + f.naam);
@@ -396,6 +397,9 @@ function animateCount(el) {
     speel();   /* direct in de klik, anders weigert Safari het geluid */
     requestAnimationFrame(() => dialog.classList.add("is-open"));
     if (stil || !doos.animate) return;
+    if (film.morph === false) {   /* film zonder icoon in het eerste beeld: het venster zoomt zacht open */
+      bezig = true; const z = doos.animate([{ opacity: 0, transform: "scale(0.92)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: VERLOOP, fill: "both" });
+      z.onfinish = () => { z.cancel(); bezig = false; }; return; }
     bezig = true; bron.style.visibility = "hidden";
     const { van, naar } = standen();
     const a = doos.animate([van, naar], { duration: DUUR, easing: VERLOOP, fill: "both" });
@@ -407,6 +411,7 @@ function animateCount(el) {
     dialog.classList.add("is-poster");   /* het eerste beeld (het icoon) erover, zodat de film terugkrimpt tot het icoon */
     const klaar = () => { if (bron) bron.style.visibility = ""; dialog.close(); dialog.classList.remove("is-poster"); bezig = false; video.currentTime = 0; balk.style.width = "0"; };
     if (stil || !doos.animate || !bron || !document.body.contains(bron)) return klaar();
+    if (film.morph === false) { dialog.classList.remove("is-poster"); bezig = true; const z = doos.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.94)" }], { duration: 240, easing: "ease-in", fill: "both" }); z.onfinish = () => { klaar(); z.cancel(); }; return; }
     bezig = true;
     const { van, naar } = standen();
     const a = doos.animate([naar, van], { duration: DUUR - 60, delay: 110, easing: "cubic-bezier(0.5, 0, 0.3, 1)", fill: "both" });
