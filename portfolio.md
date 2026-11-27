@@ -176,7 +176,7 @@ Inmobalia Google Search Console
 
 Reformer-pilatesstudio · Beverwijk · [reformedcollective.nl](https://reformedcollective.nl)
 
-**Reformed Collective** Bekijk de app in 19 seconden
+**Reformed Collective** Bekijk de app in 26 seconden
 
 De uitdaging
 

@@ -122,7 +122,7 @@ Leden boeken en annuleren lessen, kopen credits of een abonnement en zien hun pl
 
 [App Store](https://apps.apple.com/nl/app/reformed-collective/id6790157228)
 
-Bekijk de app in 19 seconden
+Bekijk de app in 26 seconden
 
 Wat klanten zeggen
 
