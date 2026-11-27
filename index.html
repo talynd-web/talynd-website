@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap"></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=449ccc96">
+  <link rel="stylesheet" href="css/styles.css?v=f2122dab">
   <style>
     /* ---- WAT WIJ BOUWEN (cambio-style split: intro + feature grid) ---- */
     .build__intro h2 { font-weight: 400; color: var(--black); margin-bottom: 18px; }
@@ -126,32 +126,34 @@
     .apps-head .section-head { max-width: 620px; }
     .apps-head .section-head h2 { font-weight: 400; margin-bottom: 0; }
     .apps-head .link-arrow { flex: 0 0 auto; margin-bottom: 6px; }
-    .apps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .appcard { position: relative; display: block; background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-section); padding: 36px 36px 40px; min-height: 352px; overflow: hidden; transition: transform 0.22s ease, box-shadow 0.22s ease; }
+    .apps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .appcard { position: relative; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--gray-2); border-radius: var(--radius-section); padding: 30px 28px 0; overflow: hidden; transition: transform 0.22s ease, box-shadow 0.22s ease; }
     .appcard:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(4,14,31,0.1); }
-    .appcard__main { position: relative; z-index: 1; max-width: calc(100% - 210px); display: flex; flex-direction: column; gap: 16px; }
+    .appcard__main { position: relative; z-index: 1; flex: 1 1 auto; display: flex; flex-direction: column; gap: 14px; }
     .appcard__id { display: flex; align-items: center; gap: 16px; }
     .appcard__icon { width: 72px; height: 72px; border-radius: 18px; flex: 0 0 72px; display: block; box-shadow: 0 10px 22px -10px rgba(4,14,31,0.35), 0 0 0 1px rgba(4,14,31,0.06); }
     .appcard__name { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--black); letter-spacing: -0.01em; }
     .appcard__sub { font-size: 13px; color: var(--gray-5); margin-top: 4px; }
     .appcard__text { font-size: 15px; line-height: 1.6; color: var(--gray-6); }
-    .appcard__stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .appcard__stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 4px; }
     .appcard__case { margin-top: 2px; font-size: 14px; }
-    .appcard__phone { position: absolute; right: 36px; bottom: -118px; width: 176px; aspect-ratio: 359 / 782; background: #141212; border-radius: 30px; padding: 6px; box-shadow: 0 26px 56px -20px rgba(4,14,31,0.45), inset 0 0 0 2px rgba(255,255,255,0.06); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1); }
-    .appcard:hover .appcard__phone { transform: translateY(-14px); }
+    .appcard__phone { position: relative; flex: 0 0 auto; width: 184px; aspect-ratio: 359 / 782; margin: 26px auto -212px; background: #141212; border-radius: 30px; padding: 6px; box-shadow: 0 26px 56px -20px rgba(4,14,31,0.45), inset 0 0 0 2px rgba(255,255,255,0.06); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1); }
+    .appcard:hover .appcard__phone { transform: translateY(-12px); }
     .appcard__screen { width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: #000; }
     .appcard__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .appcard--film .appcard__phone { cursor: pointer; }
     @media (max-width: 1100px) {
-      .apps-grid { grid-template-columns: 1fr; }
-      .appcard { min-height: 320px; }
-      .appcard__phone { right: 40px; }
+      .apps-grid { display: flex; gap: 14px; overflow-x: auto; margin: 0 calc(-1 * var(--pad-x)); padding: 4px var(--pad-x) 10px; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad-x); scrollbar-width: none; }
+      .apps-grid::-webkit-scrollbar { display: none; }
+      .appcard { flex: 0 0 min(80%, 360px); scroll-snap-align: start; }
+      .appcard.fade-in-up { opacity: 1; transform: none; transition: none; }
+      .appcard:hover { transform: none; box-shadow: none; }
+      .appcard:hover .appcard__phone { transform: none; }
     }
     @media (max-width: 760px) {
-      .apps-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 28px; }
-      .appcard { padding: 28px 24px 0; min-height: 0; }
-      .appcard__main { max-width: none; }
-      .appcard__phone { position: relative; right: auto; bottom: auto; width: 168px; margin: 28px auto -132px; }
-      .appcard:hover .appcard__phone { transform: none; }
+      .apps-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+      .appcard { padding: 26px 22px 0; }
+      .appcard__phone { width: 168px; margin-bottom: -196px; }
     }
 
     /* ---- DPROC (exact copy from diensten) ---- */
@@ -330,6 +332,18 @@
     <video class="reel__video" id="reelVideo" controls playsinline preload="none" poster="assets/video/butler-poster.jpg" width="720" height="1280">
       <source src="assets/video/butler.mp4" type="video/mp4">
     </video>
+  </dialog>
+
+  <!-- Film van een app: opent uit het icoon -->
+  <dialog class="appfilm" id="appFilm" aria-label="Film: de app CS Planning" style="--appfilm-poster: url(/assets/video/cs-planning-poster.jpg)">
+    <div class="appfilm__doos">
+      <video class="appfilm__video" playsinline preload="none" poster="assets/video/cs-planning-poster.jpg" width="720" height="1280">
+        <source src="assets/video/cs-planning.mp4" type="video/mp4">
+      </video>
+      <span class="appfilm__balk" aria-hidden="true"><i></i></span>
+      <button class="appfilm__geluid" type="button" aria-label="Geluid uit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4z" fill="currentColor" stroke="none"/><path class="golf" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="kruis" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    </div>
+    <button class="appfilm__sluit" type="button" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
   </dialog>
 
   <!-- ============ SERVICES (pale teal panel) ============ -->
@@ -592,7 +606,27 @@
         </a>
       </div>
       <div class="apps-grid">
-        <article class="appcard fade-in-up">
+        <article class="appcard appcard--film fade-in-up">
+          <div class="appcard__main">
+            <div class="appcard__id">
+              <button class="appfilm-icoon" type="button" data-appfilm aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van CS Planning, 33 seconden">
+                <img class="appcard__icon" src="assets/app-icon-cs-planning.png" alt="" width="72" height="72" data-appfilm-icoon />
+                <span class="appfilm-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg></span>
+              </button>
+              <div>
+                <h3 class="appcard__name">CS Planning</h3>
+                <p class="appcard__sub">Personeelsplanning, iOS</p>
+              </div>
+            </div>
+            <p class="appcard__text">Medewerkers zien hun diensten, melden zich aan voor een open dienst en dienen hun uren in. De planner plant in en keurt goed, voor twee teams in dezelfde app.</p>
+            <div class="appcard__stores">
+              <a class="store-btn" href="https://apps.apple.com/nl/app/cs-planning/id6831925043" target="_blank" rel="noopener" aria-label="CS Planning in de App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>App Store</span></a>
+            </div>
+            <button class="appfilm-link appcard__case" type="button" data-appfilm aria-haspopup="dialog" aria-controls="appFilm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg>Bekijk de app in 33 seconden</button>
+          </div>
+          <div class="appcard__phone" data-appfilm aria-hidden="true"><div class="appcard__screen"><img src="assets/app-cs-planning-diensten.webp" alt="" loading="lazy" width="786" height="1704" /></div></div>
+        </article>
+        <article class="appcard fade-in-up" data-delay="1">
           <div class="appcard__main">
             <div class="appcard__id">
               <img class="appcard__icon" src="assets/app-icon-via.png" alt="App-icoon VIA Vastgoed" width="72" height="72" />
@@ -612,7 +646,7 @@
           </div>
           <div class="appcard__phone" aria-hidden="true"><div class="appcard__screen"><img src="assets/via-app-1-v2.webp" alt="" loading="lazy" /></div></div>
         </article>
-        <article class="appcard fade-in-up" data-delay="1">
+        <article class="appcard fade-in-up" data-delay="2">
           <div class="appcard__main">
             <div class="appcard__id">
               <img class="appcard__icon" src="assets/app-icon-rc.png" alt="App-icoon Reformed Collective" width="72" height="72" />
@@ -778,7 +812,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=97c5c99e"></script>
+  <script src="js/main.js?v=5d1c1369"></script>
   <script>
     /* ---------- How panes show/hide ---------- */
     (function () {

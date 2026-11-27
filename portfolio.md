@@ -206,6 +206,8 @@ Mollie App Store
 
 Schoonmaakbedrijf · Rotterdam · [cs-cleaningservice.nl](https://cs-cleaningservice.nl/)
 
+**CS Planning** Bekijk de app in 33 seconden
+
 De uitdaging
 
 CS Cleaning maakt kantoren, bedrijfspanden, hotels en evenementen schoon, en dat werk moest ook online zichtbaar zijn. De nieuwe site moest net zo verzorgd ogen als het werk zelf en van een bezoeker snel een offerteaanvraag maken.

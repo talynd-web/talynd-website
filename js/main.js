@@ -347,3 +347,70 @@ function animateCount(el) {
     kijker.disconnect();
   }, { threshold: 0.25 }).observe(vak);
 })();
+
+/* ---------- App-film: het icoon waarop je klikt groeit uit tot de film (27-11) ---------- */
+(function () {
+  const dialog = document.getElementById("appFilm");
+  const knoppen = document.querySelectorAll("[data-appfilm]");
+  if (!dialog || !knoppen.length) return;
+  const doos = dialog.querySelector(".appfilm__doos"), video = dialog.querySelector("video");
+  const balk = dialog.querySelector(".appfilm__balk i"), geluid = dialog.querySelector(".appfilm__geluid"), sluit = dialog.querySelector(".appfilm__sluit");
+  const stil = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Waar het icoon in het eerste beeld van de film staat, als deel van het beeld (1080 x 1920) */
+  const ICOON = { x: 390 / 1080, y: 760 / 1920, b: 300 / 1080, h: 300 / 1920, r: 67 / 300 };
+  const DUUR = 460, VERLOOP = "cubic-bezier(0.22, 0.9, 0.24, 1)";
+  let bron = null, bezig = false;
+
+  /* De film staat klaar in het midden. Voor de beweging leggen we het icoon in de film precies op het icoon van de pagina. */
+  function standen() {
+    const f = doos.getBoundingClientRect(), i = bron.getBoundingClientRect();
+    const s = i.width / (f.width * ICOON.b);
+    const tx = i.left - f.left - f.width * ICOON.x * s, ty = i.top - f.top - f.height * ICOON.y * s;
+    const rIcoon = f.width * ICOON.b * ICOON.r;
+    const dicht = `inset(${f.height * ICOON.y}px ${f.width * (1 - ICOON.x - ICOON.b)}px ${f.height * (1 - ICOON.y - ICOON.h)}px ${f.width * ICOON.x}px round ${rIcoon}px)`;
+    const open = `inset(0px 0px 0px 0px round ${parseFloat(getComputedStyle(doos).borderRadius) || 24}px)`;
+    return { van: { transform: `translate(${tx}px, ${ty}px) scale(${s})`, clipPath: dicht }, naar: { transform: "translate(0px, 0px) scale(1)", clipPath: open } };
+  }
+  function speel() { const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+
+  function openen(knop) {
+    if (bezig || dialog.open) return;
+    const kaart = knop.closest(".appcard, .casefilm, .case") || document;
+    bron = kaart.querySelector("[data-appfilm-icoon]") || knop;
+    if (typeof dialog.showModal !== "function") { window.open(video.currentSrc || video.querySelector("source").src, "_blank"); return; }
+    dialog.showModal(); video.currentTime = 0; video.muted = geluid.getAttribute("aria-pressed") === "true";
+    speel();   /* direct in de klik, anders weigert Safari het geluid */
+    requestAnimationFrame(() => dialog.classList.add("is-open"));
+    if (stil || !doos.animate) return;
+    bezig = true; bron.style.visibility = "hidden";
+    const { van, naar } = standen();
+    const a = doos.animate([van, naar], { duration: DUUR, easing: VERLOOP, fill: "both" });
+    a.onfinish = () => { a.cancel(); bezig = false; };
+  }
+  function sluiten() {
+    if (bezig || !dialog.open) return;
+    video.pause(); dialog.classList.remove("is-open");
+    dialog.classList.add("is-poster");   /* het eerste beeld (het icoon) erover, zodat de film terugkrimpt tot het icoon */
+    const klaar = () => { if (bron) bron.style.visibility = ""; dialog.close(); dialog.classList.remove("is-poster"); bezig = false; video.currentTime = 0; balk.style.width = "0"; };
+    if (stil || !doos.animate || !bron || !document.body.contains(bron)) return klaar();
+    bezig = true;
+    const { van, naar } = standen();
+    const a = doos.animate([naar, van], { duration: DUUR - 60, delay: 110, easing: "cubic-bezier(0.5, 0, 0.3, 1)", fill: "both" });
+    a.onfinish = () => { klaar(); a.cancel(); };
+  }
+
+  knoppen.forEach((k) => k.addEventListener("click", () => openen(k)));
+  sluit.addEventListener("click", sluiten);
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) sluiten(); });
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); sluiten(); });
+  video.addEventListener("click", () => { if (video.ended) { video.currentTime = 0; speel(); } else if (video.paused) speel(); else video.pause(); });
+  video.addEventListener("timeupdate", () => { if (video.duration) balk.style.width = (video.currentTime / video.duration) * 100 + "%"; });
+  geluid.addEventListener("click", () => { const uit = geluid.getAttribute("aria-pressed") !== "true"; geluid.setAttribute("aria-pressed", String(uit)); geluid.setAttribute("aria-label", uit ? "Geluid aan" : "Geluid uit"); video.muted = uit; });
+
+  /* Het icoon wiebelt één keer als het in beeld komt, zoals een app die je kunt aantikken. De film laadt dan alvast. */
+  const icoon = document.querySelector(".appfilm-icoon");
+  if (icoon && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((items) => { items.forEach((it) => { if (!it.isIntersecting) return; io.disconnect(); video.preload = "auto"; if (!stil) setTimeout(() => icoon.classList.add("is-wiebel"), 500); }); }, { threshold: 0.6 });
+    io.observe(icoon);
+  }
+})();

@@ -961,3 +961,47 @@ html.reveal-fallback .ms * { animation: none !important; }
 .pm__post--li .pm__vorm { right: -14%; top: -22%; width: 62%; }
 .pm__post--story .pm__vorm { top: -6%; width: 96%; right: -34%; }
 @media (max-width: 1240px) and (min-width: 1001px) { .dsol-vis { padding: 7%; } }
+
+/* ---------- App-film (27-11): het app-icoon is de knop, de film groeit uit het icoon ---------- */
+.appfilm-icoon { position: relative; flex: 0 0 auto; display: block; padding: 0; border: 0; background: none; border-radius: 18px; cursor: pointer; transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); }
+.appfilm-icoon:hover { transform: translateY(-2px) scale(1.04); }
+.appfilm-icoon:active { transform: scale(0.94); }
+.appfilm-icoon:focus-visible, .appfilm-link:focus-visible, .casefilm:focus-visible { outline: 2px solid var(--dark-teal); outline-offset: 4px; }
+.appfilm-icoon.is-wiebel { animation: appfilm-wiebel 0.9s ease-in-out 1; }
+@keyframes appfilm-wiebel { 0%, 100% { rotate: 0deg; } 18% { rotate: -5deg; } 38% { rotate: 4deg; } 58% { rotate: -2.5deg; } 78% { rotate: 1.5deg; } }
+.appfilm-badge { position: absolute; top: -8px; right: -8px; width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center; background: #ff3b30; color: #fff; box-shadow: 0 0 0 2.5px var(--white), 0 4px 10px -3px rgba(255,59,48,0.55); }
+.appfilm-badge svg { width: 13px; height: 13px; margin-left: 1px; }
+.appfilm-link { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 0; border: 0; background: none; font-family: var(--font-body); font-weight: 500; color: var(--dark-teal); cursor: pointer; }
+.appfilm-link svg { width: 15px; height: 15px; flex: 0 0 15px; transition: transform 0.2s ease; }
+.appfilm-link:hover svg { transform: translateX(2px); }
+.appfilm { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: none; max-height: none; border: 0; padding: 0; background: transparent; overflow: visible; }
+.appfilm::backdrop { background: rgba(4,14,31,0); transition: background 0.4s ease; }
+.appfilm.is-open::backdrop { background: rgba(4,14,31,0.78); }
+.appfilm__doos { position: relative; width: min(92vw, calc(min(86vh, 820px) * 9 / 16)); aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden; background: #F6F7F8; transform-origin: 0 0; }
+.appfilm__video { display: block; width: 100%; height: 100%; object-fit: cover; background: #F6F7F8; cursor: pointer; }
+.appfilm__doos::after { content: ""; position: absolute; inset: 0; background: #F6F7F8 var(--appfilm-poster) center / cover no-repeat; opacity: 0; pointer-events: none; transition: opacity 0.12s linear; }
+.appfilm.is-poster .appfilm__doos::after { opacity: 1; }
+.appfilm.is-poster .appfilm__geluid { opacity: 0; }
+.appfilm__balk { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(4,14,31,0.10); }
+.appfilm__balk i { display: block; height: 100%; width: 0; background: var(--dark-teal); }
+.appfilm__geluid { position: absolute; left: 14px; bottom: 18px; width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(4,14,31,0.72); color: #fff; cursor: pointer; opacity: 0; transition: opacity 0.3s ease, background 0.2s ease; }
+.appfilm.is-open .appfilm__geluid { opacity: 1; }
+.appfilm__geluid:hover { background: rgba(4,14,31,0.9); }
+.appfilm__geluid svg { width: 20px; height: 20px; }
+.appfilm__geluid .kruis { display: none; }
+.appfilm__geluid[aria-pressed="true"] .golf { display: none; }
+.appfilm__geluid[aria-pressed="true"] .kruis { display: inline; }
+.appfilm__sluit { position: fixed; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 999px; border: none; background: rgba(255,255,255,0.14); color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease, background 0.2s ease; }
+.appfilm.is-open .appfilm__sluit { opacity: 1; }
+.appfilm__sluit:hover { background: rgba(255,255,255,0.28); }
+.appfilm__sluit svg { width: 20px; height: 20px; }
+.casefilm { margin-left: auto; display: inline-flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px; border: 1px solid var(--gray-2); border-radius: 22px; background: var(--white); cursor: pointer; text-align: left; font-family: var(--font-body); transition: transform 0.22s ease, box-shadow 0.22s ease; }
+.casefilm:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(4,14,31,0.3); }
+.casefilm__icoon { position: relative; flex: 0 0 auto; display: block; }
+.casefilm__icoon img { display: block; width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 8px 18px -10px rgba(4,14,31,0.4); }
+.casefilm__icoon .appfilm-badge { width: 22px; height: 22px; top: -6px; right: -6px; }
+.casefilm__icoon .appfilm-badge svg { width: 11px; height: 11px; }
+.casefilm b { display: block; font-weight: 600; font-size: 15px; color: var(--black); }
+.casefilm small { display: block; margin-top: 2px; font-size: 13px; color: var(--gray-5); }
+@media (max-width: 760px) { .casefilm { margin-left: 0; } .appfilm__doos { border-radius: 22px; } }
+@media (prefers-reduced-motion: reduce) { .appfilm-icoon.is-wiebel { animation: none; } .appfilm-icoon, .appfilm-icoon:hover { transition: none; transform: none; } }

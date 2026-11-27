@@ -94,6 +94,16 @@ Website op maat Zes dienstpagina's Offerteformulier Werken bij-pagina Nieuwe hos
 
 [Alle cases bekijken](https://talynd.com/portfolio)
 
+### CS Planning
+
+Personeelsplanning, iOS
+
+Medewerkers zien hun diensten, melden zich aan voor een open dienst en dienen hun uren in. De planner plant in en keurt goed, voor twee teams in dezelfde app.
+
+[App Store](https://apps.apple.com/nl/app/cs-planning/id6831925043)
+
+Bekijk de app in 33 seconden
+
 ### VIA Vastgoed
 
 Spaans vastgoed, iOS en Android
