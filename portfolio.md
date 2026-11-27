@@ -176,6 +176,8 @@ Inmobalia Google Search Console
 
 Reformer-pilatesstudio · Beverwijk · [reformedcollective.nl](https://reformedcollective.nl)
 
+**Reformed Collective** Bekijk de app in 19 seconden
+
 De uitdaging
 
 Reformed Collective opende een nieuwe reformer-pilatesstudio en begon digitaal met een leeg blad. Ze wilden een eigen website, leden die zelf een les boeken en betalen, en een beheeromgeving voor rooster, abonnementen en ledenlijst waarmee de studio zelfstandig verder kan.

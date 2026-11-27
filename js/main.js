@@ -360,6 +360,18 @@ function animateCount(el) {
   const ICOON = { x: 390 / 1080, y: 760 / 1920, b: 300 / 1080, h: 300 / 1920, r: 67 / 300 };
   const DUUR = 460, VERLOOP = "cubic-bezier(0.22, 0.9, 0.24, 1)";
   let bron = null, bezig = false;
+  /* Meerdere films in één venster (27-11): de knop zegt welke (data-appfilm="cs" of "rc") */
+  const FILMS = {
+    cs: { src: "assets/video/cs-planning-v3.mp4", poster: "assets/video/cs-planning-v3-poster.jpg", naam: "CS Planning" },
+    rc: { src: "assets/video/reformed-v1.mp4", poster: "assets/video/reformed-v1-poster.jpg", naam: "Reformed Collective" },
+  };
+  function kiesFilm(knop) {
+    const f = FILMS[knop.dataset.appfilm] || FILMS.cs, bronEl = video.querySelector("source");
+    if (bronEl.getAttribute("src") === f.src) return;
+    bronEl.setAttribute("src", f.src); video.poster = f.poster;
+    dialog.style.setProperty("--appfilm-poster", `url(/${f.poster})`); dialog.setAttribute("aria-label", "Film: de app " + f.naam);
+    video.load();
+  }
 
   /* De film staat klaar in het midden. Voor de beweging leggen we het icoon in de film precies op het icoon van de pagina. */
   function standen() {
@@ -377,6 +389,7 @@ function animateCount(el) {
     if (bezig || dialog.open) return;
     const kaart = knop.closest(".appcard, .casefilm, .case") || document;
     bron = kaart.querySelector("[data-appfilm-icoon]") || knop;
+    kiesFilm(knop);
     if (typeof dialog.showModal !== "function") { window.open(video.currentSrc || video.querySelector("source").src, "_blank"); return; }
     dialog.showModal(); video.currentTime = 0; video.muted = geluid.getAttribute("aria-pressed") === "true";
     speel();   /* direct in de klik, anders weigert Safari het geluid */
@@ -408,9 +421,9 @@ function animateCount(el) {
   geluid.addEventListener("click", () => { const uit = geluid.getAttribute("aria-pressed") !== "true"; geluid.setAttribute("aria-pressed", String(uit)); geluid.setAttribute("aria-label", uit ? "Geluid aan" : "Geluid uit"); video.muted = uit; });
 
   /* Het icoon wiebelt één keer als het in beeld komt, zoals een app die je kunt aantikken. De film laadt dan alvast. */
-  const icoon = document.querySelector(".appfilm-icoon");
-  if (icoon && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((items) => { items.forEach((it) => { if (!it.isIntersecting) return; io.disconnect(); video.preload = "auto"; if (!stil) setTimeout(() => icoon.classList.add("is-wiebel"), 500); }); }, { threshold: 0.6 });
-    io.observe(icoon);
+  const iconen = document.querySelectorAll(".appfilm-icoon");
+  if (iconen.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((items) => { items.forEach((it) => { if (!it.isIntersecting) return; io.unobserve(it.target); if (it.target.dataset.appfilm !== "rc") video.preload = "auto"; if (!stil) setTimeout(() => it.target.classList.add("is-wiebel"), 500); }); }, { threshold: 0.6 });
+    iconen.forEach((i) => io.observe(i));
   }
 })();
