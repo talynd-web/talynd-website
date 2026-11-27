@@ -363,7 +363,7 @@ function animateCount(el) {
   /* Meerdere films in één venster (27-11): de knop zegt welke (data-appfilm="cs" of "rc") */
   const FILMS = {
     cs: { src: "assets/video/cs-planning-v3.mp4", poster: "assets/video/cs-planning-v3-poster.jpg", naam: "CS Planning" },
-    rc: { src: "assets/video/reformed-v1.mp4", poster: "assets/video/reformed-v1-poster.jpg", naam: "Reformed Collective" },
+    rc: { src: "assets/video/reformed-nl-v1.mp4", poster: "assets/video/reformed-nl-v1-poster.jpg", naam: "Reformed Collective" },
   };
   function kiesFilm(knop) {
     const f = FILMS[knop.dataset.appfilm] || FILMS.cs, bronEl = video.querySelector("source");
