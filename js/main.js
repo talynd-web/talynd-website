@@ -364,6 +364,7 @@ function animateCount(el) {
   const FILMS = {
     cs: { src: "assets/video/cs-planning-v3.mp4", poster: "assets/video/cs-planning-v3-poster.jpg", naam: "CS Planning" },
     rc: { src: "assets/video/reformed-nl-v3.mp4", poster: "assets/video/reformed-nl-v3-poster.jpg", naam: "Reformed Collective" },
+    via: { src: "assets/video/via-nl-v1.mp4", poster: "assets/video/via-nl-v1-poster.jpg", naam: "VIA Vastgoed" },
   };
   function kiesFilm(knop) {
     const f = FILMS[knop.dataset.appfilm] || FILMS.cs, bronEl = video.querySelector("source");
@@ -423,7 +424,7 @@ function animateCount(el) {
   /* Het icoon wiebelt één keer als het in beeld komt, zoals een app die je kunt aantikken. De film laadt dan alvast. */
   const iconen = document.querySelectorAll(".appfilm-icoon");
   if (iconen.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((items) => { items.forEach((it) => { if (!it.isIntersecting) return; io.unobserve(it.target); if (it.target.dataset.appfilm !== "rc") video.preload = "auto"; if (!stil) setTimeout(() => it.target.classList.add("is-wiebel"), 500); }); }, { threshold: 0.6 });
+    const io = new IntersectionObserver((items) => { items.forEach((it) => { if (!it.isIntersecting) return; io.unobserve(it.target); if (it.target.dataset.appfilm === "cs") video.preload = "auto"; if (!stil) setTimeout(() => it.target.classList.add("is-wiebel"), 500); }); }, { threshold: 0.6 });
     iconen.forEach((i) => io.observe(i));
   }
 })();

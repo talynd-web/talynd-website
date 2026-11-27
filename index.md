@@ -112,7 +112,7 @@ Live aanbod met prijs en verwacht rendement, zoeken op de kaart en een calculato
 
 [App Store](https://apps.apple.com/nl/app/via-vastgoed/id6803245255) [Google Play](https://play.google.com/store/apps/details?id=com.viavastgoed.app)
 
-[Bekijk case](https://talynd.com/portfolio#via-vastgoed)
+Bekijk de app in 28 seconden
 
 ### Reformed Collective
 

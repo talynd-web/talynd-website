@@ -34,6 +34,8 @@ Vier formulieren, van brochure tot inschrijving, komen direct in Pipedrive binne
 
 Spaans vastgoed · bemiddeling voor Nederlandse kopers · [viavastgoed.com](https://viavastgoed.com)
 
+**VIA Vastgoed** Bekijk de app in 28 seconden
+
 De uitdaging
 
 VIA Vastgoed bemiddelt in Spaans vastgoed voor Nederlandse kopers. Leads kwamen via meerdere kanalen binnen en werden met de hand opgevolgd. Het aanbod uit het Spaanse CRM stond nog niet live op de website.
