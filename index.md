@@ -96,7 +96,7 @@ Website op maat Zes dienstpagina's Offerteformulier Werken bij-pagina Nieuwe hos
 
 ### CS Planning
 
-Personeelsplanning, iOS
+Personeelsplanning
 
 Medewerkers zien hun diensten, melden zich aan voor een open dienst en dienen hun uren in. De planner plant in en keurt goed, voor twee teams in dezelfde app.
 
@@ -106,7 +106,7 @@ Kijk met geluid0:31
 
 ### VIA Vastgoed
 
-Spaans vastgoed, iOS en Android
+Spaans vastgoed
 
 Live aanbod met prijs en verwacht rendement, zoeken op de kaart en een calculator die het budget uitrekent.
 
@@ -116,7 +116,7 @@ Kijk met geluid0:32
 
 ### Reformed Collective
 
-Reformer pilates, iOS
+Reformer pilates
 
 Leden boeken en annuleren lessen, kopen credits of een abonnement en zien hun planning. De studio beheert alles vanuit het eigen portaal.
 

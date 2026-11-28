@@ -348,6 +348,45 @@ function animateCount(el) {
   }, { threshold: 0.25 }).observe(vak);
 })();
 
+/* ---------- App-kaarten op de telefoon: oneindig rondlopen, dezelfde logica als de portfolio-slider (28-11).
+   Een kopie van alle kaarten links en rechts; staat het vegen stil, dan springen we onzichtbaar terug naar de middelste set.
+   De kopieen worden gemaakt voor het app-film-blok hieronder, zodat hun knoppen en stille films gewoon werken. ---------- */
+(function () {
+  const track = document.querySelector(".apps-grid");
+  if (!track) return;
+  const originelen = Array.from(track.children).filter((k) => k.classList.contains("appcard"));
+  if (originelen.length < 2) return;
+  const kopie = (kaart) => {
+    const k = kaart.cloneNode(true);
+    k.classList.remove("fade-in-up"); k.removeAttribute("data-delay"); k.classList.add("is-kopie");
+    k.setAttribute("aria-hidden", "true");
+    k.querySelectorAll("a, button").forEach((el) => { el.tabIndex = -1; });
+    return k;
+  };
+  let eersteRechts = null;
+  originelen.forEach((k) => { const c = kopie(k); if (!eersteRechts) eersteRechts = c; track.appendChild(c); });
+  originelen.slice().reverse().forEach((k) => track.insertBefore(kopie(k), track.firstChild));
+  const card = originelen[0];
+  const mobiel = () => window.innerWidth <= 760;
+  let thuis = 0, ronde = 0, wacht = null;
+  function meet() {
+    const r = track.getBoundingClientRect(), a = card.getBoundingClientRect();
+    const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    thuis = a.left - r.left + track.scrollLeft - pad;
+    ronde = eersteRechts.getBoundingClientRect().left - a.left;
+  }
+  function normaliseer() {
+    if (!ronde || !mobiel()) return;
+    if (track.scrollLeft >= thuis + ronde - 2) track.scrollLeft -= ronde;
+    else if (track.scrollLeft < thuis - 2) track.scrollLeft += ronde;
+  }
+  function zet() { if (!mobiel()) { track.scrollLeft = 0; return; } meet(); track.scrollLeft = thuis; }
+  track.addEventListener("scroll", () => { clearTimeout(wacht); wacht = setTimeout(normaliseer, 140); }, { passive: true });
+  window.addEventListener("resize", zet);
+  window.addEventListener("load", zet);
+  zet();
+})();
+
 /* ---------- App-film: het icoon waarop je klikt groeit uit tot de film (27-11) ---------- */
 (function () {
   const dialog = document.getElementById("appFilm");
