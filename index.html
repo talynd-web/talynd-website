@@ -142,8 +142,6 @@
     .appcard:hover .appcard__film { transform: scale(1.035); }
     .appcard__loop { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
     .appcard__film::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 130px; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(4,14,31,0), rgba(4,14,31,0.38)); }
-    .appcard__stil { position: absolute; z-index: 2; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1; color: #fff; background: rgba(4,14,31,0.45); border: 1px solid rgba(255,255,255,0.2); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); }
-    .appcard__stil::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
     .appfilm-glas { position: absolute; z-index: 2; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; white-space: nowrap; cursor: pointer; font-family: var(--font-body); font-size: 14px; font-weight: 600; line-height: 1; color: #fff; text-shadow: 0 1px 1px rgba(4,14,31,0.25);
       background: linear-gradient(180deg, rgba(40,52,70,0.46), rgba(4,14,31,0.58)); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
       border: 1px solid rgba(255,255,255,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 12px 28px -14px rgba(4,14,31,0.55); transition: background 0.25s ease, border-color 0.25s ease; }
@@ -635,7 +633,6 @@
           </div>
           <div class="appcard__film" data-appfilm-tegel>
             <video class="appcard__loop" muted playsinline loop preload="none" poster="assets/video/loop-cs.jpg" aria-hidden="true"><source src="assets/video/loop-cs.mp4" type="video/mp4" /></video>
-            <span class="appcard__stil" aria-hidden="true">Speelt zonder geluid</span>
             <button class="appfilm-glas" type="button" data-appfilm="cs" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van CS Planning met geluid, 31 seconden"><span>Kijk met geluid</span><small>0:31</small><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.9v10.2c0 .8.9 1.3 1.6.9l8-5.1c.6-.4.6-1.3 0-1.7l-8-5.1C2.4.6 1.5 1.1 1.5 1.9z" fill="currentColor"/></svg></button>
           </div>
         </article>
@@ -658,7 +655,6 @@
           </div>
           <div class="appcard__film" data-appfilm-tegel>
             <video class="appcard__loop" muted playsinline loop preload="none" poster="assets/video/loop-via.jpg" aria-hidden="true"><source src="assets/video/loop-via.mp4" type="video/mp4" /></video>
-            <span class="appcard__stil" aria-hidden="true">Speelt zonder geluid</span>
             <button class="appfilm-glas" type="button" data-appfilm="via" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van VIA Vastgoed met geluid, 32 seconden"><span>Kijk met geluid</span><small>0:32</small><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.9v10.2c0 .8.9 1.3 1.6.9l8-5.1c.6-.4.6-1.3 0-1.7l-8-5.1C2.4.6 1.5 1.1 1.5 1.9z" fill="currentColor"/></svg></button>
           </div>
         </article>
@@ -680,7 +676,6 @@
           </div>
           <div class="appcard__film" data-appfilm-tegel>
             <video class="appcard__loop" muted playsinline loop preload="none" poster="assets/video/loop-rc.jpg" aria-hidden="true"><source src="assets/video/loop-rc.mp4" type="video/mp4" /></video>
-            <span class="appcard__stil" aria-hidden="true">Speelt zonder geluid</span>
             <button class="appfilm-glas" type="button" data-appfilm="rc" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van Reformed Collective met geluid, 26 seconden"><span>Kijk met geluid</span><small>0:26</small><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.9v10.2c0 .8.9 1.3 1.6.9l8-5.1c.6-.4.6-1.3 0-1.7l-8-5.1C2.4.6 1.5 1.1 1.5 1.9z" fill="currentColor"/></svg></button>
           </div>
         </article>
