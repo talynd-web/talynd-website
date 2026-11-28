@@ -102,7 +102,7 @@ Medewerkers zien hun diensten, melden zich aan voor een open dienst en dienen hu
 
 [App Store](https://apps.apple.com/nl/app/cs-planning/id6831925043)
 
-Bekijk de app in 31 seconden
+Kijk met geluid0:31
 
 ### VIA Vastgoed
 
@@ -112,7 +112,7 @@ Live aanbod met prijs en verwacht rendement, zoeken op de kaart en een calculato
 
 [App Store](https://apps.apple.com/nl/app/via-vastgoed/id6803245255) [Google Play](https://play.google.com/store/apps/details?id=com.viavastgoed.app)
 
-Bekijk de app in 32 seconden
+Kijk met geluid0:32
 
 ### Reformed Collective
 
@@ -122,7 +122,7 @@ Leden boeken en annuleren lessen, kopen credits of een abonnement en zien hun pl
 
 [App Store](https://apps.apple.com/nl/app/reformed-collective/id6790157228)
 
-Bekijk de app in 26 seconden
+Kijk met geluid0:26
 
 Wat klanten zeggen
 

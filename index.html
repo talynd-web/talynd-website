@@ -137,23 +137,34 @@
     .appcard__text { font-size: 15px; line-height: 1.6; color: var(--gray-6); }
     .appcard__stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 4px; }
     .appcard__case { margin-top: 2px; font-size: 14px; }
-    .appcard__phone { position: relative; flex: 0 0 auto; width: 184px; aspect-ratio: 359 / 782; margin: 26px auto -212px; background: #141212; border-radius: 30px; padding: 6px; box-shadow: 0 26px 56px -20px rgba(4,14,31,0.45), inset 0 0 0 2px rgba(255,255,255,0.06); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1); }
-    .appcard:hover .appcard__phone { transform: translateY(-12px); }
-    .appcard__screen { width: 100%; height: 100%; border-radius: 24px; overflow: hidden; background: #000; }
-    .appcard__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-    .appcard--film .appcard__phone { cursor: pointer; }
+    /* Kijkvenster (28-11): de film speelt stil in de kaart, de glazen knop opent hem met geluid */
+    .appcard__film { position: relative; flex: 0 0 auto; width: 270px; height: 330px; margin: 26px auto 0; transform-origin: 50% 100%; border-radius: 22px 22px 0 0; overflow: hidden; background: #0b1626; cursor: pointer; isolation: isolate; box-shadow: 0 -10px 30px -18px rgba(4,14,31,0.4); transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+    .appcard:hover .appcard__film { transform: scale(1.035); }
+    .appcard__loop { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .appcard__film::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 130px; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(4,14,31,0), rgba(4,14,31,0.38)); }
+    .appcard__stil { position: absolute; z-index: 2; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1; color: #fff; background: rgba(4,14,31,0.45); border: 1px solid rgba(255,255,255,0.2); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5); }
+    .appcard__stil::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+    .appfilm-glas { position: absolute; z-index: 2; left: 50%; bottom: 20px; translate: -50% 0; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; white-space: nowrap; cursor: pointer; font-family: var(--font-body); font-size: 14px; font-weight: 600; line-height: 1; color: #fff; text-shadow: 0 1px 1px rgba(4,14,31,0.25);
+      background: linear-gradient(180deg, rgba(40,52,70,0.46), rgba(4,14,31,0.58)); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+      border: 1px solid rgba(255,255,255,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 12px 28px -14px rgba(4,14,31,0.55); transition: background 0.25s ease, border-color 0.25s ease; }
+    .appfilm-glas small { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.78); padding-left: 10px; border-left: 1px solid rgba(255,255,255,0.25); }
+    .appfilm-glas svg { width: 10px; height: 12px; margin-left: 2px; transition: transform 0.25s ease; }
+    .appfilm-glas:hover { background: linear-gradient(180deg, rgba(40,52,70,0.58), rgba(4,14,31,0.7)); border-color: rgba(255,255,255,0.32); }
+    .appfilm-glas:hover svg { transform: translateX(2px); }
+    .appfilm-glas:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .appcard__film, .appfilm-glas svg { transition: none; } .appcard:hover .appcard__film { transform: none; } }
     @media (max-width: 1100px) {
       .apps-grid { display: flex; gap: 14px; overflow-x: auto; margin: 0 calc(-1 * var(--pad-x)); padding: 4px var(--pad-x) 10px; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad-x); scrollbar-width: none; }
       .apps-grid::-webkit-scrollbar { display: none; }
       .appcard { flex: 0 0 min(80%, 360px); scroll-snap-align: start; }
       .appcard.fade-in-up { opacity: 1; transform: none; transition: none; }
       .appcard:hover { transform: none; box-shadow: none; }
-      .appcard:hover .appcard__phone { transform: none; }
+      .appcard:hover .appcard__film { transform: none; }
     }
     @media (max-width: 760px) {
       .apps-head { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
       .appcard { padding: 26px 22px 0; }
-      .appcard__phone { width: 168px; margin-bottom: -196px; }
+      .appcard__film { width: 240px; height: 300px; }
     }
 
     /* ---- DPROC (exact copy from diensten) ---- */
@@ -611,7 +622,6 @@
             <div class="appcard__id">
               <button class="appfilm-icoon" type="button" data-appfilm="cs" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van CS Planning, 31 seconden">
                 <img class="appcard__icon" src="assets/app-icon-cs-planning.png" alt="" width="72" height="72" data-appfilm-icoon />
-                <span class="appfilm-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg></span>
               </button>
               <div>
                 <h3 class="appcard__name">CS Planning</h3>
@@ -622,16 +632,18 @@
             <div class="appcard__stores">
               <a class="store-btn" href="https://apps.apple.com/nl/app/cs-planning/id6831925043" target="_blank" rel="noopener" aria-label="CS Planning in de App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>App Store</span></a>
             </div>
-            <button class="appfilm-link appcard__case" type="button" data-appfilm="cs" aria-haspopup="dialog" aria-controls="appFilm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg>Bekijk de app in 31 seconden</button>
           </div>
-          <div class="appcard__phone" data-appfilm="cs" aria-hidden="true"><div class="appcard__screen"><img src="assets/app-cs-planning-diensten.webp" alt="" loading="lazy" width="786" height="1704" /></div></div>
+          <div class="appcard__film" data-appfilm-tegel>
+            <video class="appcard__loop" muted playsinline loop preload="none" poster="assets/video/loop-cs.jpg" aria-hidden="true"><source src="assets/video/loop-cs.mp4" type="video/mp4" /></video>
+            <span class="appcard__stil" aria-hidden="true">Speelt zonder geluid</span>
+            <button class="appfilm-glas" type="button" data-appfilm="cs" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van CS Planning met geluid, 31 seconden"><span>Kijk met geluid</span><small>0:31</small><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.9v10.2c0 .8.9 1.3 1.6.9l8-5.1c.6-.4.6-1.3 0-1.7l-8-5.1C2.4.6 1.5 1.1 1.5 1.9z" fill="currentColor"/></svg></button>
+          </div>
         </article>
         <article class="appcard appcard--film fade-in-up" data-delay="1">
           <div class="appcard__main">
             <div class="appcard__id">
               <button class="appfilm-icoon" type="button" data-appfilm="via" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van VIA Vastgoed, 32 seconden">
                 <img class="appcard__icon" src="assets/app-icon-via.png" alt="" width="72" height="72" data-appfilm-icoon />
-                <span class="appfilm-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg></span>
               </button>
               <div>
                 <h3 class="appcard__name">VIA Vastgoed</h3>
@@ -643,16 +655,18 @@
               <a class="store-btn" href="https://apps.apple.com/nl/app/via-vastgoed/id6803245255" target="_blank" rel="noopener" aria-label="VIA Vastgoed in de App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>App Store</span></a>
               <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.viavastgoed.app" target="_blank" rel="noopener" aria-label="VIA Vastgoed op Google Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg><span>Google Play</span></a>
             </div>
-            <button class="appfilm-link appcard__case" type="button" data-appfilm="via" aria-haspopup="dialog" aria-controls="appFilm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg>Bekijk de app in 32 seconden</button>
           </div>
-          <div class="appcard__phone" data-appfilm="via" aria-hidden="true"><div class="appcard__screen"><img src="assets/via-app-1-v2.webp" alt="" loading="lazy" /></div></div>
+          <div class="appcard__film" data-appfilm-tegel>
+            <video class="appcard__loop" muted playsinline loop preload="none" poster="assets/video/loop-via.jpg" aria-hidden="true"><source src="assets/video/loop-via.mp4" type="video/mp4" /></video>
+            <span class="appcard__stil" aria-hidden="true">Speelt zonder geluid</span>
+            <button class="appfilm-glas" type="button" data-appfilm="via" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van VIA Vastgoed met geluid, 32 seconden"><span>Kijk met geluid</span><small>0:32</small><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.9v10.2c0 .8.9 1.3 1.6.9l8-5.1c.6-.4.6-1.3 0-1.7l-8-5.1C2.4.6 1.5 1.1 1.5 1.9z" fill="currentColor"/></svg></button>
+          </div>
         </article>
         <article class="appcard appcard--film fade-in-up" data-delay="2">
           <div class="appcard__main">
             <div class="appcard__id">
               <button class="appfilm-icoon" type="button" data-appfilm="rc" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van Reformed Collective, 26 seconden">
                 <img class="appcard__icon" src="assets/app-icon-rc.png" alt="" width="72" height="72" data-appfilm-icoon />
-                <span class="appfilm-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg></span>
               </button>
               <div>
                 <h3 class="appcard__name">Reformed Collective</h3>
@@ -663,9 +677,12 @@
             <div class="appcard__stores">
               <a class="store-btn" href="https://apps.apple.com/nl/app/reformed-collective/id6790157228" target="_blank" rel="noopener" aria-label="Reformed Collective in de App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>App Store</span></a>
             </div>
-            <button class="appfilm-link appcard__case" type="button" data-appfilm="rc" aria-haspopup="dialog" aria-controls="appFilm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg>Bekijk de app in 26 seconden</button>
           </div>
-          <div class="appcard__phone" data-appfilm="rc" aria-hidden="true"><div class="appcard__screen"><img src="assets/rc-store-planning.webp" alt="" loading="lazy" /></div></div>
+          <div class="appcard__film" data-appfilm-tegel>
+            <video class="appcard__loop" muted playsinline loop preload="none" poster="assets/video/loop-rc.jpg" aria-hidden="true"><source src="assets/video/loop-rc.mp4" type="video/mp4" /></video>
+            <span class="appcard__stil" aria-hidden="true">Speelt zonder geluid</span>
+            <button class="appfilm-glas" type="button" data-appfilm="rc" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van Reformed Collective met geluid, 26 seconden"><span>Kijk met geluid</span><small>0:26</small><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.9v10.2c0 .8.9 1.3 1.6.9l8-5.1c.6-.4.6-1.3 0-1.7l-8-5.1C2.4.6 1.5 1.1 1.5 1.9z" fill="currentColor"/></svg></button>
+          </div>
         </article>
       </div>
     </div>
@@ -814,7 +831,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=427fd7a7"></script>
+  <script src="js/main.js?v=7e58c8ee"></script>
   <script>
     /* ---------- How panes show/hide ---------- */
     (function () {

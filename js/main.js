@@ -426,6 +426,14 @@ function animateCount(el) {
   video.addEventListener("timeupdate", () => { if (video.duration) balk.style.width = (video.currentTime / video.duration) * 100 + "%"; });
   geluid.addEventListener("click", () => { const uit = geluid.getAttribute("aria-pressed") !== "true"; geluid.setAttribute("aria-pressed", String(uit)); geluid.setAttribute("aria-label", uit ? "Geluid aan" : "Geluid uit"); video.muted = uit; });
 
+  /* Kijkvenster (28-11): de korte stille lus speelt alleen als hij in beeld is; een tik op de tegel opent de film met geluid */
+  document.querySelectorAll("[data-appfilm-tegel]").forEach((t) => t.addEventListener("click", (e) => { if (!e.target.closest("button")) t.querySelector("button[data-appfilm]").click(); }));
+  const lussen = document.querySelectorAll(".appcard__loop");
+  if (lussen.length && !stil && "IntersectionObserver" in window) {
+    const lo = new IntersectionObserver((items) => { items.forEach((it) => { const v = it.target;
+      if (it.isIntersecting) { if (v.preload === "none") v.preload = "auto"; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }); }, { threshold: 0.25 });
+    lussen.forEach((v) => lo.observe(v));
+  }
   /* Het icoon wiebelt één keer als het in beeld komt, zoals een app die je kunt aantikken. De film laadt dan alvast. */
   const iconen = document.querySelectorAll(".appfilm-icoon");
   if (iconen.length && "IntersectionObserver" in window) {
