@@ -100,9 +100,11 @@ Personeelsplanning
 
 Medewerkers zien hun diensten, melden zich aan voor een open dienst en dienen hun uren in. De planner plant in en keurt goed, voor twee teams in dezelfde app.
 
+Film voor medewerkers
+
 [App Store](https://apps.apple.com/nl/app/cs-planning/id6831925043)
 
-Kijk met geluid0:38
+Kijk met geluid0:25
 
 ### VIA Vastgoed
 

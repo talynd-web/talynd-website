@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap"></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=a90fbb25">
+  <link rel="stylesheet" href="css/styles.css?v=cad5e312">
   <style>
     /* ============================================================
        PORTFOLIO — Talynd (matches homepage + diensten system)
@@ -956,10 +956,16 @@
           <h2 class="case__name">CS Cleaning</h2>
           <p class="case__meta">Schoonmaakbedrijf · Rotterdam · <a href="https://cs-cleaningservice.nl/" target="_blank" rel="noopener">cs-cleaningservice.nl</a></p>
         </div>
-        <button class="casefilm" type="button" data-appfilm="cs" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van de app CS Planning, 38 seconden">
-          <span class="casefilm__icoon"><img src="assets/app-icon-cs-planning.png" alt="" width="52" height="52" data-appfilm-icoon /><span class="appfilm-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg></span></span>
-          <span><b>CS Planning</b> <small>Bekijk de app in 38 seconden</small></span>
-        </button>
+        <div class="casefilms">
+          <button class="casefilm" type="button" data-appfilm="cs" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van de app CS Planning voor de planner, 25 seconden">
+            <span class="casefilm__icoon"><img src="assets/app-icon-cs-planning.png" alt="" width="52" height="52" data-appfilm-icoon /><span class="appfilm-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg></span></span>
+            <span><b>Voor de planner</b> <small>CS Planning in 25 seconden</small></span>
+          </button>
+          <button class="casefilm" type="button" data-appfilm="cs-mw" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van de app CS Planning voor medewerkers, 26 seconden">
+            <span class="casefilm__icoon"><img src="assets/app-icon-cs-planning.png" alt="" width="52" height="52" data-appfilm-icoon /><span class="appfilm-badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z" fill="currentColor"/></svg></span></span>
+            <span><b>Voor medewerkers</b> <small>CS Planning in 26 seconden</small></span>
+          </button>
+        </div>
       </div>
 
       <div class="case__challenge fade-in-up">
@@ -1202,10 +1208,10 @@
   </footer>
 
   <!-- Film van een app: opent uit het icoon -->
-  <dialog class="appfilm" id="appFilm" aria-label="Film: de app CS Planning" style="--appfilm-poster: url(/assets/video/cs-planning-v4-poster.jpg)">
+  <dialog class="appfilm" id="appFilm" aria-label="Film: de app CS Planning" style="--appfilm-poster: url(/assets/video/cs-planning-v5c-poster.jpg)">
     <div class="appfilm__doos">
-      <video class="appfilm__video" playsinline preload="none" poster="assets/video/cs-planning-v4-poster.jpg" width="720" height="1280">
-        <source src="assets/video/cs-planning-v4.mp4" type="video/mp4">
+      <video class="appfilm__video" playsinline preload="none" poster="assets/video/cs-planning-v5c-poster.jpg" width="720" height="1280">
+        <source src="assets/video/cs-planning-v5c.mp4" type="video/mp4">
       </video>
       <span class="appfilm__balk" aria-hidden="true"><i></i></span>
       <button class="appfilm__geluid" type="button" aria-label="Geluid uit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4z" fill="currentColor" stroke="none"/><path class="golf" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="kruis" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
@@ -1213,7 +1219,7 @@
     <button class="appfilm__sluit" type="button" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
   </dialog>
 
-  <script src="js/main.js?v=6d9dcaee"></script>
+  <script src="js/main.js?v=44f2849c"></script>
   <script>
     /* ---------- Case deliverable tabs (per case) ---------- */
     document.querySelectorAll(".case-tabs").forEach(function (group) {

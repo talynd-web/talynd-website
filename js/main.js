@@ -401,7 +401,8 @@ function animateCount(el) {
   let bron = null, bezig = false;
   /* Meerdere films in één venster (27-11): de knop zegt welke (data-appfilm="cs" of "rc") */
   const FILMS = {
-    cs: { src: "assets/video/cs-planning-v4.mp4", poster: "assets/video/cs-planning-v4-poster.jpg", naam: "CS Planning" },
+    cs: { src: "assets/video/cs-planning-v5c.mp4", poster: "assets/video/cs-planning-v5c-poster.jpg", naam: "CS Planning" },
+    "cs-mw": { src: "assets/video/cs-planning-medewerkers.mp4", poster: "assets/video/cs-planning-medewerkers-poster.jpg", naam: "CS Planning voor medewerkers" },
     rc: { src: "assets/video/reformed-nl-v3.mp4", poster: "assets/video/reformed-nl-v3-poster.jpg", naam: "Reformed Collective" },
     via: { src: "assets/video/via-nl-v6c.mp4", poster: "assets/video/via-nl-v6c-poster.jpg", naam: "VIA Vastgoed" },
   };

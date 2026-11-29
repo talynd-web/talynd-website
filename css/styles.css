@@ -997,13 +997,15 @@ html.reveal-fallback .ms * { animation: none !important; }
 .appfilm__sluit svg { width: 20px; height: 20px; }
 .casefilm { margin-left: auto; display: inline-flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px; border: 1px solid var(--gray-2); border-radius: 22px; background: var(--white); cursor: pointer; text-align: left; font-family: var(--font-body); transition: transform 0.22s ease, box-shadow 0.22s ease; }
 .casefilm:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -16px rgba(4,14,31,0.3); }
+.casefilms { margin-left: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+.casefilms .casefilm { margin-left: 0; }
 .casefilm__icoon { position: relative; flex: 0 0 auto; display: block; }
 .casefilm__icoon img { display: block; width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 8px 18px -10px rgba(4,14,31,0.4); }
 .casefilm__icoon .appfilm-badge { width: 22px; height: 22px; top: -6px; right: -6px; }
 .casefilm__icoon .appfilm-badge svg { width: 11px; height: 11px; }
 .casefilm b { display: block; font-weight: 600; font-size: 15px; color: var(--black); }
 .casefilm small { display: block; margin-top: 2px; font-size: 13px; color: var(--gray-5); }
-@media (max-width: 760px) { .casefilm { margin-left: 0; } .appfilm__doos { border-radius: 22px; } }
+@media (max-width: 760px) { .casefilm, .casefilms { margin-left: 0; } .appfilm__doos { border-radius: 22px; } }
 @media (prefers-reduced-motion: reduce) { .appfilm-icoon.is-wiebel { animation: none; } .appfilm-icoon, .appfilm-icoon:hover { transition: none; transform: none; } }
 
 /* ============ Klikvlakken (I8 Fitts, 29-11) ============
@@ -1013,6 +1015,8 @@ html.reveal-fallback .ms * { animation: none !important; }
 .navbar__logo, .navbar__cta-btn, .navbar__toggle, .store-btn, .tmnl__btn, .ck-btn,
 .link-arrow, .build__link { position: relative; }
 .link-arrow::after, .build__link::after { content: ""; position: absolute; inset: -12px 0; }
+.appfilm-link { position: relative; }
+.appfilm-link::after { content: ""; position: absolute; inset: -14px 0; }   /* film voor medewerkers: 16 px tekst, 44 px klikvlak */
 .ck-bar__text a { position: relative; }
 .ck-bar__text a::after { content: ""; position: absolute; inset: -8px -4px; }
 @media (max-width: 760px) {
