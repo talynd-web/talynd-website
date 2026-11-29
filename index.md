@@ -102,7 +102,7 @@ Medewerkers zien hun diensten, melden zich aan voor een open dienst en dienen hu
 
 [App Store](https://apps.apple.com/nl/app/cs-planning/id6831925043)
 
-Kijk met geluid0:36
+Kijk met geluid0:38
 
 ### VIA Vastgoed
 
