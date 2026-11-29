@@ -1005,3 +1005,25 @@ html.reveal-fallback .ms * { animation: none !important; }
 .casefilm small { display: block; margin-top: 2px; font-size: 13px; color: var(--gray-5); }
 @media (max-width: 760px) { .casefilm { margin-left: 0; } .appfilm__doos { border-radius: 22px; } }
 @media (prefers-reduced-motion: reduce) { .appfilm-icoon.is-wiebel { animation: none; } .appfilm-icoon, .appfilm-icoon:hover { transition: none; transform: none; } }
+
+/* ============ Klikvlakken (I8 Fitts, 29-11) ============
+   Minimaal 44 px op mobiel en 24 px op desktop. Knoppen in de inhoud worden echt 44 px hoog;
+   waar de vorm compact moet blijven (navbar, winkelknoppen, tekstlinks) groeit alleen het
+   onzichtbare klikvlak via ::after, het ontwerp blijft gelijk. De footer blijft ongewijzigd (keuze Dimas 29-11). */
+.navbar__logo, .navbar__cta-btn, .navbar__toggle, .store-btn, .tmnl__btn, .ck-btn,
+.link-arrow, .build__link { position: relative; }
+.link-arrow::after, .build__link::after { content: ""; position: absolute; inset: -12px 0; }
+.ck-bar__text a { position: relative; }
+.ck-bar__text a::after { content: ""; position: absolute; inset: -8px -4px; }
+@media (max-width: 760px) {
+  .navbar__logo::after, .navbar__cta-btn::after, .navbar__toggle::after,
+  .store-btn::after, .tmnl__btn::after, .ck-btn::after { content: ""; position: absolute; }
+  .navbar__logo::after, .navbar__cta-btn::after { inset: -5px 0; }
+  .navbar__toggle::after { inset: -5px; }
+  .store-btn::after { inset: -7px 0; }
+  .tmnl__btn::after { inset: -1px; }
+  .ck-btn::after { inset: -6px 0; }
+  .hero__btn { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .btn.how__cta, .appfilm-glas { min-height: 44px; }
+  .ck-bar__text a { display: inline-block; padding-block: 4px; }
+}
