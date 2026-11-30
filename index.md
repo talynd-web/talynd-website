@@ -104,7 +104,7 @@ Film voor medewerkers
 
 [App Store](https://apps.apple.com/nl/app/cs-planning/id6831925043)
 
-Kijk met geluid0:25
+Kijk met geluid0:24
 
 ### VIA Vastgoed
 

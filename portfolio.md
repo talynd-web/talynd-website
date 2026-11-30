@@ -210,7 +210,7 @@ Mollie App Store
 
 Schoonmaakbedrijf · Rotterdam · [cs-cleaningservice.nl](https://cs-cleaningservice.nl/)
 
-**Voor de planner** CS Planning in 25 seconden **Voor medewerkers** CS Planning in 26 seconden
+**Voor de planner** CS Planning in 24 seconden **Voor medewerkers** CS Planning in 24 seconden
 
 De uitdaging
 
