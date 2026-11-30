@@ -88,7 +88,7 @@ Wat klanten zeggen
 
 > Voorheen was een nieuwe lead gelijk handmatig werk. Nu staat er een heel nurture-traject klaar. Van de eerste mail tot aan een deal, alles gaat automatisch. Dat neemt ons echt een hoop uit handen.
 
-Keanu
+Daan
 
 [VIA Vastgoed, bekijk de case](https://talynd.com/portfolio#via-vastgoed)
 
@@ -96,7 +96,7 @@ Keanu
 
 > Ze hebben ons geholpen bij het opbouwen van de website. Met onder andere de AI-calculator kunnen klanten meteen zien wat er voor hen mogelijk is. Daarmee komen ze al goed geïnformeerd het gesprek in.
 
-Daan
+Keanu
 
 [YNS Spain, bekijk de case](https://talynd.com/portfolio#yns)
 

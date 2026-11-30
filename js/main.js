@@ -404,7 +404,7 @@ function animateCount(el) {
     cs: { src: "assets/video/cs-planning-v6.mp4", poster: "assets/video/cs-planning-v6-poster.jpg", naam: "CS Planning" },
     "cs-mw": { src: "assets/video/cs-planning-medewerkers-v4.mp4", poster: "assets/video/cs-planning-medewerkers-v4-poster.jpg", naam: "CS Planning voor medewerkers" },
     rc: { src: "assets/video/reformed-nl-v5.mp4", poster: "assets/video/reformed-nl-v5-poster.jpg", naam: "Reformed Collective" },
-    via: { src: "assets/video/via-nl-v8a.mp4", poster: "assets/video/via-nl-v8a-poster.jpg", naam: "VIA Vastgoed" },
+    via: { src: "assets/video/via-nl-v8g.mp4", poster: "assets/video/via-nl-v8g-poster.jpg", naam: "VIA Vastgoed" },
   };
   let film = FILMS.cs;
   function kiesFilm(knop) {
