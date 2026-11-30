@@ -124,7 +124,7 @@ Leden boeken en annuleren lessen, kopen credits of een abonnement en zien hun pl
 
 [App Store](https://apps.apple.com/nl/app/reformed-collective/id6790157228)
 
-Kijk met geluid0:26
+Kijk met geluid0:21
 
 Wat klanten zeggen
 
