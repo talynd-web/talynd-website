@@ -34,7 +34,7 @@ Vier formulieren, van brochure tot inschrijving, komen direct in Pipedrive binne
 
 Spaans vastgoed · bemiddeling voor Nederlandse kopers · [viavastgoed.com](https://viavastgoed.com)
 
-**VIA Vastgoed** Bekijk de app in 32 seconden
+**VIA Vastgoed** Bekijk de app in 26 seconden
 
 De uitdaging
 
