@@ -469,7 +469,7 @@
               </div>
             </div>
             <input type="hidden" name="website" id="cc-site-h" />
-            <input type="hidden" name="keuze" id="cc-keuze-h" />
+            <input type="hidden" name="concurrenten_wie" id="cc-keuze-h" />
             <input type="hidden" name="concurrenten" id="cc-conc-h" />
             <input type="hidden" name="vak_en_plaats" id="cc-vak-h" />
             <input type="hidden" name="meting_meetcode" id="cc-meet-h" />
@@ -637,9 +637,12 @@
       var naam = site.split(".")[0].replace(/-/g, " ");
       if (!$("cc-company").value) $("cc-company").value = naam.charAt(0).toUpperCase() + naam.slice(1);
       $("cc-site-h").value = site;
-      $("cc-keuze-h").value = keuze;
-      $("cc-conc-h").value = conc.join(", ");
-      $("cc-vak-h").value = vak;
+      /* Voor ons in de mail: gebruiken we hun concurrenten of zoeken wij ze zelf op */
+      $("cc-keuze-h").value = keuze === "zelf"
+        ? "Zelf ingevuld door de klant, deze gebruiken"
+        : "Niet ingevuld, wij zoeken ze zelf op (top 3 in Google op vak en plaats)";
+      $("cc-conc-h").value = keuze === "zelf" ? conc.join(", ") : "Nog opzoeken door Talynd";
+      $("cc-vak-h").value = keuze === "zelf" ? "Niet nodig" : vak;
       $("cc-task-2").textContent = keuze === "zelf" ? "Je concurrenten bekijken" : "Concurrenten zoeken op " + vak;
       bouwRapport();
       meet();
@@ -782,7 +785,7 @@
       var mail = $("cc-email").value.trim().toLowerCase();
       var gehad = JSON.parse(localStorage.getItem("cc-demo-mails") || "[]");
       var dubbel = gehad.indexOf(mail) > -1;
-      $("cc-subject-h").value = "Concurrentie-check: " + site;
+      $("cc-subject-h").value = "Concurrentie-check: " + site + (keuze === "zelf" ? " (concurrenten ingevuld)" : " (concurrenten zelf opzoeken)");
       var fd = new FormData($("ccForm"));
       if (fd.get("_gotcha")) return; /* spam: het onzichtbare veld is ingevuld */
       function klaar() {
