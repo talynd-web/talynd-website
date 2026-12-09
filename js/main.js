@@ -481,3 +481,16 @@ function animateCount(el) {
     iconen.forEach((i) => io.observe(i));
   }
 })();
+
+/* Glazen bol: één draai per hover of focus, die altijd afloopt (ook als de muis er al af is). */
+(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".gb-bol").forEach((bol) => {
+    if (bol.id === "cc-bol") return;
+    const doel = bol.closest("a") || bol;
+    const draai = () => { if (!bol.classList.contains("is-draai")) bol.classList.add("is-draai"); };
+    doel.addEventListener("mouseenter", draai);
+    doel.addEventListener("focus", draai);
+    bol.addEventListener("animationend", (e) => { if (e.animationName === "gb-draai") bol.classList.remove("is-draai"); });
+  });
+})();

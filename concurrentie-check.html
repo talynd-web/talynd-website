@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gratis concurrentie-check van je website | Talynd</title>
+  <meta name="description" content="Gratis concurrentieanalyse: vul je website in en zie hoe je ervoor staat naast je concurrenten in Google, in reviews en in advertenties.">
+  <meta name="robots" content="noindex, nofollow"><!-- LIVEGANG: deze ene regel weghalen zodra de check op echte cijfers draait. Titel, schema, sitemap en llms.txt staan al klaar. -->
+  <link rel="canonical" href="https://talynd.com/concurrentie-check">
+  <link rel="alternate" type="text/markdown" href="/concurrentie-check.md">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://talynd.com/concurrentie-check">
+  <meta property="og:title" content="Gratis concurrentie-check | Talynd">
+  <meta property="og:description" content="Vul je website in en zie hoe je ervoor staat naast je concurrenten in Google, in reviews, in advertenties en met je website en systemen.">
+  <meta property="og:image" content="https://talynd.com/assets/og-talynd.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Talynd">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=ebc6bd25">
+  <style>
+    /* ============================================================
+       CONTACT, Talynd (cambio careers: white hero + one photo)
+       ============================================================ */
+    .cpage { background: var(--white); }
+
+    /* ---- HERO (white, centered, cambio careers style) ---- */
+    .chero-wrap { max-width: var(--container); margin: 0 auto; padding: calc(34px + 14px + 26px) var(--pad-x) 0; }
+    .chero { position: relative; text-align: center; }
+    .chero__inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
+    .chero .eyebrow { color: var(--black); justify-content: center; margin-bottom: 24px; }
+    .chero__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.05; letter-spacing: -0.02em; color: var(--black); margin: 0 auto 20px; max-width: 720px; }
+    .chero__sub { font-size: 18px; line-height: 1.6; color: #43566b; max-width: 640px; margin: 0 auto; }
+
+    /* Single photo card below hero (same pattern as other hero pages) */
+    .chero-media { position: relative; width: 100%; margin-top: clamp(40px, 5vw, 64px); border-radius: var(--radius-section);
+      overflow: hidden; aspect-ratio: 5 / 2.1; background: linear-gradient(150deg, #0d2b2b, #14524a);
+      border: 1px dashed rgba(255,255,255,0.18); display: grid; place-items: center; min-height: 0; }
+    .chero-media .ph-label { color: rgba(255,255,255,0.7); font-size: 13px; font-style: italic; padding: 24px; text-align: center; max-width: 440px; }
+
+    /* ---- CONTACT SECTION (split: info + form) ---- */
+    .contact-sec { padding: clamp(64px, 7vw, 104px) 0 clamp(44px, 4.6vw, 64px); }
+    .contact-grid { display: grid; grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; }
+
+    /* left, direct contact */
+    .cinfo__eyebrow { font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dark-teal); margin-bottom: 16px; }
+    .cinfo__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.08; letter-spacing: -0.02em; color: var(--black); margin-bottom: 16px; }
+    .cinfo__lead { font-size: 16px; line-height: 1.65; color: var(--gray-5); max-width: 400px; margin-bottom: 36px; }
+
+    .cmethods { display: flex; flex-direction: column; border-top: 1px solid var(--gray-2); margin-bottom: 0; }
+    .cmethod { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 26px 48px 26px 0; border-bottom: 1px solid var(--gray-2); transition: padding 0.28s cubic-bezier(0.22,1,0.36,1); }
+    a.cmethod:hover { padding-left: 6px; }
+    .cmethod__label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dark-teal); }
+    .cmethod__value { font-family: var(--font-body); font-weight: 400; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.2; letter-spacing: -0.005em; color: var(--black); transition: color 0.2s ease; }
+    a.cmethod:hover .cmethod__value { color: var(--dark-teal); }
+    .cmethod__arrow { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); color: var(--gray-3); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), color 0.2s ease; }
+    .cmethod__arrow svg { width: 20px; height: 20px; display: block; }
+    a.cmethod:hover .cmethod__arrow { color: var(--dark-teal); transform: translateY(-50%) translateX(4px); }
+
+    .cexpect { border-top: 1px solid var(--gray-2); padding-top: 26px; }
+    .cexpect__title { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dark-teal); margin-bottom: 16px; }
+    .cexpect__list { display: flex; flex-direction: column; gap: 12px; }
+    .cexpect__item { position: relative; padding-left: 28px; font-size: 15px; line-height: 1.55; color: var(--gray-6); }
+    .cexpect__item svg { position: absolute; left: 0; top: 2px; width: 17px; height: 17px; color: var(--dark-teal); }
+
+    /* right, form card */
+    .cform-card { background: var(--gray-0); border: 1px solid var(--gray-2); border-radius: var(--radius-section); padding: clamp(28px, 3vw, 44px); }
+    .cform-card__head { margin-bottom: 26px; }
+    .cform-card__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.12; letter-spacing: -0.015em; color: var(--black); margin-bottom: 8px; }
+    .cform-card__sub { font-size: 14.5px; line-height: 1.55; color: var(--gray-5); }
+    .cform { display: flex; flex-direction: column; gap: 18px; }
+    .cform__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .cfield { display: flex; flex-direction: column; gap: 8px; }
+    .cfield label { font-size: 13px; font-weight: 600; color: var(--gray-6); letter-spacing: 0.01em; }
+    .cfield input, .cfield select, .cfield textarea {
+      font-family: var(--font-body); font-size: 15px; color: var(--black);
+      background: var(--white); border: 1px solid var(--gray-2); border-radius: 11px;
+      padding: 13px 15px; width: 100%; transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+    .cfield textarea { resize: vertical; min-height: 124px; line-height: 1.55; }
+    .cfield select { appearance: none; -webkit-appearance: none; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7688' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 15px center; padding-right: 40px; }
+    .cfield input::placeholder, .cfield textarea::placeholder { color: var(--gray-4); }
+    .cfield input:focus, .cfield select:focus, .cfield textarea:focus { outline: none; border-color: var(--dark-teal); box-shadow: 0 0 0 3px rgba(0,132,125,0.12); }
+    .cform__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+    .cform__note { font-size: 12.5px; color: var(--gray-4); line-height: 1.5; }
+    .cform__submit { background: var(--black); color: #fff; border: none; cursor: pointer; font-family: var(--font-body); font-weight: 500; font-size: 15px; padding: 13px 26px; border-radius: 34px; display: inline-flex; align-items: center; gap: 9px; transition: background 0.2s ease, transform 0.15s ease; }
+    .cform__submit:hover { background: #15233d; transform: translateY(-1px); }
+    .cform__submit svg { width: 16px; height: 16px; }
+
+    /* success state */
+    .cform-success { display: none; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 36px 12px; }
+    .cform-success.show { display: flex; }
+    .cform-success__ico { width: 56px; height: 56px; border-radius: 50%; background: var(--pale-teal); color: var(--dark-teal); display: grid; place-items: center; }
+    .cform-success__ico svg { width: 28px; height: 28px; }
+    .cform-success h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; color: var(--black); letter-spacing: -0.01em; }
+    .cform-success p { font-size: 15px; color: var(--gray-5); line-height: 1.6; max-width: 360px; }
+
+    /* ---- VALUES (identical to Over ons, "Waar we voor staan") ---- */
+    .vals__head { text-align: center; max-width: 640px; margin: 0 auto 44px; }
+    .vals__head .eyebrow { color: var(--gray-6); justify-content: center; margin-bottom: 16px; }
+    .vals__head .eyebrow::before { display: none; }
+    .vals__head h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 5vw, 68px); color: var(--black); letter-spacing: -0.02em; line-height: 1; }
+    .vals__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .val-item { position: relative; overflow: hidden; border-radius: var(--radius-card); padding: 34px; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-start; color: #fff; }
+    .val-item__body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; max-width: 460px; }
+    .val-item h3 { font-family: var(--font-body); font-weight: 500; font-size: 21px; line-height: 1.2; color: #fff; letter-spacing: -0.005em; }
+    .val-item p { font-size: 14.5px; line-height: 1.55; color: rgba(255,255,255,0.86); }
+    .val-item--video { background: #0a1f1f; }
+    .val-item--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .val-item--video::after { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(4,14,31,0.15), rgba(4,14,31,0.72)); }
+    .val-item--teal { background: var(--dark-teal); }
+    .val-item--wide { grid-column: 1 / -1; min-height: 340px; background: #0d2b2b; border: none; }
+    .val-item--wide::after { content: ""; position: absolute; inset: 0; z-index: 0; background: rgba(4,14,31,0.18); }
+    .val-item__ph { position: absolute; z-index: 1; right: 24px; bottom: 20px; font-size: 12px; font-style: italic; color: rgba(255,255,255,0.6); text-align: right; max-width: 320px; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 1000px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 44px; }
+      .cinfo__lead { max-width: none; }
+    }
+    @media (max-width: 760px) {
+      .chero-wrap { padding-top: calc(34px + 14px + 18px); }
+      .chero-media { aspect-ratio: 4 / 3; }
+      .cform__row { grid-template-columns: 1fr; gap: 18px; }
+      .vals__grid { grid-template-columns: 1fr; }
+      .val-item--wide { grid-column: auto; }
+    }
+  
+    /* ============================================================
+       CONCURRENTIE-CHECK (demo 03-12). Hergebruikt chero, cform-card,
+       cfield en cform__submit van de contactpagina. Nieuw is alleen:
+       stappenregel, voortgangslijst, rapportraster en de blur.
+       ============================================================ */
+    .navbar__nav a[aria-current="page"], .navbar__mobile a[aria-current="page"] { background: var(--gray-1); color: var(--black); }
+    .cc-wrap { padding: clamp(36px, 4vw, 56px) 0 clamp(64px, 7vw, 104px); }
+    .cc-card { max-width: 720px; margin: 0 auto; }
+    .cc-step { display: none; }
+    .cc-step.is-on { display: block; animation: ccIn .22s ease-out both; }
+    @keyframes ccIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .cc-stepline { font-size: 13px; font-weight: 600; color: var(--gray-5); margin-bottom: 14px; }
+    .cc-stepline b { color: var(--black); font-weight: 600; }
+    .cfield__err { font-size: 13px; color: #b4232a; display: none; }
+    .cfield.has-err .cfield__err { display: block; }
+    .cfield.has-err input { border-color: #b4232a; }
+
+    /* Stap 1: wie zijn je concurrenten (G6: rand plus native radio, niet alleen kleur) */
+    .cc-who { border: none; margin: 26px 0 0; padding: 0; min-width: 0; }
+    .cc-who legend { font-size: 13px; font-weight: 600; color: var(--gray-6); letter-spacing: 0.01em; padding: 0; margin-bottom: 8px; }
+    .cc-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cc-opt { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; border: 1px solid var(--gray-3); border-radius: 12px; padding: 14px 14px 13px; cursor: pointer; transition: border-color .15s ease; }
+    .cc-opt:hover { border-color: var(--gray-4); }
+    .cc-opt:has(input:checked) { border-color: var(--dark-teal); box-shadow: inset 0 0 0 1px var(--dark-teal); }
+    .cc-opt input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--dark-teal); }
+    .cc-opt b { display: block; font-size: 15px; font-weight: 600; color: var(--black); }
+    .cc-opt small { display: block; font-size: 13px; color: var(--gray-5); margin-top: 3px; line-height: 1.45; }
+    .cc-pane { margin-top: 16px; }
+    .cc-pane[hidden] { display: none; }
+    .cc-comp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .cc-comp .cfield label span { font-weight: 400; color: var(--gray-4); }
+    .cc-go { display: flex; justify-content: flex-end; margin-top: 22px; }
+    .cc-go .cform__submit { min-height: 48px; justify-content: center; }
+
+    /* Stap 2: wat we doen, één voortgangsbalk die één keer volloopt */
+    .cc-tasks { display: flex; flex-direction: column; border-top: 1px solid var(--gray-2); }
+    .cc-task { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--gray-2); font-size: 15px; color: var(--gray-4); transition: color .2s ease; }
+    .cc-task__mark { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--gray-3); display: grid; place-items: center; }
+    .cc-task__mark svg { width: 11px; height: 11px; opacity: 0; }
+    .cc-task.is-now { color: var(--black); }
+    .cc-task.is-now .cc-task__mark { border-color: var(--dark-teal); }
+    .cc-task.is-done { color: var(--black); }
+    .cc-task.is-done .cc-task__mark { background: var(--dark-teal); border-color: var(--dark-teal); color: #fff; }
+    .cc-task.is-done .cc-task__mark svg { opacity: 1; }
+    .cc-task__state { font-size: 13px; color: var(--gray-5); }
+    /* Laden (09-12): draaiende ring op de actieve rij, wisselende regel eronder, balk met percentage,
+       en de bol draait rond tot het klaar is. Alleen zolang er gewacht wordt; bij klaar staat alles stil. */
+    .cc-task__tekst { display: flex; flex-direction: column; min-width: 0; }
+    .cc-task__sub { font-size: 12.5px; line-height: 1.4; color: var(--gray-5); height: 0; opacity: 0; overflow: hidden; transition: opacity .2s ease, height .25s ease; white-space: nowrap; text-overflow: ellipsis; }
+    .cc-task.is-now .cc-task__sub { height: 18px; opacity: 1; margin-top: 3px; }
+    .cc-task__sub.is-wissel { opacity: 0; }
+    .cc-task.is-done .cc-task__sub { transition: none; }
+    .cc-task.is-now .cc-task__mark { border-color: rgba(0,132,125,.2); border-top-color: var(--dark-teal); animation: cc-ring .75s linear infinite; }
+    @keyframes cc-ring { to { transform: rotate(360deg); } }
+    .cc-task.is-done .cc-task__mark { animation: cc-pop .26s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes cc-pop { from { transform: scale(.55); } to { transform: scale(1); } }
+    .cc-voortgang { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+    .cc-voortgang__balk { flex: 1; height: 4px; border-radius: 4px; background: var(--gray-2); overflow: hidden; }
+    .cc-voortgang__balk i { display: block; height: 100%; width: 100%; background: var(--dark-teal); border-radius: 4px; transform-origin: left; transform: scaleX(0); }
+    .cc-voortgang__pct { font-size: 13px; font-weight: 600; color: var(--gray-6); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+    #cc-bol.is-zoekt .gb-bol__beeld { animation: gb-draai 3.4s linear infinite; }
+
+    /* Stap 3: het rapport */
+    .cc-report { background: var(--white); border: 1px solid var(--gray-2); border-radius: 15px; padding: 22px 22px 8px; margin-bottom: 26px; }
+    .cc-report__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .cc-report__site { font-family: var(--font-display); font-size: 22px; letter-spacing: -0.01em; }
+    .cc-report__meta { font-size: 13px; color: var(--gray-5); }
+    .cc-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); }
+    .cc-grid > div { padding: 10px 8px 10px 0; font-size: 15px; border-top: 1px solid var(--gray-2); overflow-wrap: anywhere; }
+    .cc-grid .cc-col { font-size: 12.5px; font-weight: 600; color: var(--gray-5); border-top: none; padding-top: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cc-grid .cc-row b { display: inline-block; min-width: 1.4em; color: var(--dark-teal); }
+    .cc-grid .cc-row { grid-column: 1 / -1; font-size: 13px; color: var(--gray-6); font-weight: 600; padding-bottom: 2px; padding-top: 14px; }
+    .cc-grid .cc-you { font-weight: 600; }
+    .cc-grid .cc-grp { grid-column: 1 / -1; font-family: var(--font-display); font-size: 18px; letter-spacing: -0.01em; color: var(--black); border-top: 1px solid var(--gray-3); padding-top: 18px; margin-top: 6px; }
+    .cc-grid .cc-grp + .cc-row { border-top: none; padding-top: 6px; }
+    .cc-hide { filter: blur(6px); user-select: none; pointer-events: none; }
+    /* Gemeten cel: teken plus kort woord, verschijnt één keer scherp uit de waas */
+    .cc-grid > div.is-gemeten { animation: cc-scherp .45s ease-out both; }
+    @keyframes cc-scherp { from { filter: blur(6px); opacity: .5; } to { filter: none; opacity: 1; } }
+    .cc-uit { display: inline-flex; align-items: flex-start; gap: 8px; font-weight: 600; color: var(--black); line-height: 1.3; }
+    .cc-uit svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+    .cc-uit--goed svg { fill: var(--dark-teal); }
+    .cc-uit--half svg { fill: #c27a12; stroke: #c27a12; }
+    .cc-uit--mis svg { fill: #c2413a; }
+    .cc-uit > span { overflow-wrap: normal; }
+    @media (prefers-reduced-motion: reduce) { .cc-grid > div.is-gemeten { animation: none; } }
+    /* Telefoon: vier kolommen zijn te smal voor de gemeten regel, dus per site één regel onder elkaar */
+    @media (max-width: 560px) {
+      .cc-grid > div[data-naam] { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 38%) 1fr; align-items: center; column-gap: 12px; padding: 9px 0; }
+      .cc-grid > div[data-naam]::before { content: attr(data-naam); font-size: 13px; font-weight: 500; color: var(--gray-5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cc-grid > div[data-naam] + div[data-naam] { border-top-style: dashed; }
+    }
+    .cc-fout { display: block; margin: 0 0 12px; }
+    .cc-fout[hidden] { display: none; }
+    /* Stap 3 (09-12): rapport en formulier naast elkaar, zodat je de waas én de vraag in één oogopslag ziet */
+    .cc-card { transition: max-width .3s ease; }
+    .cc-card.is-breed { max-width: 1120px; }
+    #cc-3.is-on { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 20px 40px; align-items: start; }
+    #cc-3 .cc-stepline { grid-column: 1 / -1; margin-bottom: 0; }
+    #cc-3 .cc-report { margin-bottom: 0; padding: 18px 18px 4px; }
+    #cc-3 .cc-report__site { font-size: 20px; }
+    #cc-3 .cc-grid > div { padding: 7px 8px 7px 0; font-size: 14px; }
+    #cc-3 .cc-grid .cc-row { padding-top: 10px; font-size: 12.5px; }
+    #cc-3 .cform { gap: 14px; }
+    #cc-3 .cform-card__title { font-size: clamp(24px, 2.3vw, 28px); }
+    @media (max-width: 960px) {
+      #cc-3.is-on { grid-template-columns: 1fr; gap: 18px; }
+      /* Smal: alleen de bovenkant van het rapport, die naar onderen vervaagt, zodat de vraag meteen in beeld komt */
+      #cc-3 .cc-report { max-height: 300px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+    }
+    .cc-done h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.015em; margin-bottom: 12px; }
+    .cc-done p { font-size: 15.5px; line-height: 1.6; color: var(--gray-6); max-width: 52ch; }
+    .cc-done p + p { margin-top: 10px; }
+    .cform__submit:active { transform: scale(.97); }
+    .cc-acties { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
+    .cc-back { display: inline-flex; align-items: center; gap: 7px; background: none; border: none; font: inherit; font-size: 14px; color: var(--gray-5); cursor: pointer; padding: 12px 0; min-height: 44px; transition: color .18s ease, gap .2s ease; }
+    .cc-back svg { width: 15px; height: 15px; }
+    .cc-back:hover, .cc-back:focus-visible { color: var(--black); gap: 10px; }
+    .cfield__hint { font-size: 12.5px; line-height: 1.45; color: var(--gray-5); margin-top: 6px; }
+    .cfield.has-err .cfield__hint { display: none; }
+    @media (max-width: 760px) {
+      .cc-opts, .cc-comp { grid-template-columns: 1fr; }
+      .cc-go .cform__submit { width: 100%; }
+      .cc-report { padding: 18px 16px 6px; }
+      .cc-grid > div { font-size: 14px; }
+      .cc-lang { display: none; }
+      .cc-num::before { content: "Nr. "; }
+      .cform__foot { flex-direction: column-reverse; align-items: stretch; }
+      .cform__foot .cform__submit { justify-content: center; min-height: 48px; }
+      .cc-acties { flex-direction: column-reverse; align-items: stretch; gap: 4px; }
+      .cc-back { justify-content: center; }
+      .cform__note { max-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cc-step.is-on { animation: none; }
+      .cc-task { transition: none; }
+      .cc-task.is-now .cc-task__mark, .cc-task.is-done .cc-task__mark, #cc-bol.is-zoekt .gb-bol__beeld { animation: none; }
+      .cc-task__sub { transition: none; }
+      .cform__submit:active { transform: none; }
+    }
+    .gb-bol--hero { --d: 84px; margin: 0 auto 26px; }
+    .cc-bolvak { display: flex; justify-content: center; padding: 6px 0 24px; }
+    .cc-bolvak .gb-bol { --d: 112px; }
+    .cc-dienst { font-family: var(--font-display); font-size: 19px; line-height: 1.3; color: var(--black); margin-top: 22px !important; }
+    .cc-verder { padding: 0 0 clamp(56px, 6vw, 88px); text-align: center; }
+    .cc-verder p { max-width: 62ch; margin: 0 auto; font-size: 15px; line-height: 1.6; color: var(--gray-6); }
+    .cc-verder a { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; font-weight: 500; color: var(--dark-teal); white-space: nowrap; transition: gap 0.2s ease, color 0.18s ease; }
+    .cc-verder a svg { width: 15px; height: 15px; }
+    @media (max-width: 760px) { .cc-verder a { min-height: 44px; } }
+    .cc-verder a:hover, .cc-verder a:focus-visible { gap: 9px; color: var(--deep-teal); }
+    .cc-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    @media (max-width: 760px) { .cc-bolvak .gb-bol { --d: 96px; } .gb-bol--hero { --d: 72px; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://talynd.com/concurrentie-check",
+    "url": "https://talynd.com/concurrentie-check",
+    "name": "Gratis concurrentie-check",
+    "description": "Gratis concurrentieanalyse: vul je website in en zie hoe je ervoor staat naast je concurrenten: je plek in Google, je reviews, of je adverteert, of je bezoekers meet en wat er met een aanvraag gebeurt.",
+    "inLanguage": "nl-NL",
+    "isPartOf": { "@type": "WebSite", "name": "Talynd", "url": "https://talynd.com" },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://talynd.com" },
+        { "@type": "ListItem", "position": 2, "name": "Diensten", "item": "https://talynd.com/diensten" },
+        { "@type": "ListItem", "position": 3, "name": "Gratis concurrentie-check", "item": "https://talynd.com/concurrentie-check" }
+      ]
+    },
+    "mainEntity": {
+      "@type": "Service",
+      "name": "Gratis concurrentie-check",
+      "serviceType": "Concurrentieanalyse en go-to-market plan",
+      "description": "Een rapport dat je website naast die van je concurrenten legt: plek in Google, reviews, advertenties, meten van bezoekers en wat er met een aanvraag gebeurt. Eerste stap naar een go-to-market plan met marktonderzoek en leadlijsten.",
+      "provider": { "@id": "https://talynd.com/#organization" },
+      "areaServed": { "@type": "Country", "name": "Netherlands" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+    }
+  }
+  </script>
+</head>
+
+<body class="cpage">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar--boxed" id="navbar">
+    <div class="navbar__inner">
+      <a href="/" class="navbar__logo"><img src="assets/logos/talynd-white.webp" alt="Talynd" width="120" height="33" /></a>
+      <div class="navbar__nav">
+        <a href="diensten">Diensten</a>
+        <a href="concurrentie-check" class="active">Concurrentie-check</a>
+        <a href="portfolio">Portfolio</a>
+        <a href="over-ons">Over ons</a>
+        <a href="contact">Contact</a>
+      </div>
+      <div class="navbar__spacer"></div>
+      <a href="contact" class="navbar__cta-btn">Gratis kennismaking</a>
+      <button class="navbar__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="navbar__mobile" id="navMobile">
+        <a href="diensten">Diensten</a>
+        <a href="concurrentie-check" class="active">Concurrentie-check</a>
+        <a href="portfolio">Portfolio</a>
+        <a href="over-ons">Over ons</a>
+        <a href="contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  
+  <!-- ============ HERO (zelfde opbouw als Contact) ============ -->
+  <div class="chero-wrap">
+    <header class="chero">
+      <div class="chero__inner">
+        <span class="gb-bol gb-bol--hero" aria-hidden="true"><span class="gb-bol__glas"><span class="gb-bol__beeld"></span><span class="gb-bol__mist"></span></span><svg class="gb-bol__voet" viewBox="0 0 70 30" preserveAspectRatio="none"><path class="v-lijf" d="M8 6 Q35 14 62 6 L68 27 Q35 32 2 27 Z"/><path class="v-glans" d="M9 9 Q35 17 61 9 L63 14 Q35 22 7 14 Z"/><path class="v-rand" d="M8 6 Q35 14 62 6"/></svg></span>
+        <h1 class="chero__title">Gratis concurrentie-check</h1>
+        <p class="chero__sub">Je digitale butler legt je website naast die van je concurrenten. Je ziet je plek in Google, je reviews, of je adverteert, of je bezoekers meet en wat er met een aanvraag gebeurt.</p>
+      </div>
+    </header>
+  </div>
+
+  <!-- ============ DE CHECK: 3 stappen in één kaart ============ -->
+  <section class="cc-wrap">
+    <div class="container">
+      <div class="cform-card cc-card" id="cc">
+
+        <!-- STAP 1: website invullen -->
+        <div class="cc-step is-on" id="cc-1" aria-labelledby="cc-1-t">
+          <p class="cc-stepline">Stap 1 van 3</p>
+          <form class="cform" id="ccStart" novalidate>
+            <div class="cfield" id="f-site">
+              <label for="cc-site" id="cc-1-t">Adres van je website</label>
+              <input type="text" id="cc-site" name="website" inputmode="url" autocomplete="url" placeholder="jouwbedrijf.nl" required />
+              <span class="cfield__err" role="alert">Vul het adres van je website in, bijvoorbeeld jouwbedrijf.nl</span>
+            </div>
+
+            <fieldset class="cc-who">
+              <legend>Wie zijn je concurrenten?</legend>
+              <div class="cc-opts">
+                <label class="cc-opt"><input type="radio" name="keuze" value="zelf" checked /><span><b>Ik vul ze zelf in</b><small>Je weet het best met wie je klanten je vergelijken</small></span></label>
+                <label class="cc-opt"><input type="radio" name="keuze" value="zoek" /><span><b>Zoek ze voor mij</b><small>We nemen de drie die bovenaan staan in Google</small></span></label>
+              </div>
+            </fieldset>
+
+            <div class="cc-pane" id="cc-pane-zelf">
+              <div class="cc-comp">
+                <div class="cfield" id="f-c1">
+                  <label for="cc-c1">Concurrent 1</label>
+                  <input type="text" id="cc-c1" inputmode="url" placeholder="concurrent.nl" />
+                  <span class="cfield__err">Vul minstens één concurrent in, bijvoorbeeld concurrent.nl</span>
+                </div>
+                <div class="cfield" id="f-c2">
+                  <label for="cc-c2">Concurrent 2 <span>(mag leeg)</span></label>
+                  <input type="text" id="cc-c2" inputmode="url" placeholder="concurrent.nl" />
+                  <span class="cfield__err">Vul een websiteadres in, bijvoorbeeld concurrent.nl</span>
+                </div>
+                <div class="cfield" id="f-c3">
+                  <label for="cc-c3">Concurrent 3 <span>(mag leeg)</span></label>
+                  <input type="text" id="cc-c3" inputmode="url" placeholder="concurrent.nl" />
+                  <span class="cfield__err">Vul een websiteadres in, bijvoorbeeld concurrent.nl</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cc-pane" id="cc-pane-zoek" hidden>
+              <div class="cfield" id="f-vak">
+                <label for="cc-vak">Je vak en je plaats</label>
+                <input type="text" id="cc-vak" placeholder="installateur Haarlem" />
+                <span class="cfield__err">Vul je vak en je plaats in, bijvoorbeeld installateur Haarlem</span>
+              </div>
+            </div>
+
+            <div class="cc-go">
+              <button type="submit" class="cform__submit">Start de check <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- STAP 2: we kijken rond -->
+        <div class="cc-step" id="cc-2" aria-live="polite">
+          <p class="cc-stepline">Stap 2 van 3</p>
+          <div class="cc-bolvak"><span class="gb-bol" aria-hidden="true" id="cc-bol" style="--helder:0"><span class="gb-bol__glas"><span class="gb-bol__beeld"></span><span class="gb-bol__mist"></span></span><svg class="gb-bol__voet" viewBox="0 0 70 30" preserveAspectRatio="none"><path class="v-lijf" d="M8 6 Q35 14 62 6 L68 27 Q35 32 2 27 Z"/><path class="v-glans" d="M9 9 Q35 17 61 9 L63 14 Q35 22 7 14 Z"/><path class="v-rand" d="M8 6 Q35 14 62 6"/></svg></span></div>
+          <div class="cc-tasks"><div class="cc-task" data-i="0"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam">Je website en systemen lezen</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div><div class="cc-task" data-i="1"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam" id="cc-task-2">Je concurrenten bekijken</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div><div class="cc-task" data-i="2"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam">Google, reviews en advertenties vergelijken</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div><div class="cc-task" data-i="3"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam">Rapport opstellen</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div></div>
+          <div class="cc-voortgang" aria-hidden="true"><div class="cc-voortgang__balk"><i id="cc-balk"></i></div><span class="cc-voortgang__pct" id="cc-pct">0%</span></div>
+        </div>
+
+        <!-- STAP 3: rapport, deels onscherp, plus formulier -->
+        <div class="cc-step" id="cc-3">
+          <p class="cc-stepline">Stap 3 van 3</p>
+          <div class="cc-report" aria-label="Voorproef van je rapport">
+            <div class="cc-report__head">
+              <span class="cc-report__site" data-site></span>
+              <span class="cc-report__meta" id="cc-meta"></span>
+            </div>
+            <div class="cc-grid" id="cc-grid"></div>
+          </div>
+
+          <form class="cform" id="ccForm" novalidate>
+            <div class="cform-card__head" style="margin-bottom:6px">
+              <h2 class="cform-card__title">Waar mag je butler het rapport bezorgen?</h2>
+              <p class="cform-card__sub" id="cc-formsub"></p>
+            </div>
+            <div class="cform__row">
+              <div class="cfield" id="f-name">
+                <label for="cc-name">Naam</label>
+                <input type="text" id="cc-name" name="name" autocomplete="name" placeholder="Voor- en achternaam" required />
+                <span class="cfield__err">Vul je naam in, bijvoorbeeld Sanne de Vries</span>
+              </div>
+              <div class="cfield" id="f-company">
+                <label for="cc-company">Bedrijf</label>
+                <input type="text" id="cc-company" name="company" autocomplete="organization" placeholder="Bedrijfsnaam" required />
+                <span class="cfield__err">Vul de naam van je bedrijf in</span>
+              </div>
+            </div>
+            <div class="cform__row">
+              <div class="cfield" id="f-email">
+                <label for="cc-email">Zakelijk e-mailadres</label>
+                <input type="email" id="cc-email" name="email" autocomplete="email" placeholder="naam@bedrijf.nl" required />
+                <span class="cfield__err">Vul een e-mailadres in, bijvoorbeeld naam@bedrijf.nl</span>
+              </div>
+              <div class="cfield" id="f-phone">
+                <label for="cc-phone">Telefoon</label>
+                <input type="tel" id="cc-phone" name="phone" autocomplete="tel" aria-describedby="cc-phone-hint" placeholder="06 12 34 56 78" required />
+                <span class="cfield__err">Vul een telefoonnummer in, bijvoorbeeld 06 12 34 56 78</span>
+                <p class="cfield__hint" id="cc-phone-hint">We bellen je kort om het rapport met je door te lopen.</p>
+              </div>
+            </div>
+            <input type="hidden" name="website" id="cc-site-h" />
+            <input type="hidden" name="keuze" id="cc-keuze-h" />
+            <input type="hidden" name="concurrenten" id="cc-conc-h" />
+            <input type="hidden" name="vak_en_plaats" id="cc-vak-h" />
+            <input type="hidden" name="meting_meetcode" id="cc-meet-h" />
+            <input type="hidden" name="_subject" id="cc-subject-h" />
+            <label class="cc-hp" aria-hidden="true">Laat dit veld leeg <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+            <div class="cform__foot">
+              <p class="cform__note">Eén check per e-mailadres. We gebruiken je gegevens alleen voor dit rapport en het gesprek erover. Lees ons <a href="privacybeleid" style="color:var(--dark-teal);">privacybeleid</a>.</p>
+              <p class="cfield__err cc-fout" id="cc-fout" role="alert" tabindex="-1" hidden>Versturen lukte niet. Probeer het opnieuw of mail ons op <a href="mailto:info@talynd.com">info@talynd.com</a>.</p>
+              <div class="cc-acties">
+                <button type="button" class="cc-back" id="ccBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 18 5 12 11 6"/></svg> Gegevens aanpassen</button>
+                <button type="submit" class="cform__submit">Bezorg mijn rapport <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- KLAAR -->
+        <div class="cc-step cc-done" id="cc-4" aria-live="polite">
+          <h3 tabindex="-1" id="cc-4-t">Je rapport komt eraan</h3>
+          <p>We sturen het volledige rapport voor <b data-site></b> binnen één werkdag naar <b id="cc-mailto"></b>.</p>
+          <p id="cc-callnote">Daarna bellen we je om het samen door te lopen.</p>
+          <p id="cc-dup" hidden>Voor dit e-mailadres liep al een check. We sturen dat rapport nog een keer.</p>
+          <p class="cc-dienst">Tot uw dienst.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VERDER: één regel naar het go-to-market plan op Diensten ============ -->
+  <section class="cc-verder">
+    <div class="container">
+      <p>Na de check maken we op verzoek een go-to-market plan: marktonderzoek, een leadlijst en opvolging in je klantsysteem.
+        <a href="diensten#go-to-market">Zo werkt het go-to-market plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wm wm--footer" aria-hidden="true">
+  <!-- include:mark -->
+<svg class="wm__svg" viewBox="100 100 312 312" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path class="wm__v1" d="M256 256 L256 102 A154 154 0 0 1 410 256 Z"/><path class="wm__v2" d="M256 256 L256 410 A154 154 0 0 1 102 256 Z"/><rect class="wm__v3" x="154" y="154" width="102" height="102"/><rect class="wm__v4" x="256" y="256" width="102" height="102"/><rect class="wm__v5" x="256" y="154" width="102" height="102"/><rect class="wm__v6" x="154" y="256" width="102" height="102"/><path class="wm__omtrek" d="M154 154 L256 154 L256 102 A154 154 0 0 1 410 256 L358 256 L358 358 L256 358 L256 410 A154 154 0 0 1 102 256 L154 256 Z"/><path class="wm__binnen" d="M256 154 L256 358 M154 256 L358 256 M154 154 L358 154 M358 256 L358 358 M154 256 L154 358 M154 358 L256 358"/></svg>
+  <!-- /include:mark -->
+    </div>
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <p class="footer__tagline">Wij bouwen het. Jij houdt het.</p>
+          <p class="footer__tagline footer__tagline--sub">Twee mensen uit Amsterdam die het herhaalwerk in je bedrijf overnemen.</p>
+          <p class="footer__slot">Tot uw dienst.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Portfolio</h4>
+          <a href="portfolio#zeker-wonen">Zeker Wonen Fondsen</a>
+          <a href="portfolio#via-vastgoed">VIA Vastgoed</a>
+          <a href="portfolio#yns">YNS Spain</a>
+          <a href="portfolio#reformed-collective">Reformed Collective</a>
+          <a href="portfolio#cs-cleaning">CS Cleaning Service</a>
+          <a href="portfolio">Alle cases</a>
+        </div>
+        <div class="footer__col">
+          <h4>Bedrijf</h4>
+          <a href="diensten">Diensten</a>
+          <a href="over-ons">Over ons</a>
+          <a href="concurrentie-check">Concurrentie-check</a>
+          <a href="contact">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <a href="mailto:info@talynd.com">info@talynd.com</a>
+          <a href="tel:+31850043927">+31 85 004 3927</a>
+          <a href="https://www.instagram.com/talynd.ai/" target="_blank" rel="noopener" class="footer__soc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <a href="https://www.linkedin.com/company/talynd/" target="_blank" rel="noopener" class="footer__soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__legal-wrap">
+          <p class="footer__legal">© 2026 Talynd · KVK 99836882 · H.J.E. Wenckebachweg 6, 1096 AN Amsterdam</p>
+          <nav class="footer__legal-links">
+            <a href="beveiliging">Beveiliging</a>
+            <a href="voorwaarden">Voorwaarden</a>
+            <a href="privacybeleid">Privacybeleid</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="footer__close">
+      <div class="footer__wm" aria-hidden="true"><span>Talynd</span></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=26b9d548"></script>
+  <script>
+  /* =========================================================
+     CONCURRENTIE-CHECK. De aanvraag gaat naar het Formspree-formulier van de
+     contactpagina zolang VERZENDEN op true staat. Bij livegang: zie de startnote in de
+     map (endpoint, dubbelcheck op de server, geen echte cijfers in
+     de HTML).
+     ========================================================= */
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* Versturen: staat UIT. Aan = true, dan gaat de aanvraag naar het Formspree-formulier
+       van de contactpagina. Eerst kiezen of het daar heen mag (startnote, keuze K4). */
+    var VERZENDEN = true;
+    var FORMSPREE = "https://formspree.io/f/mbdedboa";
+    var site = "";
+    function $(id) { return document.getElementById(id); }
+    function show(n) {
+      [1,2,3,4].forEach(function (i) { $("cc-" + i).classList.toggle("is-on", i === n); });
+      $("cc").classList.toggle("is-breed", n === 3);
+      var top = $("cc").getBoundingClientRect().top + window.scrollY - 96;
+      if (window.scrollY > top || n === 3) window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
+    }
+    function clean(v) {
+      v = (v || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
+      return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v) ? v : "";
+    }
+    function setSite() { document.querySelectorAll("[data-site]").forEach(function (el) { el.textContent = site; }); }
+
+    /* Top 5 uit de metricsnote (ranglijst 03-12). De waarden hieronder zijn opvulling
+       onder de waas: geen enkele rij staat scherp, want er is nog geen meting (09-12). */
+    /* Rij 1 meten we echt en gratis (api/meet: meetcode op de homepage). De rest blijft onscherp tot het rapport. */
+    var TOP5 = [
+      ["Meet bezoekers en advertenties", ["Alleen bezoekers", "Google en Meta", "Google", "Alleen bezoekers"], "meet"],
+      ["Plek in Google op je vak en plaats", ["7e", "1e", "2e", "4e"]],
+      ["Google-reviews, score en aantal", ["4,1 · 18", "4,7 · 142", "4,5 · 96", "4,8 · 51"]],
+      ["Adverteert nu", ["nee", "Google en Facebook", "Facebook", "Google"]],
+      ["Aanvraag komt direct in een klantsysteem", ["nee", "ja", "nee", "ja"]]
+    ];
+    var keuze = "zelf", conc = [], vak = "";
+
+    /* Stap 1: keuze zelf invullen (standaard) of laten zoeken */
+    document.querySelectorAll('input[name="keuze"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        keuze = this.value;
+        $("cc-pane-zelf").hidden = keuze !== "zelf";
+        $("cc-pane-zoek").hidden = keuze !== "zoek";
+      });
+    });
+    function err(id, on) { $(id).classList.toggle("has-err", on); return on; }
+    ["site", "c1", "c2", "c3", "vak"].forEach(function (k) {
+      $("cc-" + k).addEventListener("input", function () { $("f-" + k).classList.remove("has-err"); });
+    });
+
+    $("ccStart").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var eerste = null;
+      site = clean($("cc-site").value);
+      if (err("f-site", !site)) eerste = $("cc-site");
+      conc = []; vak = "";
+      if (keuze === "zelf") {
+        ["c1", "c2", "c3"].forEach(function (k) {
+          var ruw = $("cc-" + k).value.trim(), d = clean(ruw);
+          var fout = ruw !== "" && (!d || d === site);
+          err("f-" + k, fout);
+          if (fout && !eerste) eerste = $("cc-" + k);
+          if (d && d !== site && conc.indexOf(d) < 0) conc.push(d);
+        });
+        if (!conc.length && !$("f-c1").classList.contains("has-err")) { err("f-c1", true); if (!eerste) eerste = $("cc-c1"); }
+      } else {
+        vak = $("cc-vak").value.trim();
+        if (err("f-vak", vak.length < 3) && !eerste) eerste = $("cc-vak");
+      }
+      if (eerste) { eerste.focus(); return; }
+      setSite();
+      var naam = site.split(".")[0].replace(/-/g, " ");
+      if (!$("cc-company").value) $("cc-company").value = naam.charAt(0).toUpperCase() + naam.slice(1);
+      $("cc-site-h").value = site;
+      $("cc-keuze-h").value = keuze;
+      $("cc-conc-h").value = conc.join(", ");
+      $("cc-vak-h").value = vak;
+      $("cc-task-2").textContent = keuze === "zelf" ? "Je concurrenten bekijken" : "Concurrenten zoeken op " + vak;
+      bouwRapport();
+      meet();
+      show(2); run();
+    });
+
+    /* Gratis meting: vult de cellen van rij 1. Lukt een site niet, dan blijft die cel onscherp, zonder melding. */
+    var TEKEN = {
+      goed: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      half: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.1" fill="none" stroke-width="1.8"/><path d="M8 .9a7.1 7.1 0 0 1 0 14.2z"/></svg>',
+      mis: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
+    };
+    function meet() {
+      var cellen = [].slice.call(document.querySelectorAll("[data-meet]"));
+      var hosts = cellen.map(function (c) { return c.getAttribute("data-meet"); });
+      if (!hosts.length) return;
+      var q = hosts.map(function (x) { return "s=" + encodeURIComponent(x); }).join("&");
+      var ctrl = window.AbortController ? new AbortController() : null;
+      if (ctrl) setTimeout(function () { ctrl.abort(); }, 15000);
+      fetch("/api/meet?" + q, ctrl ? { signal: ctrl.signal } : {})
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (uit) {
+          var samen = [];
+          cellen.forEach(function (c) {
+            var v = uit && uit[c.getAttribute("data-meet")];
+            if (!v || !Object.prototype.hasOwnProperty.call(TEKEN, v.stand)) return;
+            c.innerHTML = '<span class="cc-uit cc-uit--' + v.stand + '">' + TEKEN[v.stand] + '<span></span></span>';
+            c.querySelector(".cc-uit > span").textContent = v.tekst;
+            c.classList.remove("cc-hide"); c.removeAttribute("aria-hidden"); c.classList.add("is-gemeten");
+            samen.push(c.getAttribute("data-meet") + ": " + v.tekst);
+          });
+          $("cc-meet-h").value = samen.join(" | ");
+        })
+        .catch(function () { /* onscherp laten */ });
+    }
+
+    /* Stap 3: rapport met de top 5, jij plus je concurrenten */
+    function bouwRapport() {
+      var n = keuze === "zelf" ? conc.length : 3, g = $("cc-grid"), h = "";
+      g.style.setProperty("--cols", n + 1);
+      h += '<div class="cc-col">Jij</div>';
+      for (var i = 0; i < n; i++) {
+        h += keuze === "zelf"
+          ? '<div class="cc-col" title="' + conc[i] + '">' + conc[i] + '</div>'
+          : '<div class="cc-col cc-num"><span class="cc-lang">Concurrent </span>' + (i + 1) + '</div>';
+      }
+      TOP5.forEach(function (m, r) {
+        h += '<div class="cc-row"><b>' + (r + 1) + '</b>' + m[0] + '</div>';
+        for (var j = 0; j <= n; j++) {
+          var host = j === 0 ? site : (keuze === "zelf" ? conc[j - 1] : "");
+          var naam = j === 0 ? "Jij" : (keuze === "zelf" ? conc[j - 1] : "Concurrent " + j);
+          var meet = m[2] === "meet" ? (host ? ' data-meet="' + host + '"' : "") + ' data-naam="' + naam + '"' : "";
+          h += '<div class="' + ((j === 0 ? "cc-you " : "") + "cc-hide") + '"' + meet + ' aria-hidden="true">' + m[1][j] + '</div>';
+        }
+      });
+      g.innerHTML = h;
+      $("cc-meta").textContent = keuze === "zelf"
+        ? "Naast " + (n === 1 ? "1 concurrent" : n + " concurrenten") + " die je zelf koos"
+        : "Naast 3 concurrenten op “" + vak + "”";
+      $("cc-formsub").textContent = keuze === "zelf"
+        ? "Met alle vijf punten, de advertentie die bij je concurrenten het langst loopt en per punt wat je eraan kunt doen."
+        : "Met de namen van je concurrenten, alle vijf punten, hun langst lopende advertentie en per punt wat je eraan kunt doen.";
+    }
+
+    /* Stap 2: vier taken na elkaar, elk met een eigen tempo. De actieve rij draait en noemt wat er bekeken wordt,
+       de balk en het percentage lopen vloeiend mee en de mist in de draaiende bol klaart gelijk op. */
+    function run() {
+      var rows = [].slice.call(document.querySelectorAll(".cc-task")), bol = $("cc-bol");
+      /* Elke keer net anders: basistijd per rij maal een toeval, zoeken duurt het langst, opstellen het kortst */
+      function toeval(a, b) { return a + Math.random() * (b - a); }
+      var duur = reduce ? [200, 200, 200, 200] : [toeval(1100, 1900), toeval(1900, 2900), toeval(1300, 2300), toeval(700, 1300)];
+      /* Per rij een verloop met haperingen: stukken met verschillende snelheid en één of twee pauzes */
+      function verloop() {
+        var n = 2 + Math.floor(Math.random() * 3), tp = [0], pp = [0], k;
+        for (k = 1; k < n; k++) { tp.push(toeval(0.12, 0.88)); pp.push(Math.random()); }
+        tp.sort(); pp.sort(); tp.push(1); pp.push(1);
+        /* pauzes: na een punt blijft de voortgang even staan */
+        var t2 = [tp[0]], p2 = [pp[0]];
+        for (k = 1; k < tp.length; k++) {
+          t2.push(tp[k]); p2.push(pp[k]);
+          if (k < tp.length - 1 && Math.random() < 0.6) { var stil = Math.min(toeval(0.06, 0.16), (tp[k+1] - tp[k]) * 0.7); t2.push(tp[k] + stil); p2.push(pp[k]); }
+        }
+        return function (x) {
+          for (var j = 1; j < t2.length; j++) if (x <= t2[j]) {
+            var d = (x - t2[j-1]) / Math.max(1e-6, t2[j] - t2[j-1]);
+            return p2[j-1] + (p2[j] - p2[j-1]) * (1 - Math.pow(1 - d, 2));
+          }
+          return 1;
+        };
+      }
+      var curves = duur.map(function () { return reduce ? function (x) { return x; } : verloop(); });
+      var totaal = duur.reduce(function (s, d) { return s + d; }, 0);
+      var concNamen = conc.filter(Boolean);
+      var subs = [
+        [site, "contactformulier", "meetcode", "koppeling met een klantsysteem"],
+        keuze === "zelf" ? (concNamen.length ? concNamen : ["je concurrenten"]) : ["“" + vak + "” in Google", "de bovenste drie", "hun websites"],
+        ["plek in Google", "Google-reviews", "advertenties op Google en Meta", "meetcode en formulieren"],
+        ["vijf punten op een rij"]
+      ];
+      rows.forEach(function (r) { r.className = "cc-task"; r.querySelector(".cc-task__state").textContent = ""; r.querySelector(".cc-task__sub").textContent = ""; });
+      bol.style.setProperty("--helder", 0); bol.classList.toggle("is-zoekt", !reduce);
+      var start = performance.now(), wissel = null, huidig = -1;
+      function zetRij(i) {
+        if (i > 0) { var v = rows[i-1]; v.classList.remove("is-now"); v.classList.add("is-done"); v.querySelector(".cc-task__state").textContent = "klaar"; }
+        if (wissel) { clearInterval(wissel); wissel = null; }
+        if (i >= rows.length) return;
+        var rij = rows[i], sub = rij.querySelector(".cc-task__sub"), lijst = subs[i], k = 0;
+        rij.classList.add("is-now"); rij.querySelector(".cc-task__state").textContent = "bezig"; sub.textContent = lijst[0];
+        if (lijst.length > 1 && !reduce) wissel = setInterval(function () {
+          sub.classList.add("is-wissel");
+          setTimeout(function () { k = (k + 1) % lijst.length; sub.textContent = lijst[k]; sub.classList.remove("is-wissel"); }, 200);
+        }, toeval(420, 760));
+      }
+      (function frame(nu) {
+        var t = Math.min(totaal, nu - start), som = 0, i = 0;
+        while (i < duur.length && t >= som + duur[i]) { som += duur[i]; i++; }
+        if (i !== huidig) { zetRij(i); huidig = i; }
+        var deel = i < duur.length ? (t - som) / duur[i] : 0;
+        var pr = i < duur.length ? (som + duur[i] * curves[i](deel)) / totaal : 1;
+        $("cc-balk").style.transform = "scaleX(" + pr.toFixed(4) + ")";
+        $("cc-pct").textContent = Math.round(pr * 100) + "%";
+        bol.style.setProperty("--helder", pr.toFixed(3));
+        if (t < totaal) { requestAnimationFrame(frame); return; }
+        bol.classList.remove("is-zoekt");
+        setTimeout(function () { show(3); $("cc-name").focus({ preventScroll: true }); }, reduce ? 0 : 500);
+      })(start);
+    }
+
+    /* Stap 3: formulier. Knop blijft aan, ontbrekende velden worden getoond (G8) */
+    var velden = [["f-name","cc-name", function (v) { return v.trim().length > 1; }],
+                  ["f-company","cc-company", function (v) { return v.trim().length > 1; }],
+                  ["f-email","cc-email", function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }],
+                  ["f-phone","cc-phone", function (v) { return v.replace(/[^0-9]/g, "").length >= 9; }]];
+    velden.forEach(function (f) { $(f[1]).addEventListener("blur", function () { if (this.value) $(f[0]).classList.toggle("has-err", !f[2](this.value)); }); });
+    $("ccForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var eerste = null;
+      velden.forEach(function (f) { var ok = f[2]($(f[1]).value); $(f[0]).classList.toggle("has-err", !ok); if (!ok && !eerste) eerste = $(f[1]); });
+      if (eerste) { eerste.focus(); return; }
+      var mail = $("cc-email").value.trim().toLowerCase();
+      var gehad = JSON.parse(localStorage.getItem("cc-demo-mails") || "[]");
+      var dubbel = gehad.indexOf(mail) > -1;
+      $("cc-subject-h").value = "Concurrentie-check: " + site;
+      var fd = new FormData($("ccForm"));
+      if (fd.get("_gotcha")) return; /* spam: het onzichtbare veld is ingevuld */
+      function klaar() {
+        if (!dubbel) { gehad.push(mail); localStorage.setItem("cc-demo-mails", JSON.stringify(gehad)); }
+        $("cc-mailto").textContent = mail;
+        $("cc-dup").hidden = !dubbel;
+        show(4); $("cc-4-t").focus({ preventScroll: true });
+      }
+      if (!VERZENDEN) { klaar(); return; }
+      if (dubbel) fd.append("eerder_aangevraagd", "ja");
+      var knop = $("ccForm").querySelector(".cform__submit"), fout = $("cc-fout"), tekst = knop.innerHTML;
+      function mislukt() {
+        knop.disabled = false; knop.innerHTML = tekst;
+        fout.hidden = false; fout.focus({ preventScroll: true });
+      }
+      knop.disabled = true; knop.textContent = "Versturen…"; fout.hidden = true;
+      fetch(FORMSPREE, { method: "POST", body: fd, headers: { Accept: "application/json" } })
+        .then(function (res) { if (res.ok) klaar(); else mislukt(); })
+        .catch(mislukt);
+    });
+    $("ccBack").addEventListener("click", function () { show(1); $("cc-site").focus(); });
+
+  })();
+  </script>
+</body>
+</html>

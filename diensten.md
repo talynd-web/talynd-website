@@ -1,10 +1,48 @@
-# Acht bouwstenen die je handwerk overnemen.
+# Systemen die het handwerk uit je marketing en sales halen.
 
 Diensten
 
-Concrete systemen voor je marketing, je leads en je opvolging. Na de oplevering staat alles op jouw naam en beheer je het zelf.
+Na de oplevering staat alles op jouw naam en beheer je het zelf.
 
 Vertrouwd door
+
+## Wat wij bouwen
+
+Veeg voor meer
+
+### Marketing
+
+#### Content op data
+
+Elke maandag zie je welke posts bij je concurrenten beter lopen dan normaal. Daar haalt je team de onderwerpen uit.
+
+#### Posts sneller en mooier
+
+We kijken hoe je team nu posts maakt en bouwen die werkwijze om. Sneller klaar en mooier, in jullie eigen huisstijl.
+
+#### Advertenties en video
+
+Advertenties en reels op basis van wat in jouw markt werkt. In varianten, zodat je ziet welke het best loopt.
+
+#### Website en app
+
+Een site die je team zelf bijwerkt en een eigen app in de stores. Goed te vinden in Google en door AI-assistenten.
+
+### Sales
+
+#### Go-to-market plan
+
+[Doe de gratis concurrentie-check](https://talynd.com/concurrentie-check)
+
+Eerst kijken we wat je concurrenten doen. Dan zoeken we per bedrijf de juiste persoon en bepalen we hoe je die benadert. Marktonderzoek en leadlijsten in één plan.
+
+#### Pipedrive en koppelingen
+
+Je CRM ingericht en gekoppeld aan je website, mail en advertenties. Zo kloppen je rapportages.
+
+#### Opvolging na elke aanvraag
+
+Mail, WhatsApp en een beltaak gaan vanzelf de deur uit. Geen aanvraag blijft liggen.
 
 ## AI aanzetten kan iedereen. Inbouwen in je proces niet.
 
@@ -40,48 +78,6 @@ Overdracht en training
 
 Je team krijgt training en alles op papier. Het systeem is van jou en je beheert het zelf.
 
-Wat wij bouwen
-
-## Acht bouwstenen waarmee we je marketing en sales meer laten opleveren.
-
-Veeg voor meer
-
-### Marketing
-
-#### Content op data
-
-Elke maandag zie je welke posts bij je concurrenten beter lopen dan normaal. Daar haalt je team de onderwerpen uit.
-
-#### Posts sneller en mooier
-
-We kijken hoe je team nu posts maakt en bouwen die werkwijze om. Sneller klaar en mooier, in jullie eigen huisstijl.
-
-#### Advertenties en video
-
-Advertenties en reels op basis van wat in jouw markt werkt. In varianten, zodat je ziet welke het best loopt.
-
-#### Website en app
-
-Een site die je team zelf bijwerkt en een eigen app in de stores. Goed te vinden in Google en door AI-assistenten.
-
-### Sales
-
-#### Leadlijsten
-
-Lijsten met de bedrijven die je echt wil spreken. Elk contact is nagekeken, en daarna draait je salesteam ze zelf.
-
-#### Opvolging na elke aanvraag
-
-Mail, WhatsApp en een beltaak gaan vanzelf de deur uit. Geen aanvraag blijft liggen.
-
-#### Pipedrive en koppelingen
-
-Je CRM ingericht en gekoppeld aan je website, mail en advertenties. Zo kloppen je rapportages.
-
-#### Rekentool op maat
-
-Een rekentool op jouw eigen cijfers. Voor een prijsopgave, een rendement of je eigen rekenmodel.
-
 Wat klanten zeggen
 
 ”
@@ -113,6 +109,10 @@ Saar
 ### Kunnen we één losse dienst afnemen, of moet het een compleet traject zijn?
 
 Allebei kan. Soms bouwen we alleen leadlijsten of één koppeling, soms alle acht. In het eerste gesprek bepalen we samen de kleinste set die het meeste oplevert.
+
+### Wat is een go-to-market plan en wat krijg ik dan?
+
+Een go-to-market plan is de route van je bedrijf naar nieuwe klanten. Wij kijken eerst wat je concurrenten doen in Google, met reviews en met advertenties. Daarna zoeken we per bedrijf de juiste persoon en zetten we die in een leadlijst. Tot slot bepalen we samen hoe je die mensen benadert. Met de [gratis concurrentie-check](https://talynd.com/concurrentie-check) zie je alvast hoe je er nu voor staat.
 
 ### Wat kost het om een systeem te laten bouwen?
 
@@ -152,7 +152,7 @@ Tot uw dienst.
 
 #### Bedrijf
 
-[Diensten](https://talynd.com/diensten) [Over ons](https://talynd.com/over-ons) [Contact](https://talynd.com/contact)
+[Diensten](https://talynd.com/diensten) [Over ons](https://talynd.com/over-ons) [Concurrentie-check](https://talynd.com/concurrentie-check) [Contact](https://talynd.com/contact)
 
 #### Contact
 

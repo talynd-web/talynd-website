@@ -314,7 +314,7 @@ Tot uw dienst.
 
 #### Bedrijf
 
-[Diensten](https://talynd.com/diensten) [Over ons](https://talynd.com/over-ons) [Contact](https://talynd.com/contact)
+[Diensten](https://talynd.com/diensten) [Over ons](https://talynd.com/over-ons) [Concurrentie-check](https://talynd.com/concurrentie-check) [Contact](https://talynd.com/contact)
 
 #### Contact
 
