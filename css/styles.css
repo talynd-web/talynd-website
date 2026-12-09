@@ -1138,10 +1138,6 @@ html.reveal-fallback .ms * { animation: none !important; }
 .gb-butler:hover .gb-link__meta { color: var(--deep-teal); gap: 9px; }
 .gb-butler:focus-visible { outline: 2px solid var(--dark-teal); outline-offset: 4px; border-radius: 10px; }
 
-/* Wissel tussen plek A en B (alleen voor de demo, via ?plek=butler) */
-.gb-plek-b { display: none; }
-body.plek-butler .gb-plek-a { display: none; }
-body.plek-butler .gb-plek-b { display: inline-flex; }
 
 @media (max-width: 760px) {
   .gb-link--klein { display: inline-flex; }

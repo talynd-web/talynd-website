@@ -20,7 +20,7 @@ Tot uw dienst.
 
 Vier systemen die doen wat jij nu met de hand doet.
 
-[Alle diensten bekijken](https://talynd.com/diensten) [Wat doet je concurrent beter?Kijk in de glazen bol](https://talynd.com/concurrentie-check)
+[Alle diensten bekijken](https://talynd.com/diensten)
 
 ### Marketing met AI
 
