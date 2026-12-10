@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gratis concurrentie-check van je website | Talynd</title>
-  <meta name="description" content="Gratis concurrentieanalyse: vul je website in en zie hoe je ervoor staat naast je concurrenten in Google, in reviews en in advertenties.">
+  <meta name="description" content="Gratis concurrentieanalyse: vul je website in en zie hoe je ervoor staat naast je concurrenten: beste verkoopkanaal, advertenties, Google, bezoekers en ChatGPT.">
   <link rel="canonical" href="https://talynd.com/concurrentie-check">
   <link rel="alternate" type="text/markdown" href="/concurrentie-check.md">
   
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://talynd.com/concurrentie-check">
   <meta property="og:title" content="Gratis concurrentie-check | Talynd">
-  <meta property="og:description" content="Vul je website in en zie hoe je ervoor staat naast je concurrenten in Google, in reviews, in advertenties en met je website en systemen.">
+  <meta property="og:description" content="Vul je website in en zie hoe je ervoor staat naast je concurrenten: beste verkoopkanaal, advertenties, Google, bezoekers en ChatGPT.">
   <meta property="og:image" content="https://talynd.com/assets/og-talynd.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -214,22 +214,6 @@
     .cc-grid .cc-grp { grid-column: 1 / -1; font-family: var(--font-display); font-size: 18px; letter-spacing: -0.01em; color: var(--black); border-top: 1px solid var(--gray-3); padding-top: 18px; margin-top: 6px; }
     .cc-grid .cc-grp + .cc-row { border-top: none; padding-top: 6px; }
     .cc-hide { filter: blur(6px); user-select: none; pointer-events: none; }
-    /* Gemeten cel: teken plus kort woord, verschijnt één keer scherp uit de waas */
-    .cc-grid > div.is-gemeten { animation: cc-scherp .45s ease-out both; }
-    @keyframes cc-scherp { from { filter: blur(6px); opacity: .5; } to { filter: none; opacity: 1; } }
-    .cc-uit { display: inline-flex; align-items: flex-start; gap: 8px; font-weight: 600; color: var(--black); line-height: 1.3; }
-    .cc-uit svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
-    .cc-uit--goed svg { fill: var(--dark-teal); }
-    .cc-uit--half svg { fill: #c27a12; stroke: #c27a12; }
-    .cc-uit--mis svg { fill: #c2413a; }
-    .cc-uit > span { overflow-wrap: normal; }
-    @media (prefers-reduced-motion: reduce) { .cc-grid > div.is-gemeten { animation: none; } }
-    /* Telefoon: vier kolommen zijn te smal voor de gemeten regel, dus per site één regel onder elkaar */
-    @media (max-width: 560px) {
-      .cc-grid > div[data-naam] { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 38%) 1fr; align-items: center; column-gap: 12px; padding: 9px 0; }
-      .cc-grid > div[data-naam]::before { content: attr(data-naam); font-size: 13px; font-weight: 500; color: var(--gray-5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .cc-grid > div[data-naam] + div[data-naam] { border-top-style: dashed; }
-    }
     .cc-fout { display: block; margin: 0 0 12px; }
     .cc-fout[hidden] { display: none; }
     /* Stap 3 (09-12): rapport en formulier naast elkaar, zodat je de waas én de vraag in één oogopslag ziet */
@@ -282,6 +266,40 @@
     .cc-bolvak { display: flex; justify-content: center; padding: 6px 0 24px; }
     .cc-bolvak .gb-bol { --d: 112px; }
     .cc-dienst { font-family: var(--font-display); font-size: 19px; line-height: 1.3; color: var(--black); margin-top: 22px !important; }
+    /* Bewijsblok onder het formulier: recensie en resultaten in één kaart, zelfde kleur als de recensie op de homepage */
+    .cc-bewijs { padding-bottom: clamp(48px, 5vw, 72px); }
+    .cc-bewijs__kaart { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 190px 250px; column-gap: 36px; overflow: hidden; padding: 52px 64px 52px 52px; border-radius: 22px; background: var(--light-blue); }
+    .cc-bewijs__quote { grid-column: 1; margin: 0; }
+    .cc-bewijs__quote blockquote { margin: 0; max-width: 25ch; font-family: var(--font-display); font-size: 34px; line-height: 1.22; letter-spacing: -0.01em; color: var(--black); text-wrap: pretty; }
+    .cc-bewijs__quote figcaption { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-size: 15px; line-height: 1.4; color: var(--gray-6); }
+    .cc-bewijs__quote figcaption img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .cc-bewijs__quote figcaption b { display: block; font-weight: 600; color: var(--black); }
+    .cc-bewijs__cijfers { grid-column: 1; display: grid; grid-template-columns: 1fr 1.35fr; gap: 40px; margin: 40px 0 0; padding: 0; list-style: none; }
+    .cc-bewijs__cijfers b { display: block; margin-bottom: 10px; font-family: var(--font-display); font-size: 52px; font-weight: 400; line-height: 1; letter-spacing: -0.02em; color: var(--black); }
+    .cc-bewijs__cijfers span { display: block; font-size: 16px; line-height: 1.5; color: var(--black); text-wrap: pretty; }
+    /* Spreekwolkje: het puntje wijst naar de mond van de butler */
+    .cc-bewijs__slot { position: absolute; right: 264px; bottom: 236px; z-index: 1; margin: 0; padding: 18px 24px 20px; border-radius: 20px; background: var(--white); font-family: var(--font-display); font-size: 26px; line-height: 1.22; letter-spacing: -0.01em; color: var(--black); white-space: nowrap; }
+    .cc-bewijs__slot span { display: block; }
+    .cc-bewijs__slot::after { content: ""; position: absolute; left: calc(100% - 1px); bottom: 34px; width: 24px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cpath d='M0 0C3 9 11 15 24 17C14 23 5 25 0 24Z' fill='%23fff'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+    .cc-bewijs__butler { position: absolute; right: 64px; bottom: -72px; width: 250px; height: auto; }
+    @media (max-width: 1080px) {
+      .cc-bewijs__kaart { grid-template-columns: minmax(0, 1fr) 136px; column-gap: 16px; padding: 30px 24px 0; }
+      .cc-bewijs__quote, .cc-bewijs__cijfers { grid-column: 1 / -1; }
+      .cc-bewijs__quote blockquote { max-width: 30ch; font-size: 24px; }
+      .cc-bewijs__cijfers { grid-template-columns: 1fr; gap: 18px; margin-top: 28px; }
+      .cc-bewijs__cijfers li { display: grid; grid-template-columns: 70px 1fr; align-items: first baseline; }
+      .cc-bewijs__cijfers b { margin: 0; font-size: 44px; }
+      .cc-bewijs__slot { position: relative; right: auto; bottom: auto; grid-column: 1; grid-row: 3; align-self: start; justify-self: end; margin: 30px -38px 0 0; padding: 12px 16px 14px; border-radius: 16px; font-size: 20px; }
+      .cc-bewijs__slot::after { bottom: 20px; width: 18px; height: 20px; }
+      .cc-bewijs__butler { position: static; grid-column: 2; grid-row: 3; width: 136px; margin: 50px 0 -58px; }
+    }
+    @media (max-width: 1080px) and (min-width: 721px) {
+      .cc-bewijs__kaart { grid-template-columns: minmax(0, 1fr) 200px; padding: 44px 44px 0; }
+      .cc-bewijs__quote blockquote { font-size: 30px; }
+      .cc-bewijs__slot { margin: 28px -48px 0 0; padding: 18px 24px 20px; border-radius: 20px; font-size: 26px; }
+      .cc-bewijs__slot::after { bottom: 34px; width: 24px; height: 26px; }
+      .cc-bewijs__butler { width: 200px; margin-bottom: -72px; }
+    }
     .cc-verder { padding: 0 0 clamp(56px, 6vw, 88px); text-align: center; }
     .cc-verder p { max-width: 62ch; margin: 0 auto; font-size: 15px; line-height: 1.6; color: var(--gray-6); }
     .cc-verder a { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; font-weight: 500; color: var(--dark-teal); white-space: nowrap; transition: gap 0.2s ease, color 0.18s ease; }
@@ -298,7 +316,7 @@
     "@id": "https://talynd.com/concurrentie-check",
     "url": "https://talynd.com/concurrentie-check",
     "name": "Gratis concurrentie-check",
-    "description": "Gratis concurrentieanalyse: vul je website in en zie hoe je ervoor staat naast je concurrenten: je plek in Google, je reviews, of je adverteert, of je bezoekers meet en wat er met een aanvraag gebeurt.",
+    "description": "Gratis concurrentieanalyse: vul je website in en zie hoe je ervoor staat naast je concurrenten: het beste verkoopkanaal, de best lopende advertentie, je aanwezigheid op Google, een schatting van de bezoekers per maand en of ChatGPT je noemt.",
     "inLanguage": "nl-NL",
     "isPartOf": { "@type": "WebSite", "name": "Talynd", "url": "https://talynd.com" },
     "breadcrumb": {
@@ -313,7 +331,7 @@
       "@type": "Service",
       "name": "Gratis concurrentie-check",
       "serviceType": "Concurrentieanalyse en go-to-market plan",
-      "description": "Een rapport dat je website naast die van je concurrenten legt: plek in Google, reviews, advertenties, meten van bezoekers en wat er met een aanvraag gebeurt. Eerste stap naar een go-to-market plan met marktonderzoek en leadlijsten.",
+      "description": "Een rapport dat je website naast die van je concurrenten legt: beste verkoopkanaal, best lopende advertentie, aanwezigheid op Google, een schatting van de bezoekers per maand en of ChatGPT je noemt. Eerste stap naar een go-to-market plan met marktonderzoek en leadlijsten.",
       "provider": { "@id": "https://talynd.com/#organization" },
       "areaServed": { "@type": "Country", "name": "Netherlands" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
@@ -357,7 +375,7 @@
       <div class="chero__inner">
         <span class="gb-bol gb-bol--hero" aria-hidden="true"><span class="gb-bol__glas"><span class="gb-bol__beeld"></span><span class="gb-bol__mist"></span></span><svg class="gb-bol__voet" viewBox="0 0 70 30" preserveAspectRatio="none"><path class="v-lijf" d="M8 6 Q35 14 62 6 L68 27 Q35 32 2 27 Z"/><path class="v-glans" d="M9 9 Q35 17 61 9 L63 14 Q35 22 7 14 Z"/><path class="v-rand" d="M8 6 Q35 14 62 6"/></svg></span>
         <h1 class="chero__title">Gratis concurrentie-check</h1>
-        <p class="chero__sub">Je digitale butler legt je website naast die van je concurrenten. Je ziet je plek in Google, je reviews, of je adverteert, of je bezoekers meet en wat er met een aanvraag gebeurt.</p>
+        <p class="chero__sub">Waarom kiest een klant voor je concurrent? We leggen je website naast die van drie concurrenten en laten zien waar het verschil zit.</p>
       </div>
     </header>
   </div>
@@ -423,7 +441,7 @@
         <div class="cc-step" id="cc-2" aria-live="polite">
           <p class="cc-stepline">Stap 2 van 3</p>
           <div class="cc-bolvak"><span class="gb-bol" aria-hidden="true" id="cc-bol" style="--helder:0"><span class="gb-bol__glas"><span class="gb-bol__beeld"></span><span class="gb-bol__mist"></span></span><svg class="gb-bol__voet" viewBox="0 0 70 30" preserveAspectRatio="none"><path class="v-lijf" d="M8 6 Q35 14 62 6 L68 27 Q35 32 2 27 Z"/><path class="v-glans" d="M9 9 Q35 17 61 9 L63 14 Q35 22 7 14 Z"/><path class="v-rand" d="M8 6 Q35 14 62 6"/></svg></span></div>
-          <div class="cc-tasks"><div class="cc-task" data-i="0"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam">Je website en systemen lezen</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div><div class="cc-task" data-i="1"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam" id="cc-task-2">Je concurrenten bekijken</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div><div class="cc-task" data-i="2"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam">Google, reviews en advertenties vergelijken</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div><div class="cc-task" data-i="3"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam">Rapport opstellen</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div></div>
+          <div class="cc-tasks"><div class="cc-task" data-i="0"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam">Je website en systemen lezen</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div><div class="cc-task" data-i="1"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam" id="cc-task-2">Je concurrenten bekijken</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div><div class="cc-task" data-i="2"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam">Google, advertenties en bezoek vergelijken</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div><div class="cc-task" data-i="3"><span class="cc-task__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="cc-task__tekst"><span class="cc-task__naam">Rapport opstellen</span><span class="cc-task__sub"></span></span><span class="cc-task__state"></span></div></div>
           <div class="cc-voortgang" aria-hidden="true"><div class="cc-voortgang__balk"><i id="cc-balk"></i></div><span class="cc-voortgang__pct" id="cc-pct">0%</span></div>
         </div>
 
@@ -440,7 +458,7 @@
 
           <form class="cform" id="ccForm" novalidate>
             <div class="cform-card__head" style="margin-bottom:6px">
-              <h2 class="cform-card__title">Waar mag je butler het rapport bezorgen?</h2>
+              <h2 class="cform-card__title">Waar mogen we het rapport naartoe sturen?</h2>
               <p class="cform-card__sub" id="cc-formsub"></p>
             </div>
             <div class="cform__row">
@@ -497,6 +515,22 @@
 
       </div>
     </div>
+  </section>
+
+  <!-- ============ BEWIJS: butler, quote van VIA en twee resultaten ============ -->
+  <section class="cc-bewijs" aria-label="Wat het oplevert bij VIA Vastgoed">
+    <div class="container"><div class="cc-bewijs__kaart">
+      <figure class="cc-bewijs__quote">
+        <blockquote>Voorheen was een nieuwe lead gelijk handmatig werk. Nu staat er een heel <span style="white-space:nowrap">nurture-traject</span> klaar.</blockquote>
+        <figcaption><img src="assets/logo-via-avatar-2026.png" alt="" width="44" height="44"><span><b>Daan</b>VIA Vastgoed</span></figcaption>
+      </figure>
+      <ul class="cc-bewijs__cijfers">
+        <li><b>4&times;</b><span>meer calls ingepland via het nurture-programma</span></li>
+        <li><b>5&times;</b><span>beter resultaat met advertenties op maat in de eigen huisstijl, voor een fractie van&nbsp;de&nbsp;prijs</span></li>
+      </ul>
+      <p class="cc-bewijs__slot"><span>Jouw digitale </span><span>butler voor </span><span>digitale groei.</span></p>
+      <img class="cc-bewijs__butler" src="assets/butler/butler-stolp.svg" alt="" width="540" height="1000">
+    </div></div>
   </section>
 
   <!-- ============ VERDER: één regel naar het go-to-market plan op Diensten ============ -->
@@ -588,15 +622,14 @@
     }
     function setSite() { document.querySelectorAll("[data-site]").forEach(function (el) { el.textContent = site; }); }
 
-    /* Top 5 uit de metricsnote (ranglijst 03-12). De waarden hieronder zijn opvulling
-       onder de waas: geen enkele rij staat scherp, want er is nog geen meting (09-12). */
-    /* Rij 1 meten we echt en gratis (api/meet: meetcode op de homepage). De rest blijft onscherp tot het rapport. */
+    /* De vijf rapportpunten (keuze Rayco 09-12, akkoord Dimas 10-12). De waarden zijn opvulling onder de waas,
+       geen enkele rij staat scherp. Het echte rapport gaat per mail. */
     var TOP5 = [
-      ["Meet bezoekers en advertenties", ["Alleen bezoekers", "Google en Meta", "Google", "Alleen bezoekers"], "meet"],
-      ["Plek in Google op je vak en plaats", ["7e", "1e", "2e", "4e"]],
-      ["Google-reviews, score en aantal", ["4,1 · 18", "4,7 · 142", "4,5 · 96", "4,8 · 51"]],
-      ["Adverteert nu", ["nee", "Google en Facebook", "Facebook", "Google"]],
-      ["Aanvraag komt direct in een klantsysteem", ["nee", "ja", "nee", "ja"]]
+      ["Beste verkoopkanaal", ["Instagram", "Google-advertenties", "Google Maps", "Meta-advertenties"]],
+      ["Best lopende advertentie", ["geen", "loopt 14 maanden", "loopt 9 maanden", "loopt 5 maanden"]],
+      ["Aanwezigheid op Google", ["7e · profiel half", "1e · profiel compleet", "2e · profiel compleet", "4e · profiel half"]],
+      ["Bezoekers per maand (schatting)", ["circa 300", "circa 1.200", "circa 800", "circa 500"]],
+      ["Genoemd door ChatGPT", ["nee", "ja, als eerste", "ja", "nee"]]
     ];
     var keuze = "zelf", conc = [], vak = "";
 
@@ -649,34 +682,23 @@
       show(2); run();
     });
 
-    /* Gratis meting: vult de cellen van rij 1. Lukt een site niet, dan blijft die cel onscherp, zonder melding. */
-    var TEKEN = {
-      goed: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.2l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      half: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.1" fill="none" stroke-width="1.8"/><path d="M8 .9a7.1 7.1 0 0 1 0 14.2z"/></svg>',
-      mis: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>'
-    };
+    /* Gratis meting van de meetcode, alleen voor ons: de uitslag gaat mee in de aanvraagmail en staat niet op de pagina.
+       Lukt de meting niet, dan blijft het veld leeg en gaat de aanvraag gewoon door. */
+    var meetNr = 0;
     function meet() {
-      var cellen = [].slice.call(document.querySelectorAll("[data-meet]"));
-      var hosts = cellen.map(function (c) { return c.getAttribute("data-meet"); });
-      if (!hosts.length) return;
+      var nr = ++meetNr, veld = $("cc-meet-h"), hosts = [site].concat(conc);
+      veld.value = "";
       var q = hosts.map(function (x) { return "s=" + encodeURIComponent(x); }).join("&");
       var ctrl = window.AbortController ? new AbortController() : null;
       if (ctrl) setTimeout(function () { ctrl.abort(); }, 15000);
       fetch("/api/meet?" + q, ctrl ? { signal: ctrl.signal } : {})
         .then(function (r) { return r.ok ? r.json() : {}; })
         .then(function (uit) {
-          var samen = [];
-          cellen.forEach(function (c) {
-            var v = uit && uit[c.getAttribute("data-meet")];
-            if (!v || !Object.prototype.hasOwnProperty.call(TEKEN, v.stand)) return;
-            c.innerHTML = '<span class="cc-uit cc-uit--' + v.stand + '">' + TEKEN[v.stand] + '<span></span></span>';
-            c.querySelector(".cc-uit > span").textContent = v.tekst;
-            c.classList.remove("cc-hide"); c.removeAttribute("aria-hidden"); c.classList.add("is-gemeten");
-            samen.push(c.getAttribute("data-meet") + ": " + v.tekst);
-          });
-          $("cc-meet-h").value = samen.join(" | ");
+          if (nr !== meetNr) return;
+          veld.value = hosts.filter(function (x) { return uit && uit[x] && uit[x].tekst; })
+            .map(function (x) { return x + ": " + uit[x].tekst; }).join(" | ");
         })
-        .catch(function () { /* onscherp laten */ });
+        .catch(function () { if (nr === meetNr) veld.value = "Meting niet gelukt"; });
     }
 
     /* Stap 3: rapport met de top 5, jij plus je concurrenten */
@@ -692,10 +714,7 @@
       TOP5.forEach(function (m, r) {
         h += '<div class="cc-row"><b>' + (r + 1) + '</b>' + m[0] + '</div>';
         for (var j = 0; j <= n; j++) {
-          var host = j === 0 ? site : (keuze === "zelf" ? conc[j - 1] : "");
-          var naam = j === 0 ? "Jij" : (keuze === "zelf" ? conc[j - 1] : "Concurrent " + j);
-          var meet = m[2] === "meet" ? (host ? ' data-meet="' + host + '"' : "") + ' data-naam="' + naam + '"' : "";
-          h += '<div class="' + ((j === 0 ? "cc-you " : "") + "cc-hide") + '"' + meet + ' aria-hidden="true">' + m[1][j] + '</div>';
+          h += '<div class="' + ((j === 0 ? "cc-you " : "") + "cc-hide") + '" aria-hidden="true">' + m[1][j] + '</div>';
         }
       });
       g.innerHTML = h;
@@ -737,9 +756,9 @@
       var totaal = duur.reduce(function (s, d) { return s + d; }, 0);
       var concNamen = conc.filter(Boolean);
       var subs = [
-        [site, "contactformulier", "meetcode", "koppeling met een klantsysteem"],
+        [site, "advertenties", "Google-profiel", "bezoek"],
         keuze === "zelf" ? (concNamen.length ? concNamen : ["je concurrenten"]) : ["“" + vak + "” in Google", "de bovenste drie", "hun websites"],
-        ["plek in Google", "Google-reviews", "advertenties op Google en Meta", "meetcode en formulieren"],
+        ["advertenties bij Meta en Google", "Google Maps en zoekresultaten", "bezoekers per maand", "wat ChatGPT antwoordt"],
         ["vijf punten op een rij"]
       ];
       rows.forEach(function (r) { r.className = "cc-task"; r.querySelector(".cc-task__state").textContent = ""; r.querySelector(".cc-task__sub").textContent = ""; });

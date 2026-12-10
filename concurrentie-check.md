@@ -1,6 +1,6 @@
 # Gratis concurrentie-check
 
-Je digitale butler legt je website naast die van je concurrenten. Je ziet je plek in Google, je reviews, of je adverteert, of je bezoekers meet en wat er met een aanvraag gebeurt.
+Waarom kiest een klant voor je concurrent? We leggen je website naast die van drie concurrenten en laten zien waar het verschil zit.
 
 Stap 1 van 3
 
@@ -10,7 +10,7 @@ Je website en systemen lezen
 
 Je concurrenten bekijken
 
-Google, reviews en advertenties vergelijken
+Google, advertenties en bezoek vergelijken
 
 Rapport opstellen
 
@@ -23,6 +23,16 @@ We sturen het volledige rapport voor binnen één werkdag naar.
 Daarna bellen we je om het samen door te lopen.
 
 Tot uw dienst.
+
+> Voorheen was een nieuwe lead gelijk handmatig werk. Nu staat er een heel nurture-traject klaar.
+
+**Daan**VIA Vastgoed
+
+- **4&times;**meer calls ingepland via het nurture-programma
+
+- **5&times;**beter resultaat met advertenties op maat in de eigen huisstijl, voor een fractie van de prijs
+
+Jouw digitale butler voor digitale groei.
 
 Na de check maken we op verzoek een go-to-market plan: marktonderzoek, een leadlijst en opvolging in je klantsysteem. [Zo werkt het go-to-market plan](https://talynd.com/diensten#go-to-market)
 
