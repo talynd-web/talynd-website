@@ -199,69 +199,125 @@ function animateCount(el) {
   requestAnimationFrame(frame);
 }
 
-/* ---------- Cookie notice ---------- */
+/* ---------- Cookiemelding en Google Analytics (15-12) ----------
+   Analytics laadt pas na Akkoord, en alleen op talynd.com zelf. De keuze geldt een jaar en is te wijzigen
+   via Cookies in de footer. De oude sleutel talynd_cookie_ok was geen toestemming en telt niet mee. */
 (function () {
-  if (localStorage.getItem("talynd_cookie_ok") === "1") return;
+  var GA_ID = "G-KJ5YRXH5D0";
+  var SLEUTEL = "talynd_meten";
+  var JAAR_S = 365 * 24 * 60 * 60;
+  var opTalynd = /(^|\.)talynd\.com$/.test(location.hostname);
 
-  // Inject CSS
-  var style = document.createElement("style");
-  style.textContent = [
-    ".ck-bar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);",
-    "z-index:9999;background:#fff;color:#040e1f;",
-    "padding:14px 18px 14px 20px;display:flex;align-items:center;justify-content:space-between;",
-    "gap:16px;flex-wrap:wrap;font-family:'Inter',sans-serif;font-size:13px;",
-    "line-height:1.5;border-radius:14px;width:calc(100% - 40px);max-width:780px;",
-    "box-shadow:0 4px 32px rgba(4,14,31,0.13),0 1px 4px rgba(4,14,31,0.07);",
-    "border:1px solid #e7eaef;",
-    "transition:transform 0.38s cubic-bezier(0.22,1,0.36,1),opacity 0.38s ease;opacity:0;}",
-    ".ck-bar.ck-visible{transform:translateX(-50%) translateY(0);opacity:1;}",
-    ".ck-bar__text{flex:1;min-width:0;color:#404c60;}",
-    ".ck-bar__text a{color:#00847d;text-decoration:underline;text-underline-offset:3px;}",
-    ".ck-bar__actions{display:flex;gap:8px;flex-shrink:0;}",
-    ".ck-btn{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;",
-    "padding:7px 16px;border-radius:20px;cursor:pointer;transition:all 0.18s ease;}",
-    ".ck-btn--accept{background:#040e1f;color:#fff;border:none;}",
-    ".ck-btn--accept:hover{background:#1a2a4a;}",
-    ".ck-btn--info{background:transparent;color:#6b7688;border:1px solid #e7eaef;}",
-    ".ck-btn--info:hover{border-color:#6b7688;color:#040e1f;}",
-    "@media(max-width:600px){.ck-bar{bottom:12px;padding:12px 14px;gap:12px;}",
-    ".ck-bar__actions{width:100%;justify-content:flex-end;}}"
-  ].join("");
-  document.head.appendChild(style);
-
-  // Inject HTML
-  var bar = document.createElement("div");
-  bar.className = "ck-bar";
-  bar.setAttribute("role", "region");
-  bar.setAttribute("aria-label", "Cookiemelding");
-  bar.innerHTML = [
-    '<p class="ck-bar__text">',
-    "Wij gebruiken geen tracking cookies. Onze website verzamelt geanonimiseerde bezoekersstatistieken ",
-    "zonder persoonlijke gegevens op te slaan. ",
-    '<a href="/privacybeleid.html">Meer informatie</a>.',
-    "</p>",
-    '<div class="ck-bar__actions">',
-    '<button class="ck-btn ck-btn--info" id="ckDecline">Weigeren</button>',
-    '<button class="ck-btn ck-btn--accept" id="ckAccept">Begrepen</button>',
-    "</div>"
-  ].join("");
-  document.body.appendChild(bar);
-
-  // Animate in after short delay
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () {
-      bar.classList.add("ck-visible");
+  function leesKeuze() {
+    try {
+      var k = JSON.parse(localStorage.getItem(SLEUTEL));
+      return k && Date.now() - k.op < JAAR_S * 1000 ? k.keuze : null;
+    } catch (e) { return null; }
+  }
+  function bewaarKeuze(keuze) {
+    try { localStorage.setItem(SLEUTEL, JSON.stringify({ keuze: keuze, op: Date.now() })); }
+    catch (e) { /* opslag geblokkeerd: dan vragen we het bij het volgende bezoek opnieuw */ }
+  }
+  function startMeten() {
+    if (!GA_ID || !opTalynd) return;
+    window["ga-disable-" + GA_ID] = false;
+    if (window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: JAAR_S });
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(script);
+  }
+  function stopMeten() {
+    window["ga-disable-" + GA_ID] = true;
+    document.cookie.split("; ").forEach(function (c) {
+      var naam = c.split("=")[0];
+      if (naam.indexOf("_ga") !== 0) return;
+      document.cookie = naam + "=; path=/; max-age=0";
+      document.cookie = naam + "=; path=/; max-age=0; domain=.talynd.com";
     });
-  });
-
-  function dismiss() {
-    bar.classList.remove("ck-visible");
-    localStorage.setItem("talynd_cookie_ok", "1");
-    setTimeout(function () { bar.remove(); }, 400);
   }
 
-  document.getElementById("ckAccept").addEventListener("click", dismiss);
-  document.getElementById("ckDecline").addEventListener("click", dismiss);
+  var links = document.querySelector(".footer__legal-links");
+  if (links) {
+    var knop = document.createElement("a");
+    knop.href = "#cookies";
+    knop.setAttribute("role", "button");
+    knop.textContent = "Cookies";
+    knop.addEventListener("click", function (e) { e.preventDefault(); toonMelding(); document.getElementById("ckDecline").focus(); });
+    links.appendChild(knop);
+  }
+
+  var keuze = leesKeuze();
+  if (keuze === "ja") startMeten();
+  else if (!keuze) toonMelding();
+
+  function toonMelding() {
+    if (document.querySelector(".ck-bar")) return;
+
+    // Inject CSS
+    var style = document.createElement("style");
+    style.textContent = [
+      ".ck-bar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);",
+      "z-index:9999;background:#fff;color:#040e1f;",
+      "padding:14px 18px 14px 20px;display:flex;align-items:center;justify-content:space-between;",
+      "gap:16px;flex-wrap:wrap;font-family:'Inter',sans-serif;font-size:13px;",
+      "line-height:1.5;border-radius:14px;width:calc(100% - 40px);max-width:780px;",
+      "box-shadow:0 4px 32px rgba(4,14,31,0.13),0 1px 4px rgba(4,14,31,0.07);",
+      "border:1px solid #e7eaef;",
+      "transition:transform 0.38s cubic-bezier(0.22,1,0.36,1),opacity 0.38s ease;opacity:0;}",
+      ".ck-bar.ck-visible{transform:translateX(-50%) translateY(0);opacity:1;}",
+      ".ck-bar__text{flex:1;min-width:0;color:#404c60;}",
+      ".ck-bar__text a{color:#00847d;text-decoration:underline;text-underline-offset:3px;}",
+      ".ck-bar__actions{display:flex;gap:8px;flex-shrink:0;}",
+      ".ck-btn{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;",
+      "padding:7px 16px;border-radius:20px;cursor:pointer;transition:all 0.18s ease;}",
+      ".ck-btn--accept{background:#040e1f;color:#fff;border:none;}",
+      ".ck-btn--accept:hover{background:#1a2a4a;}",
+      ".ck-btn--info{background:transparent;color:#040e1f;border:1px solid #040e1f;}",
+      ".ck-btn--info:hover{background:#eef2f6;}",
+      "@media(max-width:600px){.ck-bar{bottom:12px;padding:12px 14px;gap:12px;}",
+      ".ck-bar__actions{width:100%;justify-content:flex-end;}}"
+    ].join("");
+    document.head.appendChild(style);
+
+    // Inject HTML
+    var bar = document.createElement("div");
+    bar.className = "ck-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Cookiemelding");
+    bar.innerHTML = [
+      '<p class="ck-bar__text">',
+      "Mogen we met cookies van Google bijhouden welke pagina's je bekijkt? Zo zien we wat er beter kan. ",
+      '<a href="/privacybeleid#cookies">Meer informatie</a>',
+      "</p>",
+      '<div class="ck-bar__actions">',
+      '<button class="ck-btn ck-btn--info" id="ckDecline">Weigeren</button>',
+      '<button class="ck-btn ck-btn--accept" id="ckAccept">Akkoord</button>',
+      "</div>"
+    ].join("");
+    document.body.appendChild(bar);
+
+    // Animate in after short delay
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        bar.classList.add("ck-visible");
+      });
+    });
+
+    function kies(keuze) {
+      bewaarKeuze(keuze);
+      if (keuze === "ja") startMeten(); else stopMeten();
+      bar.classList.remove("ck-visible");
+      setTimeout(function () { bar.remove(); }, 400);
+    }
+
+    document.getElementById("ckAccept").addEventListener("click", function () { kies("ja"); });
+    document.getElementById("ckDecline").addEventListener("click", function () { kies("nee"); });
+  }
 })();
 
 /* ---------- V2: filmwidget opent de reel in een lightbox ---------- */
