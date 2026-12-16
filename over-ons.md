@@ -26,7 +26,7 @@ Dimas Smit
 
 Co-founder
 
-Met een master neuroscience is Dimas gewend om onderzoek te doen. Hij kijkt in detail hoe je proces nu werkt, denkt kritisch mee en bouwt daarna de websites en workflows die het herhaalwerk overnemen. De kennismaking doet hij samen met Rayco bij jou op locatie.
+Dimas brengt in kaart hoe je bedrijf werkt en bouwt daarna de websites en de workflows die het herhaalwerk overnemen. De kennismaking doet hij samen met Rayco bij jou op locatie.
 
 Webontwikkeling AI-workflows Procesanalyse
 
