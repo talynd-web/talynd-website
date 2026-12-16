@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap"></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=3d5e7b3e">
+  <link rel="stylesheet" href="css/styles.css?v=5fce2696">
   <style>
     /* ============================================================
        PORTFOLIO — Talynd (matches homepage + diensten system)
@@ -193,10 +193,6 @@
       .case__build { gap: 28px; }
       /* Panels op mobiel */
       .case__panel { aspect-ratio: 4 / 3.4; }
-      .case__panel.calc-active { aspect-ratio: 3 / 4; }
-      .calc-slide img { border-radius: 4px; }
-      .calc-controls { padding: 8px 12px; }
-      .calc-counter { font-size: 10px; min-width: 28px; }
       /* Pipeline mobile */
       .case__panel.pipe-active { aspect-ratio: 1 / 1.15; }
       .pipe-board { grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 8px; }
@@ -210,9 +206,6 @@
       .pipe-card__detail { font-size: 7.5px; }
       .pipe-toast { font-size: 8.5px; padding: 4px 8px 4px 6px; top: 7px; right: 7px; white-space: nowrap; }
       .pipe-toast.visible { opacity: 1; transform: translateY(0); }
-      /* Screenshot mobile */
-      .case__panel.screenshot-active { aspect-ratio: 16 / 10; }
-      .screenshot-panel { padding: 8px; }
       /* SEO animation mobile */
       .case__panel.seo-active { aspect-ratio: 4 / 3.6; }
       /* YNS SEO panel mobile — content is taller than default 4/3.4 */
@@ -228,9 +221,8 @@
       .faq-block { padding: 20px 0; }
       .faq-q { font-size: 16px; }
     }
-    /* ---- Calculator slideshow ---- */
     /* ---- Pipeline CRM animation ---- */
-    .case__panel.pipe-active { background: #f5f0e8; border: 1px solid rgba(160,140,110,0.2); overflow: hidden; box-shadow: 0 28px 64px -32px rgba(4,14,31,0.28); }
+    .case__panel.pipe-active { background: #f3eee5; border: 1px solid rgba(160,140,110,0.2); overflow: hidden; box-shadow: 0 28px 64px -32px rgba(4,14,31,0.28); }
     .case__panel.pipe-active::before { display: none; }
     .pipe-anim { position: absolute; inset: 0; background: transparent; display: flex; flex-direction: column; border-radius: inherit; overflow: hidden; font-family: var(--font-body); }
     .pipe-topbar { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px 9px; border-bottom: 1px solid rgba(0,0,0,0.07); flex-shrink: 0; }
@@ -254,7 +246,7 @@
     .pipe-card--won { background: #f0fdf8; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
     .pipe-card__name { font-size: 10px; font-weight: 600; color: #0d1f2d; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
     .pipe-card--won .pipe-card__name { color: #0a4a35; }
-    .pipe-card__val { font-size: 9.5px; font-weight: 600; color: #1a3a7a; }
+    .pipe-card__val { font-size: 9.5px; font-weight: 600; color: #14110d; }
     .pipe-card--won .pipe-card__val { color: #1a7a5a; }
     .pipe-card__detail { font-size: 8.5px; color: #9ca3af; margin-top: 1px; }
     @keyframes pipeCardIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
@@ -265,11 +257,6 @@
     .pipe-toast.visible { opacity: 1; transform: translateY(0); }
     .pipe-toast-dot { width: 5px; height: 5px; background: #0d7a5a; border-radius: 50%; flex-shrink: 0; }
 
-    /* ---- Screenshot panel ---- */
-    .case__panel.screenshot-active { background: #f3ede3; border: 1px solid rgba(160,140,110,0.2); overflow: hidden; box-shadow: 0 28px 64px -32px rgba(4,14,31,0.28); }
-    .case__panel.screenshot-active::before { display: none; }
-    .screenshot-panel { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding: 14px; overflow: hidden; z-index: 1; }
-    .screenshot-panel img { width: 100%; height: 100%; object-fit: contain; object-position: top center; border-radius: 6px; box-shadow: 0 4px 20px rgba(40,25,10,0.12); display: block; }
 
     /* ---- YNS slideshow ---- */
     .case__panel.yns-ss-active { aspect-ratio: 2836 / 1546; background: #fff; border: none; overflow: hidden; box-shadow: 0 28px 64px -32px rgba(4,14,31,0.28); }
@@ -306,23 +293,6 @@
     .seo-schema-label { font-size: 9.5px; color: #9ca3af; margin-bottom: 5px; font-family: var(--font-body); }
     .seo-schema-tag { font-size: 9.5px; font-weight: 500; color: #0c1f47; background: rgba(12,31,71,0.07); padding: 4px 9px; border-radius: 20px; font-family: var(--font-body); }
 
-    .case__panel.calc-active { aspect-ratio: 1 / 1.35; background: #f3ede3; border: 1px solid rgba(160,140,110,0.2); overflow: hidden; }
-    .case__panel.calc-active::before { display: none; }
-    .calc-slideshow { position: absolute; inset: 0; display: flex; flex-direction: column; z-index: 2; background: #f3ede3; }
-    .calc-slides { flex: 1; position: relative; overflow: hidden; }
-    .calc-slide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 16px 6px; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
-    .calc-slide.active { opacity: 1; pointer-events: auto; }
-    .calc-slide__label { font-family: var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(80,55,30,0.55); margin-bottom: 10px; }
-    .calc-slide img { max-width: 100%; max-height: calc(100% - 32px); object-fit: contain; border-radius: 8px; box-shadow: 0 6px 28px rgba(40,25,10,0.14); display: block; }
-    .calc-controls { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: rgba(243,237,227,0.95); border-top: 1px solid rgba(160,140,110,0.18); flex-shrink: 0; }
-    .calc-ctrl-btn { background: none; border: 1px solid rgba(80,55,30,0.22); cursor: pointer; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(60,40,20,0.65); transition: background 0.2s, color 0.2s; font-size: 14px; }
-    .calc-ctrl-btn:hover { background: rgba(60,40,20,0.1); color: rgba(60,40,20,1); border-color: rgba(80,55,30,0.5); }
-    .calc-ctrl-btn svg { width: 14px; height: 14px; }
-    .calc-dots { display: flex; gap: 6px; align-items: center; }
-    .calc-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(60,40,20,0.18); transition: background 0.25s, transform 0.25s; cursor: pointer; }
-    .calc-dot.active { background: rgba(60,40,20,0.6); transform: scale(1.25); }
-    .calc-counter { font-family: var(--font-body); font-size: 11px; font-weight: 500; color: rgba(60,40,20,0.5); letter-spacing: 0.06em; min-width: 36px; text-align: center; }
-
     /* ---- CASE 3: REFORMED COLLECTIVE panels ---- */
     .case__panel.rc-web-active, .case__panel.rc-checkout-active { background: #fff; border: 1px solid rgba(160,140,110,0.2); overflow: hidden; box-shadow: 0 28px 64px -32px rgba(4,14,31,0.28); display: block; }
     .case__panel.rc-web-active::before, .case__panel.rc-checkout-active::before { display: none; }
@@ -336,21 +306,34 @@
     /* Touch-apparaten kennen geen hover: toon de klik-knop altijd, gecentreerd zodat hij nooit tegen de rand clipt */
     @media (hover: none) { .rc-web-cta { opacity: 1; left: 50%; right: auto; transform: translateX(-50%); } }
     .rc-web-cta svg { width: 14px; height: 14px; }
+    .rc-web-cta:focus-visible { opacity: 1; transform: none; }
 
     /* App phone mockup */
     .case__panel.rc-app-active, .case__panel.via-app-active { aspect-ratio: auto; background: none; border: none; box-shadow: none; overflow: visible; display: grid; place-items: center; padding: 8px 0; }
     .case__panel.rc-app-active::before, .case__panel.via-app-active::before { display: none; }
     .app-stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 2px; }
-    /* VIA kaart: websitebeeld als paneel, de app-kaart als telefoon over de hoek */
-    .case__panel.via-kaart-active { aspect-ratio: auto; background: none; border: none; box-shadow: none; overflow: visible; display: block; padding: 0 0 26px; }
-    .case__panel.via-kaart-active::before { display: none; }
-    .via-kaart-panel { position: relative; }
-    .via-kaart-web { width: 100%; display: block; border-radius: var(--radius-card); border: 1px solid rgba(160,140,110,0.25); box-shadow: 0 28px 64px -32px rgba(4,14,31,0.28); }
-    .via-kaart-panel .rc-phone.via-kaart-phone { position: absolute; right: -14px; bottom: -34px; width: 146px; }
-    .via-kaart-phone .rc-phone__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-    @media (max-width: 900px) {
-      .case__panel.via-kaart-active { padding-bottom: 18px; }
-      .via-kaart-panel .rc-phone.via-kaart-phone { width: 112px; right: -6px; bottom: -22px; }
+    /* VIA: websitebeeld als paneel, telefoon over de hoek, of twee rekentools schuin over elkaar */
+    .case__panel.via-scherm-active { aspect-ratio: auto; background: none; border: none; box-shadow: none; overflow: visible; display: block; padding: 0 0 34px; }
+    .case__panel.via-scherm-active::before { display: none; }
+    .via-scherm { position: relative; }
+    .via-scherm__web { width: 100%; height: auto; display: block; border-radius: var(--radius-card); border: 1px solid rgba(130,108,87,0.22); box-shadow: 0 28px 64px -32px rgba(4,14,31,0.28); }
+    .via-scherm .via-scherm__tel { position: absolute; right: -14px; bottom: -34px; width: min(146px, 23%); }
+    .via-scherm__tel .rc-phone__screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .via-scherm .rc-web-cta { right: auto; left: 14px; }
+    @media (hover: hover) and (min-width: 901px) { [data-via-scherm="via-website"] .rc-web-cta { bottom: 7px; color: #14110d; background: #fff; } }
+    .via-scherm--twee .via-scherm__web { width: 80%; }
+    .via-scherm--twee .via-scherm__web--voor { margin: -24% 0 0 20%; position: relative; }
+    .via-scherm .via-scherm__tel { border-radius: 25px; padding: 5px; }
+    .via-scherm__tel .rc-phone__screen { border-radius: 20px; }
+    /* Telefoon en tablet: de knop staat onder het beeld, het toestel ernaast en nooit over de tekst */
+    @media (hover: none), (max-width: 900px) {
+      .case__panel.via-scherm-active { padding-bottom: 0; }
+      .via-scherm .rc-web-cta { position: static; opacity: 1; transform: none; margin-top: 16px; min-height: 44px; background: #14110d; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .via-scherm .via-scherm__tel { right: 0; bottom: 0; }
+    }
+    @media (max-width: 600px) {
+      .via-scherm .via-scherm__tel { width: 92px; border-radius: 17px; padding: 4px; }
+      .via-scherm__tel .rc-phone__screen { border-radius: 13px; }
     }
     .via-app-panel .rc-app-dot { background: rgba(4,14,31,0.2); }
     .via-app-panel .rc-app-dot.active { background: var(--black); }
@@ -441,8 +424,8 @@
     },
     {
       "@type": "Article",
-      "headline": "Case VIA Vastgoed | Pipedrive, live woningaanbod, rekentool en app",
-      "description": "Pipedrive met acht fases en vier automatische acties, het hele Spaanse woningaanbod live op de website, een rendementscalculator en een eigen app.",
+      "headline": "Case VIA Vastgoed | Website, Pipedrive, rekentools en app",
+      "description": "Website met het projectaanbod erin, Pipedrive met acht fases en vier automatische acties, twee rekentools en een eigen app.",
       "url": "https://talynd.com/portfolio#via-vastgoed",
       "author": {
         "@type": "Organization",
@@ -557,8 +540,8 @@
         <figure class="ww__tegel"><div class="ww__beeld ww__beeld--web ww--f"><div class="mac"><div class="mac__balk"><span class="mac__lichten"><i></i><i></i><i></i></span><span class="mac__titel">reformedcollective.nl</span></div><img src="assets/portfolio-reformed.webp" alt="" width="1200" height="653" fetchpriority="low" decoding="async" style="object-position:center top" /></div></div><figcaption>Website</figcaption></figure>
       </div></div>
       <div class="ww__kol ww__kol--2"><div class="ww__band">
-        <figure class="ww__tegel"><div class="ww__beeld ww__beeld--web ww--b"><div class="mac"><div class="mac__balk"><span class="mac__lichten"><i></i><i></i><i></i></span><span class="mac__titel">viavastgoed.com</span></div><img src="assets/via-kaart-web.webp" alt="" width="1600" height="911" fetchpriority="low" decoding="async" style="object-position:center top" /></div></div><figcaption>Projectkaart</figcaption></figure>
-        <figure class="ww__tegel"><div class="ww__beeld ww__beeld--tel ww--e"><div class="ip"><div class="ip__rand"><div class="ip__scherm"><div class="ip__eiland"></div><div class="ip__status ip__status--donker"><span>9:41</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><span class="ip__batterij"><i></i></span></span></div><div class="ip__site" style="background:#f3eee5"><img src="assets/wb-rekentool-scherm2.webp" alt="" width="786" height="1688" fetchpriority="low" decoding="async" /></div></div></div></div></div><figcaption>Rekentool</figcaption></figure>
+        <figure class="ww__tegel"><div class="ww__beeld ww__beeld--web ww--b"><div class="mac"><div class="mac__balk"><span class="mac__lichten"><i></i><i></i><i></i></span><span class="mac__titel">viavastgoed.com</span></div><img src="assets/via-1612/kaart-wand.webp" alt="" width="1280" height="800" fetchpriority="low" decoding="async" style="object-position:center top" /></div></div><figcaption>Projectkaart</figcaption></figure>
+        <figure class="ww__tegel"><div class="ww__beeld ww__beeld--tel ww--e"><div class="ip"><div class="ip__rand"><div class="ip__scherm"><div class="ip__eiland"></div><div class="ip__status ip__status--donker"><span>9:41</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><span class="ip__batterij"><i></i></span></span></div><div class="ip__site" style="background:#f3eee5"><img src="assets/via-1612/calculator-mobiel.webp" alt="" width="786" height="1688" fetchpriority="low" decoding="async" /></div></div></div></div></div><figcaption>Rekentool</figcaption></figure>
         <figure class="ww__tegel"><div class="ww__beeld ww__beeld--reel"><video src="assets/pf-reel-zw.mp4" poster="assets/pf-reel-zw-poster.webp" muted loop playsinline preload="none" data-ww-video></video></div><figcaption>Reel</figcaption></figure>
         <figure class="ww__tegel"><div class="ww__beeld ww__beeld--web ww--g"><div class="mac"><div class="mac__balk"><span class="mac__lichten"><i></i><i></i><i></i></span><span class="mac__titel">cs-cleaningservice.nl</span></div><img src="assets/case/cs-home.webp" alt="" width="1400" height="875" fetchpriority="low" decoding="async" style="object-position:center top" /></div></div><figcaption>Website</figcaption></figure>
       </div></div>
@@ -571,6 +554,7 @@
       <div class="ww__kol ww__kol--4"><div class="ww__band">
         <figure class="ww__tegel"><div class="ww__beeld ww__beeld--tel ww--f"><div class="ip"><div class="ip__rand"><div class="ip__scherm"><div class="ip__eiland"></div><div class="ip__status ip__status--donker"><span>9:41</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><span class="ip__batterij"><i></i></span></span></div><div class="ip__site" style="background:#f6f1e9"><img src="assets/via-app-3-v2.webp" alt="" width="780" height="1560" fetchpriority="low" decoding="async" /></div></div></div></div></div><figcaption>Zoeken op de kaart in de app</figcaption></figure>
         <figure class="ww__tegel"><div class="ww__beeld ww__beeld--web ww--c"><div class="mac"><div class="mac__balk"><span class="mac__lichten"><i></i><i></i><i></i></span><span class="mac__titel">zekerwonenfondsen.nl</span></div><img src="assets/case/zw-projecten.webp" alt="" width="1400" height="875" fetchpriority="low" decoding="async" style="object-position:center top" /></div></div><figcaption>Projecten</figcaption></figure>
+        <figure class="ww__tegel"><div class="ww__beeld ww__beeld--web ww--e"><div class="mac"><div class="mac__balk"><span class="mac__lichten"><i></i><i></i><i></i></span><span class="mac__titel">viavastgoed.com</span></div><img src="assets/via-1612/home-wand.webp" alt="" width="1280" height="800" fetchpriority="low" decoding="async" style="object-position:center top" /></div></div><figcaption>Website</figcaption></figure>
         <figure class="ww__tegel"><div class="ww__beeld ww__beeld--web ww--b"><div class="mac"><div class="mac__balk"><span class="mac__lichten"><i></i><i></i><i></i></span><span class="mac__titel">cs-cleaningservice.nl</span></div><img src="assets/case/cs-offerte.webp" alt="" width="1400" height="875" fetchpriority="low" decoding="async" style="object-position:center top" /></div></div><figcaption>Offerte-aanvraag</figcaption></figure>
       </div></div>
     </div>
@@ -630,7 +614,7 @@
   <section class="case case--alt" id="via-vastgoed" style="scroll-margin-top:90px">
     <div class="container">
       <div class="case__head">
-        <div class="case__logo"><img src="assets/logos/via-vastgoed-white.png" alt="VIA Vastgoed" /></div>
+        <div class="case__logo"><img src="assets/via-1612/logo-wit.png" alt="VIA Vastgoed" width="600" height="239" /></div>
         <div class="case__headtext">
           <h2 class="case__name">VIA Vastgoed</h2>
           <p class="case__meta">Spaans vastgoed · bemiddeling voor Nederlandse kopers · <a href="https://viavastgoed.com" target="_blank" rel="noopener">viavastgoed.com</a></p>
@@ -643,13 +627,17 @@
 
       <div class="case__challenge fade-in-up">
         <span class="case__challenge-label">De uitdaging</span>
-        <p>VIA Vastgoed bemiddelt in Spaans vastgoed voor Nederlandse kopers. Leads kwamen via meerdere kanalen binnen en werden met de hand opgevolgd. Het aanbod uit het Spaanse CRM stond nog niet live op de website.</p>
+        <p>VIA Vastgoed bemiddelt in Spaans vastgoed voor Nederlandse kopers. Leads kwamen via meerdere kanalen binnen en werden met de hand opgevolgd. Het aanbod stond nog niet live op de website.</p>
       </div>
 
       <div class="case__buildhead fade-in-up">Wat we bouwden</div>
       <div class="case__build fade-in-up">
         <div class="case-tabs" data-case="via">
-          <div class="case-tab active" data-panel="Zoeken op de kaart" data-panel-type="via-kaart">
+          <div class="case-tab active" data-panel="Website" data-panel-type="via-website">
+            <div class="case-tab__label">De website met het aanbod erin</div>
+            <div class="case-tab__body"><p>De hele site van VIA, waarop elk project een eigen pagina heeft. Vanaf de homepage zoek je meteen op plaats, budget en slaapkamers. Elk nieuw project uit het systeem van VIA staat ook op de site.</p></div>
+          </div>
+          <div class="case-tab" data-panel="Zoeken op de kaart" data-panel-type="via-kaart">
             <div class="case-tab__label">Zoeken op de kaart, op website en app</div>
             <div class="case-tab__body"><p>Interactieve kaart van Spanje met elk project als prijsspeld, op de website en in de app dezelfde kaart. Uitgezoomd zie je per regio hoeveel projecten er zijn, ingezoomd de prijs per project. Tik op een speld en je staat op de projectpagina. Zelfde filters als de lijst (plaats, budget, slaapkamers) en met één knop wisselen tussen lijst en kaart. De kaart is ook de ingang vanaf de homepage, het menu en de footer, zodat bezoekers er vanzelf terechtkomen.</p></div>
           </div>
@@ -657,50 +645,16 @@
             <div class="case-tab__label">Van lead tot deal gesloten</div>
             <div class="case-tab__body"><p>Pipedrive ingericht met acht fases, van nieuwe lead tot gesloten deal. Vier automatische acties: beltaak binnen 24 uur bij een nieuwe lead, brochure na het videogesprek, herinnering na drie dagen stilte en een startmail bij een gewonnen deal. Mailreeks van zeven berichten in ActiveCampaign, van eerste interesse tot de uitnodiging voor een videogesprek. Leads via elk kanaal worden automatisch gevolgd. Geen handmatig werk meer.</p></div>
           </div>
-          <div class="case-tab" data-panel="Woningaanbod" data-panel-type="screenshot" data-screenshot-src="assets/via-woningen.webp">
-            <div class="case-tab__label">Het hele Spaanse woningaanbod live op de website</div>
-            <div class="case-tab__body"><p>Beveiligde koppeling tussen de website en het Inmobalia CRM van VIA. Het hele Spaanse aanbod komt live binnen, en blijft staan als de bron even uitvalt. Woningoverzicht met filterbalk (regio, type, slaapkamers, prijs) plus een detailpagina per woning.</p></div>
-          </div>
-          <div class="case-tab" data-panel="Rendementscalculator" data-panel-type="calc-grid">
-            <div class="case-tab__label">Rendementscalculator</div>
-            <div class="case-tab__body"><p>Rekentool op maat, met de kosten en belastingen per Spaanse regio erin. De koper vult zijn budget en eventuele hypotheek in en ziet direct de maximale koopprijs, de aankoopkosten en het rendement. Verhuur erbij rekenen: vakantie of langdurig, met de bezetting en de belasting erin. Je ziet het rendement en wat er per maand overblijft. De brochures die bij die koopprijs passen komen er automatisch bij. Staat live op een eigen adres, en het team gebruikt hem tijdens en na het gesprek met de koper.</p></div>
+          <div class="case-tab" data-panel="Rekentools" data-panel-type="via-rekentools">
+            <div class="case-tab__label">Twee rekentools</div>
+            <div class="case-tab__body"><p>In de calculator vult de koper zijn eigen geld in en ziet hij tot welk bedrag hij kan kopen. De aankoopkosten en de maandlast staan erbij, met daaronder de projecten die binnen dat budget passen. De tweede tool laat zien wat verhuren oplevert, per plaats aan de Costa del Sol.</p></div>
           </div>
           <div class="case-tab" data-panel="VIA Vastgoed app" data-panel-type="via-app">
             <div class="case-tab__label">App in de App Store en op Google Play</div>
             <div class="case-tab__body"><p>Eigen app voor iPhone en Android, gebouwd op dezelfde data als de website. Eén bron, geen dubbel beheer. Live aanbod met prijs, betaalschema en verwacht rendement per project. Digitale adviseur: kopers stellen hun vraag en zien direct welke woningen bij hun budget passen. Budgetcalculator en zoeken op de kaart met prijsspelden. Inloggen met Google of Apple. Door Apple en Google goedgekeurd en live in beide stores.</p></div>
           </div>
         </div>
-        <div class="case__panel via-kaart-active" data-case-panel="via">
-          <div class="calc-slideshow" style="display:none">
-            <div class="calc-slides">
-              <div class="calc-slide active">
-                <span class="calc-slide__label">01 Invoer en instellingen</span>
-                <img src="assets/calc-slide-1.png" alt="Calculator stap 1: invoer" />
-              </div>
-              <div class="calc-slide">
-                <span class="calc-slide__label">02 Budget en rendement</span>
-                <img src="assets/calc-slide-2.png" alt="Calculator stap 2: berekening" />
-              </div>
-              <div class="calc-slide">
-                <span class="calc-slide__label">03 Passende projecten</span>
-                <img src="assets/calc-slide-3.png" alt="Calculator stap 3: passende projecten" />
-              </div>
-            </div>
-            <div class="calc-controls" style="position:relative;z-index:10">
-              <button class="calc-ctrl-btn" id="calcPrev" aria-label="Vorige">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-              </button>
-              <div class="calc-dots">
-                <span class="calc-dot active"></span>
-                <span class="calc-dot"></span>
-                <span class="calc-dot"></span>
-              </div>
-              <span class="calc-counter" id="calcCounter">1 / 3</span>
-              <button class="calc-ctrl-btn" id="calcNext" aria-label="Volgende">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-              </button>
-            </div>
-          </div>
+        <div class="case__panel via-scherm-active" data-case-panel="via">
           <div class="pipe-anim" id="pipeAnim" style="display:none">
             <div class="pipe-topbar">
               <div class="pipe-topbar-left"><span class="pipe-crm-name">VIA Vastgoed Pipeline</span><span class="pipe-stages-tag">8 fasen</span></div>
@@ -738,10 +692,6 @@
             </div>
             <div class="pipe-toast" id="pipeToast"><div class="pipe-toast-dot"></div><span id="pipeToastTxt"></span></div>
           </div>
-          <div class="screenshot-panel" id="viaScreenshot" style="display:none">
-            <img src="assets/via-woningen.webp" alt="Woningaanbod live op de VIA-website" />
-            <a class="rc-web-cta" href="https://viavastgoed.com" target="_blank" rel="noopener" aria-label="Open viavastgoed.com in een nieuw tabblad">Bekijk de live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-          </div>
           <div class="rc-app-panel via-app-panel" style="display:none">
             <div class="rc-phone">
               <div class="rc-phone__screen">
@@ -761,12 +711,24 @@
               <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.viavastgoed.app" target="_blank" rel="noopener" aria-label="VIA Vastgoed op Google Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg><span>Google Play</span></a>
             </div>
           </div>
-          <div class="via-kaart-panel">
-            <img class="via-kaart-web" src="assets/via-kaart-web.webp" alt="VIA Vastgoed website: projecten op de kaart van Spanje met prijsspelden" loading="lazy" />
+          <div class="via-scherm" data-via-scherm="via-website">
+            <img class="via-scherm__web" src="assets/via-1612/home.webp" width="1600" height="900" alt="Homepage van VIA Vastgoed met de kop Jouw huis in Spanje en een zoekbalk" loading="lazy" />
+            <div class="rc-phone via-scherm__tel" aria-hidden="true">
+              <div class="rc-phone__screen"><img src="assets/via-1612/projecten-mobiel.webp" alt="" width="786" height="1688" loading="lazy" /></div>
+            </div>
             <a class="rc-web-cta" href="https://viavastgoed.com" target="_blank" rel="noopener" aria-label="Open viavastgoed.com in een nieuw tabblad">Bekijk de live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-            <div class="rc-phone via-kaart-phone" aria-hidden="true">
+          </div>
+          <div class="via-scherm" data-via-scherm="via-kaart" style="display:none">
+            <img class="via-scherm__web" src="assets/via-1612/kaart.webp" width="1600" height="911" alt="Projecten van VIA Vastgoed op de kaart van de Costa del Sol" loading="lazy" />
+            <div class="rc-phone via-scherm__tel" aria-hidden="true">
               <div class="rc-phone__screen"><img src="assets/via-app-3-v2.webp" alt="" loading="lazy" /></div>
             </div>
+            <a class="rc-web-cta" href="https://viavastgoed.com" target="_blank" rel="noopener" aria-label="Open viavastgoed.com in een nieuw tabblad">Bekijk de live site <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          </div>
+          <div class="via-scherm via-scherm--twee" data-via-scherm="via-rekentools" style="display:none">
+            <img class="via-scherm__web" src="assets/via-1612/calculator.webp" width="1600" height="1000" alt="Calculator van VIA Vastgoed: met 150.000 euro eigen geld koop je tot ongeveer 335.000 euro" loading="lazy" />
+            <img class="via-scherm__web via-scherm__web--voor" src="assets/via-1612/rendement.webp" width="1600" height="1000" alt="Rendementstool van VIA Vastgoed met de verwachte huurinkomsten per jaar" loading="lazy" />
+            <a class="rc-web-cta" href="https://viavastgoed.com/calculator" target="_blank" rel="noopener" aria-label="Open de calculator van VIA Vastgoed in een nieuw tabblad">Probeer de calculator <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
           </div>
         </div>
       </div>
@@ -776,7 +738,6 @@
         <div class="case__pills">
           <span class="pill">Pipedrive</span>
           <span class="pill">ActiveCampaign</span>
-          <span class="pill">Inmobalia</span>
           <span class="pill">ManyChat</span>
           <span class="pill">Calendly</span>
           <span class="pill">App Store</span>
@@ -1236,93 +1197,66 @@
           tab.classList.add("active");
           var txt = tab.getAttribute("data-panel");
           var ptype = tab.getAttribute("data-panel-type");
-          var ss = panel.querySelector(".calc-slideshow");
           var pa = panel.querySelector(".pipe-anim");
           var vap = panel.querySelector(".via-app-panel");
           if (vap && ptype !== "via-app") { vap.style.display = "none"; panel.classList.remove("via-app-active"); if (typeof window.viaAppStop === "function") window.viaAppStop(); }
-          var vkp = panel.querySelector(".via-kaart-panel");
-          if (vkp && ptype !== "via-kaart") { vkp.style.display = "none"; panel.classList.remove("via-kaart-active"); }
-          if (ptype === "via-kaart" && vkp) {
-            if (ss) ss.style.display = "none"; if (pa) pa.style.display = "none";
-            var scrK = panel.querySelector(".screenshot-panel"); if (scrK) scrK.style.display = "none";
-            if (label) label.style.display = "none";
-            panel.classList.remove("calc-active", "pipe-active", "screenshot-active");
-            panel.classList.add("via-kaart-active");
-            vkp.style.display = "block";
+          var viaScherm = panel.querySelector('[data-via-scherm="' + ptype + '"]');
+          panel.querySelectorAll(".via-scherm").forEach(function (s) { s.style.display = s === viaScherm ? "block" : "none"; });
+          panel.classList.toggle("via-scherm-active", !!viaScherm);
+          if (viaScherm) {
+            if (pa) pa.style.display = "none";
+            panel.classList.remove("pipe-active");
             if (typeof window.pipelineStop === "function") window.pipelineStop();
           } else if (ptype === "via-app" && vap) {
-            if (ss) ss.style.display = "none"; if (pa) pa.style.display = "none";
-            var scrV = panel.querySelector(".screenshot-panel"); if (scrV) scrV.style.display = "none";
+            if (pa) pa.style.display = "none";
             if (label) label.style.display = "none";
-            panel.classList.remove("calc-active", "pipe-active", "screenshot-active");
+            panel.classList.remove("pipe-active");
             panel.classList.add("via-app-active");
             vap.style.display = "flex";
             if (typeof window.pipelineStop === "function") window.pipelineStop();
             if (typeof window.viaAppStart === "function") window.viaAppStart();
-          } else if (ptype === "calc-grid" && ss) {
-            ss.style.display = "flex";
-            var scrC = panel.querySelector(".screenshot-panel"); if (scrC) scrC.style.display = "none";
-            panel.classList.remove("screenshot-active");
-            if (pa) pa.style.display = "none";
-            if (label) label.style.display = "none";
-            panel.classList.add("calc-active");
-            panel.classList.remove("pipe-active");
-            if (typeof window.pipelineStop === "function") window.pipelineStop();
           } else if (ptype === "pipeline" && pa) {
-            if (ss) ss.style.display = "none";
             pa.style.display = "flex";
-            var scr2 = panel.querySelector(".screenshot-panel"); if (scr2) scr2.style.display = "none";
             if (label) label.style.display = "none";
-            panel.classList.remove("calc-active"); panel.classList.remove("screenshot-active");
             panel.classList.add("pipe-active");
             if (typeof window.pipelineStart === "function") window.pipelineStart();
-          } else if (ptype === "screenshot") {
-            var scr = panel.querySelector(".screenshot-panel");
-            if (ss) ss.style.display = "none";
-            if (pa) pa.style.display = "none";
-            if (scr) scr.style.display = "flex";
-            if (label) label.style.display = "none";
-            panel.classList.remove("calc-active"); panel.classList.remove("pipe-active");
-            panel.classList.add("screenshot-active");
-            if (typeof window.pipelineStop === "function") window.pipelineStop();
           } else if (ptype === "yns-ss") {
             var yss = panel.querySelector(".yns-slideshow");
             var yseoH = panel.querySelector(".yns-seo-panel"); if (yseoH) yseoH.style.display = "none";
             var ycpH = panel.querySelector(".yns-calc-panel"); if (ycpH) ycpH.style.display = "none";
-            if (ss) ss.style.display = "none"; if (pa) pa.style.display = "none";
-            var scrY = panel.querySelector(".screenshot-panel"); if (scrY) scrY.style.display = "none";
+            if (pa) pa.style.display = "none";
             if (yss) yss.style.display = "flex";
             if (label) label.style.display = "none";
-            panel.classList.remove("calc-active"); panel.classList.remove("pipe-active"); panel.classList.remove("screenshot-active"); panel.classList.remove("yns-seo-active"); panel.classList.remove("yns-calc-active");
+            panel.classList.remove("pipe-active"); panel.classList.remove("yns-seo-active"); panel.classList.remove("yns-calc-active");
             panel.classList.add("yns-ss-active");
             if (typeof window.ynsSSStart === "function") window.ynsSSStart();
           } else if (ptype === "yns-calc") {
             var yss2 = panel.querySelector(".yns-slideshow"); if (yss2) yss2.style.display = "none";
             var yseo = panel.querySelector(".yns-seo-panel"); if (yseo) yseo.style.display = "none";
             var ycp = panel.querySelector(".yns-calc-panel");
-            if (ss) ss.style.display = "none"; if (pa) pa.style.display = "none";
+            if (pa) pa.style.display = "none";
             if (ycp) ycp.style.display = "block";
             if (label) label.style.display = "none";
-            panel.classList.remove("calc-active"); panel.classList.remove("pipe-active"); panel.classList.remove("screenshot-active"); panel.classList.remove("yns-ss-active"); panel.classList.remove("yns-seo-active");
+            panel.classList.remove("pipe-active"); panel.classList.remove("yns-ss-active"); panel.classList.remove("yns-seo-active");
             panel.classList.add("yns-calc-active");
             if (typeof window.ynsSSStop === "function") window.ynsSSStop();
           } else if (ptype === "yns-seo") {
             var yss3 = panel.querySelector(".yns-slideshow"); if (yss3) yss3.style.display = "none";
             var ycp2 = panel.querySelector(".yns-calc-panel"); if (ycp2) ycp2.style.display = "none";
             var yseo2 = panel.querySelector(".yns-seo-panel");
-            if (ss) ss.style.display = "none"; if (pa) pa.style.display = "none";
+            if (pa) pa.style.display = "none";
             if (yseo2) { yseo2.style.display = "flex"; if (typeof window.ynsSeoAnimate === "function") window.ynsSeoAnimate(); }
             if (label) label.style.display = "none";
-            panel.classList.remove("calc-active"); panel.classList.remove("pipe-active"); panel.classList.remove("screenshot-active"); panel.classList.remove("yns-ss-active"); panel.classList.remove("yns-calc-active");
+            panel.classList.remove("pipe-active"); panel.classList.remove("yns-ss-active"); panel.classList.remove("yns-calc-active");
             panel.classList.add("yns-seo-active");
             if (typeof window.ynsSSStop === "function") window.ynsSSStop();
           } else if (ptype === "rc-web" || ptype === "rc-checkout" || ptype === "rc-app") {
             var rcWeb = panel.querySelector(".rc-web-panel");
             var rcCo = panel.querySelector(".rc-checkout-panel");
             var rcApp = panel.querySelector(".rc-app-panel");
-            if (ss) ss.style.display = "none"; if (pa) pa.style.display = "none";
+            if (pa) pa.style.display = "none";
             if (label) label.style.display = "none";
-            panel.classList.remove("calc-active", "pipe-active", "screenshot-active", "yns-ss-active", "yns-calc-active", "yns-seo-active", "rc-web-active", "rc-checkout-active", "rc-app-active");
+            panel.classList.remove("pipe-active", "yns-ss-active", "yns-calc-active", "yns-seo-active", "rc-web-active", "rc-checkout-active", "rc-app-active");
             if (rcWeb) rcWeb.style.display = (ptype === "rc-web") ? "block" : "none";
             if (rcCo) rcCo.style.display = (ptype === "rc-checkout") ? "block" : "none";
             if (rcApp) rcApp.style.display = (ptype === "rc-app") ? "flex" : "none";
@@ -1332,13 +1266,11 @@
             if (ptype === "rc-app") { if (typeof window.rcAppStart === "function") window.rcAppStart(); }
             else { if (typeof window.rcAppStop === "function") window.rcAppStop(); }
           } else {
-            if (ss) ss.style.display = "none";
             if (pa) pa.style.display = "none";
-            var scr3 = panel.querySelector(".screenshot-panel"); if (scr3) scr3.style.display = "none";
             var yss4 = panel.querySelector(".yns-slideshow"); if (yss4) yss4.style.display = "none";
             var ycp3 = panel.querySelector(".yns-calc-panel"); if (ycp3) ycp3.style.display = "none";
             var yseo3 = panel.querySelector(".yns-seo-panel"); if (yseo3) yseo3.style.display = "none";
-            panel.classList.remove("calc-active"); panel.classList.remove("pipe-active"); panel.classList.remove("screenshot-active"); panel.classList.remove("yns-ss-active"); panel.classList.remove("yns-calc-active"); panel.classList.remove("yns-seo-active");
+            panel.classList.remove("pipe-active"); panel.classList.remove("yns-ss-active"); panel.classList.remove("yns-calc-active"); panel.classList.remove("yns-seo-active");
             if (typeof window.pipelineStop === "function") window.pipelineStop();
             if (typeof window.ynsSSStop === "function") window.ynsSSStop();
             if (label) { label.style.display = ""; if (txt) label.textContent = txt; }
@@ -1410,7 +1342,7 @@
           pb1.insertBefore(makeCard({ name: 'James Morrison', val: '\u20ac\u00a0310.000', tag: 'Via Instagram' }, true), pb1.firstChild);
           cnt('pc1', 3);
         });
-        after(2100, function () { showToast('Beltaak aangemaakt \u2014 James Morrison'); });
+        after(2100, function () { showToast('Beltaak aangemaakt voor James Morrison'); });
         after(4200, function () { hideToast(); });
         after(5800, function () {
           var pb2 = document.getElementById('pb2'), pb3 = document.getElementById('pb3'); if (!pb2 || !pb3) return;
@@ -1420,7 +1352,7 @@
             card.remove(); cnt('pc2', 0);
             pb3.insertBefore(makeCard({ name: 'Thomas Bakker', val: '\u20ac\u00a0420.000', tag: 'Folder ontvangen' }, true), pb3.firstChild);
             cnt('pc3', 2);
-            showToast('Folder verzonden \u2014 automatisch');
+            showToast('Folder automatisch verzonden');
           }, 300);
         });
         after(8200, function () { hideToast(); });
@@ -1434,7 +1366,7 @@
           setTimeout(function () {
             cards[0].remove(); cnt('pc3', 1);
             pb4.insertBefore(makeCard({ name: 'Anna Jansen', val: '\u20ac\u00a0295.000', tag: '\u2713 Koopakte getekend', won: true }, true), pb4.firstChild);
-            cnt('pc4', 2); showToast('Deal gesloten \u2014 Anna Jansen');
+            cnt('pc4', 2); showToast('Deal gesloten met Anna Jansen');
           }, 300);
         });
         after(12500, function () { hideToast(); });
@@ -1453,41 +1385,6 @@
         }, { threshold: 0.3 });
         pipeObs.observe(pipePanel);
       }
-    })();
-  </script>
-  <script>
-    /* ---------- Calculator slideshow ---------- */
-    (function () {
-      var panel = document.querySelector('[data-case-panel="via"]');
-      if (!panel) return;
-      /* Alleen starten als de pipeline-tab het actieve punt is; de kaart staat nu vooraan */
-      if (document.querySelector('[data-case="via"] .case-tab.active[data-panel-type="pipeline"]')) {
-        panel.classList.add('pipe-active');
-        var pipeEl = panel.querySelector('.pipe-anim');
-        if (pipeEl) pipeEl.style.display = 'flex';
-        if (typeof window.pipelineStart === 'function') window.pipelineStart();
-      }
-      var slides = panel.querySelectorAll('.calc-slide');
-      var dots = panel.querySelectorAll('.calc-dot');
-      var counter = document.getElementById('calcCounter');
-      var current = 0;
-      var timer;
-      function go(n) {
-        slides[current].classList.remove('active');
-        dots[current].classList.remove('active');
-        current = ((n % slides.length) + slides.length) % slides.length;
-        slides[current].classList.add('active');
-        dots[current].classList.add('active');
-        if (counter) counter.textContent = (current + 1) + ' / ' + slides.length;
-        resetTimer();
-      }
-      function resetTimer() { /* auto-advance disabled */ }
-      var prev = document.getElementById('calcPrev');
-      var next = document.getElementById('calcNext');
-      if (prev) prev.addEventListener('click', function () { go(current - 1); });
-      if (next) next.addEventListener('click', function () { go(current + 1); });
-      dots.forEach(function (dot, i) { dot.addEventListener('click', function () { go(i); }); });
-      resetTimer();
     })();
   </script>
   <script>

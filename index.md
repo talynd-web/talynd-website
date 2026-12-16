@@ -72,7 +72,7 @@ Website in vijf talen Beheerportaal Zelf publiceren Online inschrijven Pipedrive
 
 ### VIA Vastgoed
 
-Inmobalia CRM-integratie Pipedrive pipeline Mailopvolging Eigen API-koppeling iOS- en Android-app Interactieve kaart
+Live projectaanbod Pipedrive pipeline Mailopvolging Eigen API-koppeling iOS- en Android-app Interactieve kaart
 
 [Bekijk case](https://talynd.com/portfolio#via-vastgoed)
 

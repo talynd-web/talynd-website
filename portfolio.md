@@ -38,9 +38,13 @@ Spaans vastgoed · bemiddeling voor Nederlandse kopers · [viavastgoed.com](http
 
 De uitdaging
 
-VIA Vastgoed bemiddelt in Spaans vastgoed voor Nederlandse kopers. Leads kwamen via meerdere kanalen binnen en werden met de hand opgevolgd. Het aanbod uit het Spaanse CRM stond nog niet live op de website.
+VIA Vastgoed bemiddelt in Spaans vastgoed voor Nederlandse kopers. Leads kwamen via meerdere kanalen binnen en werden met de hand opgevolgd. Het aanbod stond nog niet live op de website.
 
 Wat we bouwden
+
+De website met het aanbod erin
+
+De hele site van VIA, waarop elk project een eigen pagina heeft. Vanaf de homepage zoek je meteen op plaats, budget en slaapkamers. Elk nieuw project uit het systeem van VIA staat ook op de site.
 
 Zoeken op de kaart, op website en app
 
@@ -50,25 +54,13 @@ Van lead tot deal gesloten
 
 Pipedrive ingericht met acht fases, van nieuwe lead tot gesloten deal. Vier automatische acties: beltaak binnen 24 uur bij een nieuwe lead, brochure na het videogesprek, herinnering na drie dagen stilte en een startmail bij een gewonnen deal. Mailreeks van zeven berichten in ActiveCampaign, van eerste interesse tot de uitnodiging voor een videogesprek. Leads via elk kanaal worden automatisch gevolgd. Geen handmatig werk meer.
 
-Het hele Spaanse woningaanbod live op de website
+Twee rekentools
 
-Beveiligde koppeling tussen de website en het Inmobalia CRM van VIA. Het hele Spaanse aanbod komt live binnen, en blijft staan als de bron even uitvalt. Woningoverzicht met filterbalk (regio, type, slaapkamers, prijs) plus een detailpagina per woning.
-
-Rendementscalculator
-
-Rekentool op maat, met de kosten en belastingen per Spaanse regio erin. De koper vult zijn budget en eventuele hypotheek in en ziet direct de maximale koopprijs, de aankoopkosten en het rendement. Verhuur erbij rekenen: vakantie of langdurig, met de bezetting en de belasting erin. Je ziet het rendement en wat er per maand overblijft. De brochures die bij die koopprijs passen komen er automatisch bij. Staat live op een eigen adres, en het team gebruikt hem tijdens en na het gesprek met de koper.
+In de calculator vult de koper zijn eigen geld in en ziet hij tot welk bedrag hij kan kopen. De aankoopkosten en de maandlast staan erbij, met daaronder de projecten die binnen dat budget passen. De tweede tool laat zien wat verhuren oplevert, per plaats aan de Costa del Sol.
 
 App in de App Store en op Google Play
 
 Eigen app voor iPhone en Android, gebouwd op dezelfde data als de website. Eén bron, geen dubbel beheer. Live aanbod met prijs, betaalschema en verwacht rendement per project. Digitale adviseur: kopers stellen hun vraag en zien direct welke woningen bij hun budget passen. Budgetcalculator en zoeken op de kaart met prijsspelden. Inloggen met Google of Apple. Door Apple en Google goedgekeurd en live in beide stores.
-
-01 Invoer en instellingen
-
-02 Budget en rendement
-
-03 Passende projecten
-
-1 / 3
 
 VIA Vastgoed Pipeline8 fasen
 
@@ -110,15 +102,15 @@ Pieter Verhoeven
 
 ✓ Koopakte getekend
 
-[Bekijk de live site](https://viavastgoed.com)
-
 [App Store](https://apps.apple.com/nl/app/via-vastgoed/id6803245255) [Google Play](https://play.google.com/store/apps/details?id=com.viavastgoed.app)
 
 [Bekijk de live site](https://viavastgoed.com)
 
+[Probeer de calculator](https://viavastgoed.com/calculator)
+
 Gekoppeld aan
 
-Pipedrive ActiveCampaign Inmobalia ManyChat Calendly App Store Google Play
+Pipedrive ActiveCampaign ManyChat Calendly App Store Google Play
 
 ## YNS Spain
 
