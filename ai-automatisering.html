@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-automatisering voor bedrijven | Talynd</title>
+  <meta name="description" content="AI-automatisering voor je bedrijf: aanvragen opvolgen, klantvragen beantwoorden en processen automatiseren in je eigen systemen. Bekijk drie voorbeelden.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://talynd.com/ai-automatisering">
+  <link rel="alternate" type="text/markdown" href="/ai-automatisering.md">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://talynd.com/ai-automatisering">
+  <meta property="og:title" content="AI-automatisering voor bedrijven | Talynd">
+  <meta property="og:description" content="AI-automatisering voor je bedrijf: aanvragen opvolgen, klantvragen beantwoorden en processen automatiseren in je eigen systemen. Bekijk drie voorbeelden.">
+  <meta property="og:image" content="https://talynd.com/assets/og-talynd.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Talynd">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=1d9f4e2d">
+  <style>
+    /* ============================================================
+       AI-AUTOMATISERING (17-12): zelfde opbouw als App laten maken
+       ============================================================ */
+    .dpage { background: var(--white); }
+
+    /* ---- HERO: één mint vlak ---- */
+    .dhero-wrap { max-width: var(--container); margin: 0 auto; padding: calc(34px + 14px - 4px) var(--pad-x) 0; }
+    .dhero { position: relative; background: var(--light-forest); border-radius: var(--radius-section); padding: clamp(48px, 5vw, 72px) clamp(28px, 4vw, 56px) 0; text-align: center; overflow: hidden; }
+    .dhero__inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+    .dhero__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.02em; color: var(--deep-teal); margin: 0 auto 20px; text-wrap: balance; }
+    .dhero__sub { font-size: 18px; line-height: 1.6; color: var(--gray-6); max-width: 560px; margin: 0 auto; text-wrap: pretty; }
+    .apphero__knop { margin-top: 28px; }
+    .ip__scherm > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .ip__scherm > img.tel__img--onder { height: calc(100% - 13cqw); margin-top: 13cqw; }
+
+    /* ---- TEGELS ---- */
+    .apppagina h2 { font-weight: 400; text-wrap: balance; }
+    .appsoort__kop { max-width: 640px; margin-bottom: 40px; }
+    .appsoort__kop h2 { margin-bottom: 14px; }
+    .apptegels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .apptegel { position: relative; overflow: hidden; border-radius: var(--radius-section); display: grid; }
+    .apptegel__tekst { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 40px 0 40px 40px; }
+    .apptegel__naam { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; color: var(--black); margin-bottom: 26px; }
+    .apptegel__naam img { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 8px 18px -8px rgba(4,14,31,0.4); }
+    .apptegel h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -0.015em; color: var(--black); margin-bottom: 14px; text-wrap: balance; }
+    .apptegel__tekst > p:not(.apptegel__naam) { font-size: 16px; line-height: 1.6; color: var(--gray-6); max-width: 400px; text-wrap: pretty; }
+    .apptegel__acties { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: auto; padding-top: 28px; }
+    .apptegel__beeld { position: relative; min-height: 300px; }
+    .apptegel .ip { bottom: auto; }
+
+    /* ---- STAPPEN ---- */
+    .appstap__raster { display: grid; grid-template-columns: 1fr 1.1fr; grid-template-areas: "kop beeld" "lijst beeld"; grid-template-rows: auto 1fr; column-gap: clamp(40px, 6vw, 88px); align-items: start; }
+    .appstap__kop { grid-area: kop; padding-top: clamp(0px, 4vw, 56px); }
+    .appstap__kop h2 { max-width: 460px; margin-bottom: 34px; }
+    .stappen { grid-area: lijst; list-style: none; }
+    .stap { border-top: 1px solid var(--gray-2); }
+    .stap:last-child { border-bottom: 1px solid var(--gray-2); }
+    .stap__knop { width: 100%; min-height: 64px; padding: 18px 0; border: 0; background: none; text-align: left; cursor: pointer; font-family: var(--font-body); font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--gray-5); transition: color 0.2s ease; }
+    .stap__knop:hover, .stap.is-open .stap__knop { color: var(--black); }
+    .stap__uit { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s 0.32s; }
+    .stap__uit p { overflow: hidden; font-size: 16px; line-height: 1.6; color: var(--gray-6); max-width: 430px; }
+    .stap.is-open .stap__uit { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s; }
+    .stap.is-open .stap__uit p { padding-bottom: 24px; }
+    .appstap__beeld { grid-area: beeld; position: relative; height: 560px; border-radius: var(--radius-section); overflow: hidden; background: var(--pale-teal); }
+
+    /* ---- KLANT ---- */
+    .appquote { padding: 0 0 var(--section-y); }
+    .dquote-card { background: var(--light-blue); border-radius: var(--radius-section); padding: clamp(32px, 5vw, 72px); }
+    .dquote-card__text { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.5vw, 34px); line-height: 1.3; color: var(--black); letter-spacing: -0.01em; margin-bottom: 32px; text-wrap: pretty; }
+    .dquote-card figcaption { display: flex; align-items: center; gap: 14px; }
+    .dquote-card__avatar { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; }
+    .dquote-card__avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .dquote-card__author { font-size: 14px; font-weight: 600; color: var(--black); }
+    .dquote-card__company a { position: relative; font-size: 14px; color: var(--gray-6); text-decoration: underline; text-underline-offset: 3px; }
+    .dquote-card__company a::after { content: ""; position: absolute; inset: -12px 0; }
+
+    /* ---- VRAGEN (zelfde ontwerp als Diensten) ---- */
+    .faq { padding: 0 0 var(--section-y); }
+    .faq__head { text-align: center; margin-bottom: clamp(28px, 4vw, 48px); }
+    .faq__wrap { max-width: 860px; margin: 0 auto; }
+    .faq-block { border-bottom: 1px solid var(--gray-2); }
+    .faq-block:first-child { border-top: 1px solid var(--gray-2); }
+    .faq-header { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+    .faq-q { font-family: var(--font-body); font-size: clamp(17px, 1.5vw, 20px); font-weight: 500; line-height: 1.3; color: var(--black); }
+    .faq-icon { position: relative; width: 22px; height: 22px; flex-shrink: 0; }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; top: 50%; left: 50%; background: var(--black); border-radius: 2px; transform: translate(-50%, -50%); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .faq-icon::before { width: 16px; height: 2px; }
+    .faq-icon::after { width: 2px; height: 16px; }
+    .faq-block.open .faq-icon::after { opacity: 0; transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s 0.32s; }
+    .faq-a > div { overflow: hidden; }
+    .faq-block.open .faq-a { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s; }
+    .faq-a p { font-size: 16px; line-height: 1.7; color: var(--gray-6); max-width: 65ch; padding-bottom: 28px; }
+    .stap__knop:focus-visible, .faq-header:focus-visible { outline: 2px solid var(--dark-teal); outline-offset: 2px; border-radius: 4px; }
+    .apppagina .cta-wrap { padding-top: 0; }
+
+    /* ---- SMALLER ---- */
+    @media (max-width: 1100px) {
+      .apptegel__acties { margin-top: 0; padding-top: 22px; }
+    }
+    @media (max-width: 900px) {
+      .appstap__raster { grid-template-columns: 1fr; grid-template-areas: "kop" "beeld" "lijst"; grid-template-rows: none; row-gap: 24px; }
+      .appstap__kop { padding-top: 0; }
+      .appstap__kop h2 { margin-bottom: 0; }
+      .appstap__beeld { height: 440px; width: 100%; }
+      .stap:first-child { border-top: 0; }
+    }
+    @media (max-width: 760px) {
+      .dhero-wrap { padding-top: calc(34px + 14px + 18px); }
+      .dhero__title { font-size: clamp(34px, 10vw, 44px); margin-bottom: 16px; }
+      .dhero__sub { font-size: 16px; }
+      .apphero__knop { margin-top: 24px; }
+      .appsoort__kop { margin-bottom: 28px; }
+      .apptegels { grid-template-columns: 1fr; gap: 14px; }
+      .apptegel__naam { margin-bottom: 20px; }
+      .apptegel__acties { gap: 16px 8px; }
+      .apptegel .apptegel__beeld { height: 320px; min-height: 0; }
+      .faq-header { padding: 20px 0; }
+      .faq-q { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .stap__uit, .faq-a { transition: none !important; } }
+
+    /* ---- VENSTER: een echt scherm van een laptop, zonder nagemaakte browserbalk ---- */
+    .venster { position: absolute; overflow: hidden; border-radius: 14px; background: var(--white); box-shadow: 0 0 0 1px rgba(4,14,31,0.07), 0 30px 60px -28px rgba(4,14,31,0.42); }
+    .venster img { display: block; width: 100%; height: auto; }
+    .tegelknop { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 15px; border-radius: 30px; background: var(--white); color: var(--black); font-size: 13.5px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; transition: background 0.2s ease, transform 0.15s ease; }
+    .tegelknop::after { content: ""; position: absolute; inset: -5px 0; }
+    .tegelknop svg { width: 15px; height: 15px; transition: transform 0.2s ease; }
+    .tegelknop:active { transform: scale(0.97); }
+    .tegelknop:focus-visible { outline: 2px solid var(--dark-teal); outline-offset: 3px; }
+    @media (hover: hover) { .tegelknop:hover { background: var(--pale-teal); } .tegelknop:hover svg { transform: translateX(2px); } }
+
+    /* ---- HERO: site met de AI-adviseur, links de mail en rechts het bericht ---- */
+    .dhero.aihero { padding-bottom: 0; }
+    .aihero__rij { position: relative; height: clamp(330px, 34vw, 460px); margin-top: clamp(36px, 4vw, 56px); }
+    .aihero .venster--midden { z-index: 1; top: 0; left: 50%; width: clamp(480px, 60vw, 800px); translate: -50% 0; }
+    .aihero .ip { z-index: 2; bottom: auto; top: clamp(84px, 9vw, 118px); width: clamp(170px, 16.6vw, 226px); }
+    .aihero .ip--links { left: calc(50% - clamp(290px, 37.6vw, 500px)); }
+    .aihero .ip--rechts { left: calc(50% + clamp(290px, 37.6vw, 500px)); }
+    @media (prefers-reduced-motion: no-preference) {
+      .aihero .venster--midden { animation: ai-op 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+      .aihero .ip--links, .aihero .ip--rechts { animation: ai-tel 0.9s 0.14s cubic-bezier(0.22,1,0.36,1) both; }
+      @keyframes ai-op { from { transform: translateY(70px); } to { transform: none; } }
+      @keyframes ai-tel { from { transform: translateY(130px); } to { transform: none; } }
+    }
+
+    /* ---- WAT KUN JE AUTOMATISEREN ---- */
+    .apptegel--mail { grid-column: 1 / -1; grid-template-columns: 0.72fr 1fr; background: var(--light-blue); min-height: 500px; }
+    .apptegel--vraag, .apptegel--wacht { grid-template-rows: auto 1fr; }
+    .apptegel--vraag { background: var(--gray-2); }
+    .apptegel--wacht { background: var(--orange); }
+    .apptegel--vraag .apptegel__beeld, .apptegel--wacht .apptegel__beeld { height: 400px; min-height: 0; }
+    .apptegel--mail .venster { left: 28%; top: 44px; width: 65%; }
+    .apptegel--mail .ip { z-index: 2; left: 15%; top: 112px; width: 218px; }
+    .apptegel--vraag .ip, .apptegel--wacht .ip { top: 36px; width: 280px; }
+
+    /* ---- PROCESSEN: gewone tabel ---- */
+    .processen { padding-top: 0; }
+    .processen__kop { max-width: 640px; margin-bottom: 36px; }
+    .processen__kop h2 { margin-bottom: 14px; }
+    .proctabel { width: 100%; border-collapse: collapse; text-align: left; }
+    .proctabel th, .proctabel td { padding: 24px 32px 24px 0; border-bottom: 1px solid var(--gray-2); vertical-align: top; font-size: 16px; line-height: 1.55; color: var(--gray-6); font-weight: 400; text-wrap: pretty; }
+    .proctabel thead th { padding: 0 32px 14px 0; font-size: 15px; font-weight: 500; color: var(--black); }
+    .proctabel tbody th { width: 21%; font-size: 18px; line-height: 1.35; font-weight: 500; color: var(--black); }
+    .proctabel td:nth-child(2) { width: 46%; }
+    .proctabel td:last-child, .proctabel th:last-child { padding-right: 0; }
+
+    /* ---- STAPPEN: de postbus voor, tijdens en na ---- */
+    .aistap { padding-top: 0; }
+    .aistap .venster--stap { left: 48px; right: -90px; top: 60px; bottom: -40px; container-type: inline-size; }
+    .postbus__kop { display: flex; align-items: center; justify-content: space-between; height: 58px; padding: 0 22px; border-bottom: 1px solid var(--gray-2); font-size: 16px; font-weight: 600; color: var(--black); }
+    .postbus__rij { display: grid; grid-template-columns: 150px 1fr; align-items: center; column-gap: 16px; height: 74px; padding: 0 22px; border-bottom: 1px solid var(--gray-2); font-size: 15px; line-height: 1.35; color: var(--black); }
+    .postbus__rij b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .postbus__rij div { min-width: 0; }
+    .postbus__rij div > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .postbus__stand { position: relative; height: 20px; font-size: 13.5px; }
+    .postbus__stand span { position: absolute; left: 0; top: 0; transition: opacity 0.3s ease; }
+    .postbus__stand .wacht { color: #a8431f; }
+    .postbus__stand .klaar { color: var(--dark-teal); opacity: 0; }
+    .appstap__beeld[data-stand="2"] .wacht { opacity: 0; }
+    .appstap__beeld[data-stand="2"] .klaar { opacity: 1; }
+    .concept { position: absolute; z-index: 2; left: 96px; right: 40px; top: 150px; padding: 24px 26px 22px; border-radius: 16px; background: var(--white); box-shadow: 0 0 0 1px rgba(4,14,31,0.07), 0 34px 64px -22px rgba(4,14,31,0.5); opacity: 0; transform: translateY(36px); transition: opacity 0.28s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+    .appstap__beeld[data-stand="1"] .concept { opacity: 1; transform: none; }
+    .concept__kop { padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--gray-2); font-size: 14px; color: var(--gray-6); }
+    .concept__kop b { display: block; font-size: 16px; font-weight: 600; color: var(--black); }
+    .concept p { font-size: 15.5px; line-height: 1.6; color: var(--black); }
+    .concept p + p { margin-top: 10px; }
+    .concept s { color: var(--gray-5); }
+    .concept ins { text-decoration: none; background: #fff2a8; }
+    .concept__acties { display: flex; gap: 10px; margin-top: 20px; }
+    .concept__acties span { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 30px; font-size: 14px; font-weight: 500; background: var(--gray-1); color: var(--black); }
+    .concept__acties span:first-child { background: var(--deep-teal); color: var(--white); }
+
+    @media (max-width: 1100px) {
+      .apptegel--mail { grid-template-columns: 1fr; min-height: 0; }
+      .apptegel--mail .apptegel__tekst, .apptegel--vraag .apptegel__tekst, .apptegel--wacht .apptegel__tekst { padding: 32px 32px 0; }
+      .apptegel--mail .apptegel__beeld { height: 440px; }
+      .apptegel--mail .venster { left: 27%; top: 36px; width: 66%; }
+    }
+    @media (max-width: 900px) {
+      .aistap .venster--stap { left: 32px; right: -60px; top: 40px; }
+      .concept { left: 64px; right: 32px; top: 96px; }
+    }
+    @media (max-width: 760px) {
+      .dhero.aihero { padding: 40px 22px 0; }
+      .aihero__rij { height: 310px; margin: 34px -22px 0; }
+      .aihero .venster { border-radius: 12px; }
+      .aihero .venster--midden { z-index: 3; width: 250px; }
+      .aihero .ip { z-index: 2; width: 160px; top: 48px; }
+      .aihero .ip--links { left: calc(50% - 128px); }
+      .aihero .ip--rechts { left: calc(50% + 128px); }
+      .apptegel--mail .apptegel__tekst, .apptegel--vraag .apptegel__tekst, .apptegel--wacht .apptegel__tekst { padding: 26px 24px 0; }
+      .apptegel--mail .apptegel__beeld { height: 400px; }
+      .apptegel--mail .venster { left: auto; right: 20px; top: 30px; width: 270px; }
+      .apptegel--mail .ip { left: 102px; top: 112px; width: 164px; }
+      .apptegel--vraag .apptegel__beeld, .apptegel--wacht .apptegel__beeld { height: 380px; }
+      .apptegel--vraag .ip, .apptegel--wacht .ip { width: 256px; top: 30px; }
+      .processen__kop { margin-bottom: 22px; }
+      .proctabel, .proctabel tbody, .proctabel tr, .proctabel th, .proctabel td { display: block; width: auto; }
+      .proctabel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .proctabel tr { padding: 20px 0; border-bottom: 1px solid var(--gray-2); }
+      .proctabel tbody tr:first-child { border-top: 1px solid var(--gray-2); }
+      .proctabel tbody th, .proctabel tbody td, .proctabel td:nth-child(2) { width: auto; padding: 0; border: 0; }
+      .proctabel tbody th { margin-bottom: 8px; }
+      .proctabel td + td { margin-top: 8px; }
+      .proctabel td::before { content: attr(data-kop) " "; color: var(--black); font-weight: 500; }
+      .aistap .venster--stap { left: 20px; right: -20px; top: 28px; }
+      .postbus__kop { height: 48px; padding: 0 16px; font-size: 15px; }
+      .postbus__rij { grid-template-columns: 1fr; row-gap: 0; align-content: center; height: 92px; padding: 0 16px; }
+      .concept { left: 34px; right: 18px; top: 74px; padding: 18px 18px 16px; }
+      .concept p { font-size: 14.5px; }
+      .concept__acties { margin-top: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .concept, .postbus__stand span { transition: none !important; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "AI-automatisering voor bedrijven",
+    "serviceType": "AI-automatisering van bedrijfsprocessen",
+    "description": "AI-automatisering voor je bedrijf: aanvragen opvolgen, klantvragen beantwoorden en processen automatiseren in je eigen systemen. Bekijk drie voorbeelden.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Talynd",
+      "url": "https://talynd.com",
+      "logo": "https://talynd.com/icon-512.png"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Netherlands"
+    },
+    "url": "https://talynd.com/ai-automatisering"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://talynd.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Diensten",
+        "item": "https://talynd.com/diensten"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI-automatisering",
+        "item": "https://talynd.com/ai-automatisering"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wat is AI-automatisering?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bij AI-automatisering doet software werk dat nu elke dag met de hand gebeurt. De vaste stappen lopen via koppelingen tussen je systemen. AI komt erbij als er iets gelezen, geschreven of beoordeeld moet worden, zoals een mail van een klant."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wat is het verschil met een AI agent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Een automatisering volgt stappen die jij vooraf bepaalt. Een AI agent krijgt een doel en kiest zelf welke stap nodig is. Voor werk dat steeds hetzelfde verloopt is een gewone automatisering goedkoper en beter te controleren."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wat kost AI-automatisering?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "De prijs hangt af van hoeveel stappen en systemen erbij komen kijken. Je krijgt vooraf één vast bedrag voor de bouw. Voor het gebruik van AI betaal je daarna een bedrag dat meegroeit met hoe vaak hij draait. Dat schatten we vooraf met je in."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Welke processen kun je het best eerst automatiseren?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Begin met werk dat vaak terugkomt en steeds op dezelfde manier gaat. Het opvolgen van nieuwe aanvragen is vaak een goed begin. Je merkt snel of het werkt en het raakt niet meteen je hele bedrijf."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is AI-automatisering ook iets voor het mkb?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Juist in een klein team komt het herhaalwerk bij de mensen terecht die ook de klanten spreken. Onze klanten zijn zelf kleine en middelgrote bedrijven. Je hoeft geen IT-afdeling te hebben."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wat als de AI een fout maakt?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dat kan gebeuren, dus daar bouwen we omheen. Een AI-adviseur laten we werken met informatie die jij hebt goedgekeurd. We stellen hem zo in dat hij naar je team verwijst als hij iets niet weet. Bij bedragen, contracten en klachten beslist altijd iemand van je team."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wat gebeurt er met onze gegevens?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We sturen nooit meer gegevens mee dan nodig is voor de taak. Met partijen die gegevens verwerken leggen we afspraken vast in een verwerkersovereenkomst. Welke gegevens waarheen gaan bespreken we voordat we iets aansluiten."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Moeten we hiervoor nieuwe software aanschaffen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Meestal niet. We bouwen de automatisering op je eigen CRM, mail en agenda. Als een programma niet kan koppelen hoor je dat voordat we beginnen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Vervangt AI-automatisering onze medewerkers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nee, het neemt taken over en geen banen. Je team houdt tijd over voor bellen, adviseren en afspraken. In de eerste periode kijken zij ook of de automatisering het werk goed doet."
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="dpage apppagina">
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar--boxed" id="navbar">
+    <div class="navbar__inner">
+      <a href="/" class="navbar__logo"><img src="assets/logos/talynd-white.webp" alt="Talynd" width="120" height="33" /></a>
+      <div class="navbar__nav">
+        <a href="diensten">Diensten</a>
+        <a href="concurrentie-check">Concurrentie-check</a>
+        <a href="portfolio">Portfolio</a>
+        <a href="over-ons">Over ons</a>
+        <a href="contact">Contact</a>
+      </div>
+      <div class="navbar__spacer"></div>
+      <a href="contact" class="navbar__cta-btn">Gratis kennismaking</a>
+      <button class="navbar__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="navbar__mobile" id="navMobile">
+        <a href="diensten">Diensten</a>
+        <a href="concurrentie-check">Concurrentie-check</a>
+        <a href="portfolio">Portfolio</a>
+        <a href="over-ons">Over ons</a>
+        <a href="contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <div class="dhero-wrap">
+    <header class="dhero aihero">
+      <div class="dhero__inner">
+        <h1 class="dhero__title fade-in-up">AI-automatisering voor bedrijven</h1>
+        <p class="dhero__sub fade-in-up" data-delay="1">Aanvragen opvolgen, klantvragen beantwoorden en gegevens overzetten. Wij automatiseren het in de systemen die je al hebt.</p>
+        <form class="mailstart apphero__knop fade-in-up" data-delay="2" action="contact#kennismaken" data-mailstart novalidate>
+          <div class="mailstart__balk">
+            <div class="mailstart__veld">
+              <label for="ai-hero">E-mailadres</label>
+              <input type="email" id="ai-hero" autocomplete="email" inputmode="email" placeholder="naam@bedrijf.nl" required />
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">Gratis kennismaking</button>
+          </div>
+          <p class="mailstart__fout" id="ai-hero-fout" role="alert"></p>
+        </form>
+      </div>
+      <div class="aihero__rij" role="img" aria-label="Automatiseringen die Talynd maakte: de AI-adviseur op de site van VIA Vastgoed, de mail met vier passende projecten en het bericht van de wachtlijst van Reformed Collective">
+        <div class="ip ip--links"><div class="ip__rand"><div class="ip__scherm" style="background:#f3eee5"><div class="ip__status ip__status--donker" aria-hidden="true"><span>9:41</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.2c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c-.4 0-.8.2-1.1.5L8 11.4l1.1-1.3a1.6 1.6 0 0 0-1.1-.5z"/></svg><span class="ip__batterij"><i></i></span></span></div><span class="ip__eiland"></span><img class="tel__img--onder" src="assets/ai/via-mail-telefoon.webp" alt="" width="786" height="1548"  decoding="async" /></div></div></div>
+        <div class="venster venster--midden"><picture><source media="(max-width: 760px)" srcset="assets/ai/via-site-adviseur-klein.webp" width="1000" height="1256" /><img src="assets/ai/via-site-adviseur.webp" alt="" width="1600" height="1075" fetchpriority="high" decoding="async" /></picture></div>
+        <div class="ip ip--rechts"><div class="ip__rand"><div class="ip__scherm"><span class="ip__eiland"></span><img src="assets/ai/rc-berichten.webp" alt="" width="786" height="1704"  decoding="async" /></div></div></div>
+      </div>
+    </header>
+  </div>
+
+  <!-- ============ WAT KUN JE AUTOMATISEREN ============ -->
+  <section class="section appsoort">
+    <div class="container">
+      <div class="appsoort__kop fade-in-up">
+        <h2>Wat kun je automatiseren met AI?</h2>
+        <p class="lead">Drie automatiseringen die nu bij onze klanten draaien.</p>
+      </div>
+      <div class="apptegels">
+        <article class="apptegel apptegel--mail fade-in-up">
+          <div class="apptegel__tekst">
+            <p class="apptegel__naam"><img src="assets/app-icon-via.png" alt="" width="44" height="44" loading="lazy" />VIA Vastgoed</p>
+            <h3>Aanvragen meteen opvolgen</h3>
+            <p>Wie op de site zijn budget invult krijgt direct een mail met projecten die daarbij passen. Het team ziet de aanvraag in het CRM en kan gaan bellen.</p>
+            <div class="apptegel__acties"><a class="tegelknop" href="portfolio#via-vastgoed" aria-label="Bekijk de case van VIA Vastgoed">Bekijk de case<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+          </div>
+          <div class="apptegel__beeld" aria-hidden="true"><div class="venster "><img src="assets/ai/via-mail-top4.webp" alt="" width="1200" height="1384" loading="lazy" decoding="async" /></div><div class="ip ip--a"><div class="ip__rand"><div class="ip__scherm" style="background:#3a81ba"><div class="ip__status ip__status--licht" aria-hidden="true"><span>9:41</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.2c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c-.4 0-.8.2-1.1.5L8 11.4l1.1-1.3a1.6 1.6 0 0 0-1.1-.5z"/></svg><span class="ip__batterij"><i></i></span></span></div><span class="ip__eiland"></span><img class="tel__img--onder" src="assets/ai/via-budget-telefoon.webp" alt="" width="786" height="1704" loading="lazy" decoding="async" /></div></div></div></div>
+        </article>
+        <article class="apptegel apptegel--vraag fade-in-up">
+          <div class="apptegel__tekst">
+            <p class="apptegel__naam"><img src="assets/app-icon-via.png" alt="" width="44" height="44" loading="lazy" />VIA Vastgoed</p>
+            <h3>Klantvragen beantwoorden met AI</h3>
+            <p>De AI-adviseur op de site beantwoordt vragen over kopen in Spanje. Ook in het weekend.</p>
+            <div class="apptegel__acties"><a class="tegelknop" href="https://viavastgoed.com" target="_blank" rel="noopener" aria-label="Bekijk de AI-adviseur op de site van VIA Vastgoed">Bekijk hem op de site<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+          </div>
+          <div class="apptegel__beeld" aria-hidden="true"><div class="ip "><div class="ip__rand"><div class="ip__scherm" style="background:#515354"><div class="ip__status ip__status--licht" aria-hidden="true"><span>9:41</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.2c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c-.4 0-.8.2-1.1.5L8 11.4l1.1-1.3a1.6 1.6 0 0 0-1.1-.5z"/></svg><span class="ip__batterij"><i></i></span></span></div><span class="ip__eiland"></span><img class="tel__img--onder" src="assets/ai/via-adviseur-telefoon.webp" alt="" width="786" height="1704" loading="lazy" decoding="async" /></div></div></div></div>
+        </article>
+        <article class="apptegel apptegel--wacht fade-in-up">
+          <div class="apptegel__tekst">
+            <p class="apptegel__naam"><img src="assets/app-icon-rc.png" alt="" width="44" height="44" loading="lazy" />Reformed Collective</p>
+            <h3>Een vrije plek meteen vullen</h3>
+            <p>De eerste op de wachtlijst krijgt zelf bericht als iemand een les afzegt. Hier is geen AI voor nodig.</p>
+            <div class="apptegel__acties"><a class="tegelknop" href="portfolio#reformed-collective" aria-label="Bekijk de case van Reformed Collective">Bekijk de case<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+          </div>
+          <div class="apptegel__beeld" aria-hidden="true"><div class="ip"><div class="ip__rand"><div class="ip__scherm"><div class="ip__status ip__status--licht"><span>16:12</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.2c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c-.4 0-.8.2-1.1.5L8 11.4l1.1-1.3a1.6 1.6 0 0 0-1.1-.5z"/></svg><span class="ip__batterij"><i></i></span></span></div><span class="ip__eiland"></span><div class="ip__lock"><span class="ip__datum">vrijdag 22 januari</span><span class="ip__klok">16:12</span><div class="ip__melding"><img class="ip__app" src="assets/app-icon-rc.png" alt="" width="44" height="44" loading="lazy" /><span class="ip__mtekst"><span class="ip__mkop"><b>Je bent ingeschreven! 🎉</b><i>nu</i></span>Er is een plek vrijgekomen voor BASE op 22-01 19:00</span></div></div></div></div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESSEN ============ -->
+  <section class="section processen">
+    <div class="container">
+      <div class="processen__kop fade-in-up">
+        <h2>Bedrijfsprocessen automatiseren per afdeling</h2>
+        <p class="lead">Niet alles hoeft vanzelf te gaan. Dit is een verdeling die vaak goed werkt.</p>
+      </div>
+      <table class="proctabel fade-in-up">
+        <thead><tr><th scope="col">Afdeling</th><th scope="col">Dit gaat vanzelf</th><th scope="col">Dit blijft bij je team</th></tr></thead>
+        <tbody><tr><th scope="row">Verkoop</th><td data-kop="Gaat vanzelf:">Een nieuwe aanvraag komt in je CRM te staan en krijgt een eerste mail.</td><td data-kop="Blijft bij je team:">Bellen en de deal sluiten.</td></tr><tr><th scope="row">Klantcontact</th><td data-kop="Gaat vanzelf:">Veelgestelde vragen krijgen antwoord via je site of mail.</td><td data-kop="Blijft bij je team:">Klachten en lastige gesprekken.</td></tr><tr><th scope="row">Administratie</th><td data-kop="Gaat vanzelf:">Gegevens uit facturen en formulieren worden uitgelezen en op de goede plek gezet.</td><td data-kop="Blijft bij je team:">Controleren en goedkeuren.</td></tr><tr><th scope="row">Planning</th><td data-kop="Gaat vanzelf:">Beschikbaarheid komt in de planning te staan en je team krijgt bericht als er iets verandert.</td><td data-kop="Blijft bij je team:">Het rooster maken.</td></tr><tr><th scope="row">Marketing</th><td data-kop="Gaat vanzelf:">De cijfers van je campagnes staan elke week klaar in een overzicht.</td><td data-kop="Blijft bij je team:">Kiezen waar het budget heen gaat.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ STAPPEN ============ -->
+  <section class="section appstap aistap">
+    <div class="container appstap__raster">
+      <div class="appstap__kop fade-in-up">
+        <h2>Een workflow automatiseren in drie stappen</h2>
+      </div>
+      <ol class="stappen fade-in-up"><li class="stap is-open"><h3><button type="button" class="stap__knop" aria-expanded="true" aria-controls="stap-0" data-stap="0">We kijken hoe het nu gaat</button></h3><div class="stap__uit" id="stap-0"><p>We lopen met je team door één taak die veel tijd kost. Daarna staat op papier welke stappen de automatisering overneemt.</p></div></li><li class="stap"><h3><button type="button" class="stap__knop" aria-expanded="false" aria-controls="stap-1" data-stap="1">Je team keurt alles eerst goed</button></h3><div class="stap__uit" id="stap-1"><p>De automatisering maakt een voorstel en iemand van je team past het aan of verstuurt het. Zo zien jullie zelf wat er goed gaat en wat nog niet.</p></div></li><li class="stap"><h3><button type="button" class="stap__knop" aria-expanded="false" aria-controls="stap-2" data-stap="2">Daarna gaat het vanzelf</button></h3><div class="stap__uit" id="stap-2"><p>Wat steeds goed ging mag zonder controle de deur uit. Twijfelgevallen komen nog steeds bij een collega terecht.</p></div></li></ol>
+      <div class="appstap__beeld fade-in-up" data-stand="0" aria-hidden="true">
+        <div class="venster venster--stap"><div class="postbus__kop">Nieuwe aanvragen</div><div class="postbus__rij"><b>Marieke de Boer</b><div><span>Offerte voor een dakkapel</span><div class="postbus__stand"><span class="wacht">Wacht sinds gisteren</span><span class="klaar">Beantwoord na 1 minuut</span></div></div></div><div class="postbus__rij"><b>Hassan El Amrani</b><div><span>Kunnen jullie in maart nog?</span><div class="postbus__stand"><span class="wacht">Wacht sinds gisteren</span><span class="klaar">Beantwoord na 1 minuut</span></div></div></div><div class="postbus__rij"><b>Peter Vos</b><div><span>Lekkage na de storm</span><div class="postbus__stand"><span class="wacht">Wacht 3 uur</span><span class="klaar">Doorgezet naar Thomas</span></div></div></div><div class="postbus__rij"><b>Linda Bakker</b><div><span>Foto's van ons dak</span><div class="postbus__stand"><span class="wacht">Wacht 2 uur</span><span class="klaar">Beantwoord na 2 minuten</span></div></div></div><div class="postbus__rij"><b>Joris Smit</b><div><span>Prijs voor twee dakramen</span><div class="postbus__stand"><span class="wacht">Wacht 40 minuten</span><span class="klaar">Doorgezet naar Thomas</span></div></div></div><div class="postbus__rij"><b>Fatima Yilmaz</b><div><span>Afspraak verzetten</span><div class="postbus__stand"><span class="wacht">Wacht 10 minuten</span><span class="klaar">Beantwoord na 1 minuut</span></div></div></div></div>
+        <div class="concept"><div class="concept__kop"><b>Offerte voor een dakkapel</b>Antwoord aan Marieke de Boer</div><p>Hoi Marieke, bedankt voor je aanvraag. Voor een dakkapel komt Thomas eerst even meten.</p><p>Kan het <s>donderdag</s> <ins>vrijdag</ins> om 10:00?</p><div class="concept__acties"><span>Versturen</span><span>Aanpassen</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KLANT ============ -->
+  <section class="appquote">
+    <div class="container">
+      <figure class="dquote-card fade-in-up">
+        <blockquote class="dquote-card__text">Voorheen was een nieuwe lead gelijk handmatig werk. Nu staat er een heel nurture-traject klaar. Van de eerste mail tot aan een deal, alles gaat automatisch. Dat neemt ons echt een hoop uit handen.</blockquote>
+        <figcaption>
+          <div class="dquote-card__avatar"><img src="assets/logo-via-avatar-2026.png" alt="" width="48" height="48" loading="lazy" /></div>
+          <div><p class="dquote-card__author">Daan</p><p class="dquote-card__company"><a href="portfolio#via-vastgoed">VIA Vastgoed, bekijk de case</a></p></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq">
+    <div class="container">
+      <div class="faq__head fade-in-up"><h2>Vragen over AI-automatisering</h2></div>
+      <div class="faq__wrap fade-in-up">
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-0"><span class="faq-q">Wat is AI-automatisering?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-0"><div><p>Bij AI-automatisering doet software werk dat nu elke dag met de hand gebeurt. De vaste stappen lopen via koppelingen tussen je systemen. AI komt erbij als er iets gelezen, geschreven of beoordeeld moet worden, zoals een mail van een klant.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-1"><span class="faq-q">Wat is het verschil met een AI agent?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-1"><div><p>Een automatisering volgt stappen die jij vooraf bepaalt. Een AI agent krijgt een doel en kiest zelf welke stap nodig is. Voor werk dat steeds hetzelfde verloopt is een gewone automatisering goedkoper en beter te controleren.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-2"><span class="faq-q">Wat kost AI-automatisering?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-2"><div><p>De prijs hangt af van hoeveel stappen en systemen erbij komen kijken. Je krijgt vooraf één vast bedrag voor de bouw. Voor het gebruik van AI betaal je daarna een bedrag dat meegroeit met hoe vaak hij draait. Dat schatten we vooraf met je in.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-3"><span class="faq-q">Welke processen kun je het best eerst automatiseren?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-3"><div><p>Begin met werk dat vaak terugkomt en steeds op dezelfde manier gaat. Het opvolgen van nieuwe aanvragen is vaak een goed begin. Je merkt snel of het werkt en het raakt niet meteen je hele bedrijf.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-4"><span class="faq-q">Is AI-automatisering ook iets voor het mkb?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-4"><div><p>Ja. Juist in een klein team komt het herhaalwerk bij de mensen terecht die ook de klanten spreken. Onze klanten zijn zelf kleine en middelgrote bedrijven. Je hoeft geen IT-afdeling te hebben.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-5"><span class="faq-q">Wat als de AI een fout maakt?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-5"><div><p>Dat kan gebeuren, dus daar bouwen we omheen. Een AI-adviseur laten we werken met informatie die jij hebt goedgekeurd. We stellen hem zo in dat hij naar je team verwijst als hij iets niet weet. Bij bedragen, contracten en klachten beslist altijd iemand van je team.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-6"><span class="faq-q">Wat gebeurt er met onze gegevens?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-6"><div><p>We sturen nooit meer gegevens mee dan nodig is voor de taak. Met partijen die gegevens verwerken leggen we afspraken vast in een verwerkersovereenkomst. Welke gegevens waarheen gaan bespreken we voordat we iets aansluiten.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-7"><span class="faq-q">Moeten we hiervoor nieuwe software aanschaffen?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-7"><div><p>Meestal niet. We bouwen de automatisering op je eigen CRM, mail en agenda. Als een programma niet kan koppelen hoor je dat voordat we beginnen.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-8"><span class="faq-q">Vervangt AI-automatisering onze medewerkers?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-8"><div><p>Nee, het neemt taken over en geen banen. Je team houdt tijd over voor bellen, adviseren en afspraken. In de eerste periode kijken zij ook of de automatisering het werk goed doet.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA (dark teal) ============ -->
+  <div class="cta-wrap">
+    <div class="container">
+      <div class="cta fade-in-up">
+        <div class="wm wm--cta wm--cta-sub" aria-hidden="true">
+  <!-- include:mark -->
+<svg class="wm__svg" viewBox="100 100 312 312" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path class="wm__v1" d="M256 256 L256 102 A154 154 0 0 1 410 256 Z"/><path class="wm__v2" d="M256 256 L256 410 A154 154 0 0 1 102 256 Z"/><rect class="wm__v3" x="154" y="154" width="102" height="102"/><rect class="wm__v4" x="256" y="256" width="102" height="102"/><rect class="wm__v5" x="256" y="154" width="102" height="102"/><rect class="wm__v6" x="154" y="256" width="102" height="102"/><path class="wm__omtrek" d="M154 154 L256 154 L256 102 A154 154 0 0 1 410 256 L358 256 L358 358 L256 358 L256 410 A154 154 0 0 1 102 256 L154 256 Z"/><path class="wm__binnen" d="M256 154 L256 358 M154 256 L358 256 M154 154 L358 154 M358 256 L358 358 M154 256 L154 358 M154 358 L256 358"/></svg>
+  <!-- /include:mark -->
+        </div>
+        <div class="cta__inner">
+          <h2>Welke taak doet je team elke dag opnieuw?</h2>
+          <p>In een gratis gesprek kijken we of je hem kunt automatiseren en of daar AI voor nodig is.</p>
+          <form class="mailstart mailstart--donker" action="contact#kennismaken" data-mailstart novalidate>
+          <div class="mailstart__balk">
+            <div class="mailstart__veld">
+              <label for="ai-slot">E-mailadres</label>
+              <input type="email" id="ai-slot" autocomplete="email" inputmode="email" placeholder="naam@bedrijf.nl" required />
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">Gratis kennismaking</button>
+          </div>
+          <p class="mailstart__fout" id="ai-slot-fout" role="alert"></p>
+        </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wm wm--footer" aria-hidden="true">
+  <!-- include:mark -->
+<svg class="wm__svg" viewBox="100 100 312 312" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path class="wm__v1" d="M256 256 L256 102 A154 154 0 0 1 410 256 Z"/><path class="wm__v2" d="M256 256 L256 410 A154 154 0 0 1 102 256 Z"/><rect class="wm__v3" x="154" y="154" width="102" height="102"/><rect class="wm__v4" x="256" y="256" width="102" height="102"/><rect class="wm__v5" x="256" y="154" width="102" height="102"/><rect class="wm__v6" x="154" y="256" width="102" height="102"/><path class="wm__omtrek" d="M154 154 L256 154 L256 102 A154 154 0 0 1 410 256 L358 256 L358 358 L256 358 L256 410 A154 154 0 0 1 102 256 L154 256 Z"/><path class="wm__binnen" d="M256 154 L256 358 M154 256 L358 256 M154 154 L358 154 M358 256 L358 358 M154 256 L154 358 M154 358 L256 358"/></svg>
+  <!-- /include:mark -->
+    </div>
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <p class="footer__tagline">Wij bouwen het. Jij houdt het.</p>
+          <p class="footer__tagline footer__tagline--sub">Twee mensen uit Amsterdam die het herhaalwerk in je bedrijf overnemen.</p>
+          <p class="footer__slot">Tot uw dienst.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Portfolio</h4>
+          <a href="portfolio#zeker-wonen">Zeker Wonen Fondsen</a>
+          <a href="portfolio#via-vastgoed">VIA Vastgoed</a>
+          <a href="portfolio#yns">YNS Spain</a>
+          <a href="portfolio#reformed-collective">Reformed Collective</a>
+          <a href="portfolio#cs-cleaning">CS Cleaning Service</a>
+          <a href="portfolio">Alle cases</a>
+        </div>
+        <div class="footer__col">
+          <h4>Bedrijf</h4>
+          <a href="diensten">Diensten</a>
+          <a href="over-ons">Over ons</a>
+          <a href="concurrentie-check">Concurrentie-check</a>
+          <a href="contact">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <a href="mailto:info@talynd.com">info@talynd.com</a>
+          <a href="tel:+31850043927">+31 85 004 3927</a>
+          <a href="https://www.instagram.com/talynd.ai/" target="_blank" rel="noopener" class="footer__soc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <a href="https://www.linkedin.com/company/talynd/" target="_blank" rel="noopener" class="footer__soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__legal-wrap">
+          <p class="footer__legal">© 2026 Talynd · KVK 99836882 · H.J.E. Wenckebachweg 6, 1096 AN Amsterdam</p>
+          <nav class="footer__legal-links">
+            <a href="beveiliging">Beveiliging</a>
+            <a href="voorwaarden">Voorwaarden</a>
+            <a href="privacybeleid">Privacybeleid</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="footer__close">
+      <div class="footer__wm" aria-hidden="true"><span>Talynd</span></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=5957c073"></script>
+  <script>
+    /* ---------- Vragen: één tegelijk open ---------- */
+    document.querySelectorAll(".faq-header").forEach(function (knop) {
+      knop.addEventListener("click", function () {
+        var open = knop.getAttribute("aria-expanded") === "true";
+        document.querySelectorAll('.faq-header[aria-expanded="true"]').forEach(function (k) { k.setAttribute("aria-expanded", "false"); k.closest(".faq-block").classList.remove("open"); });
+        if (!open) { knop.setAttribute("aria-expanded", "true"); knop.closest(".faq-block").classList.add("open"); }
+      });
+    });
+    /* ---------- Stappen: de postbus voor, tijdens en na ---------- */
+    (function () {
+      var beeld = document.querySelector(".appstap__beeld"), knoppen = document.querySelectorAll(".stap__knop");
+      knoppen.forEach(function (knop) {
+        knop.addEventListener("click", function () {
+          knoppen.forEach(function (k) { var aan = k === knop; k.setAttribute("aria-expanded", String(aan)); k.closest(".stap").classList.toggle("is-open", aan); });
+          beeld.dataset.stand = knop.dataset.stap;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

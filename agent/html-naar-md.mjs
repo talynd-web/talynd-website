@@ -46,6 +46,7 @@ export function htmlNaarMd(html) {
   const stapel = [];
   const links = [];
   let overslaanDiepte = 0;
+  let rijInTabel = 0; // de eerste rij van een tabel is de kop
 
   const spoel = () => {
     const t = buf.replace(/\s+/g, " ").trim();
@@ -77,6 +78,8 @@ export function htmlNaarMd(html) {
       if (overslaan) { overslaanDiepte++; continue; }
       if (BLOK.has(naam)) {
         spoel();
+        if (naam === "table") rijInTabel = 0;
+        if (naam === "tr") buf = "| ";
         if (/^h[1-6]$/.test(naam) || naam === "li" || naam === "blockquote") soort = naam;
       } else if (naam === "a") {
         links.push({ start: buf.length, href: absoluteLink(attribuut(attrs, "href")) });
@@ -92,8 +95,12 @@ export function htmlNaarMd(html) {
     while (stapel.length > i) {
       const el = stapel.pop();
       if (el.overslaan) { overslaanDiepte--; continue; }
-      if (BLOK.has(el.naam)) {
+      if (el.naam === "td" || el.naam === "th") {
+        buf += " | ";
+      } else if (BLOK.has(el.naam)) {
+        const cellen = el.naam === "tr" ? (buf.match(/ \| /g) || []).length : 0;
         spoel();
+        if (cellen && ++rijInTabel === 1) regels.push("|" + " --- |".repeat(cellen));
         if (soort === el.naam) soort = null;
       } else if (el.naam === "a") {
         const l = links.pop();
@@ -119,5 +126,6 @@ export function htmlNaarMd(html) {
   // De H1 bovenaan, zoals een agent verwacht
   const h1 = schoon.findIndex((r) => r.startsWith("# "));
   if (h1 > 0) schoon.unshift(schoon.splice(h1, 1)[0]);
-  return schoon.join("\n\n") + "\n";
+  // Tabelrijen horen zonder witregel onder elkaar
+  return schoon.join("\n\n").replace(/\|\n\n(?=\|)/g, "|\n") + "\n";
 }
