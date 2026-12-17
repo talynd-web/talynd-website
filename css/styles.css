@@ -122,6 +122,26 @@ h3 { font-family: var(--font-body); font-weight: 600; }
 .btn--teal { background: var(--teal); color: var(--black); padding: 12px 22px; border-radius: 44px; }
 .btn--teal:hover { background: var(--dark-teal); color: var(--white); transform: translateY(-1px); }
 .btn--lg { padding: 14px 28px; font-size: 16px; }
+/* Mailbalk (17-12): laat je e-mailadres achter, het contactformulier neemt het over (zelfde werking als de kopersgids bij VIA) */
+.mailstart { position: relative; width: 100%; max-width: 470px; margin-inline: auto; }
+.mailstart__balk { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 34px; background: var(--white); border: 1px solid transparent; transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+.mailstart__balk:focus-within { border-color: var(--dark-teal); box-shadow: 0 0 0 3px rgba(0,132,125,0.14); }
+.mailstart__veld { flex: 1; min-width: 0; padding: 0 8px 0 20px; text-align: left; cursor: text; }
+.mailstart__veld label { display: block; font-size: 12px; font-weight: 500; line-height: 1.3; color: var(--gray-5); cursor: text; }
+.mailstart__veld input { display: block; width: 100%; padding: 1px 0 0; border: 0; background: none; color: var(--black); font-family: var(--font-body); font-size: 16px; line-height: 1.35; outline: none; }
+.mailstart__veld input::placeholder { color: var(--gray-4); opacity: 1; }
+.mailstart .btn { flex: none; border: 0; cursor: pointer; min-height: 50px; padding: 0 24px; }
+.mailstart .btn:active { transform: scale(0.98); }
+.mailstart .mailstart__fout { position: absolute; top: calc(100% + 7px); left: 0; right: 0; margin: 0; font-size: 14px; line-height: 1.35; color: #a3261c; }
+.mailstart.is-fout .mailstart__balk { border-color: #c0392b; box-shadow: none; }
+.mailstart.mailstart--donker .mailstart__fout { color: var(--white); }
+@media (max-width: 560px) {
+  .mailstart__balk { flex-direction: column; align-items: stretch; gap: 10px; padding: 0; border: 0; background: none; border-radius: 0; box-shadow: none !important; }
+  .mailstart__veld { padding: 8px 20px 9px; border-radius: 30px; background: var(--white); border: 1px solid transparent; }
+  .mailstart__veld:focus-within { border-color: var(--dark-teal); box-shadow: 0 0 0 3px rgba(0,132,125,0.14); }
+  .mailstart.is-fout .mailstart__veld { border-color: #c0392b; box-shadow: none; }
+  .mailstart .btn { justify-content: center; min-height: 52px; }
+}
 /* store-knop (App Store / Google Play), gedeeld door home en portfolio */
 .store-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 13px; border-radius: 30px; background: var(--black); color: var(--white); font-family: var(--font-body); font-size: 13.5px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; transition: background 0.2s ease, transform 0.15s ease; }
 .store-btn svg { width: 16px; height: 16px; flex: 0 0 16px; }
@@ -373,6 +393,7 @@ h3 { font-family: var(--font-body); font-weight: 600; }
 .footer__legal-links { display: inline-flex; align-items: center; gap: 20px; }
 .footer__legal-links a { font-size: 12px; color: var(--gray-4); text-decoration: none; transition: color 0.2s ease; }
 .footer__legal-links a:hover { color: var(--black); }
+.footer__meer { padding: 4px 0; }
 .footer__social { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--gray-5); transition: color 0.2s ease; }
 .footer__social:hover { color: var(--dark-teal); }
 .footer__social svg { width: 16px; height: 16px; }

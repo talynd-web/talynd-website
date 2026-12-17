@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App laten maken voor je bedrijf | Talynd</title>
+  <meta name="description" content="App laten maken voor je klanten of je team? Talynd ontwerpt en bouwt de app en zet hem in de App Store en Google Play. Bekijk drie apps die we maakten.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://talynd.com/app-laten-maken">
+  <link rel="alternate" type="text/markdown" href="/app-laten-maken.md">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://talynd.com/app-laten-maken">
+  <meta property="og:title" content="App laten maken voor je bedrijf | Talynd">
+  <meta property="og:description" content="App laten maken voor je klanten of je team? Talynd ontwerpt en bouwt de app en zet hem in de App Store en Google Play. Bekijk drie apps die we maakten.">
+  <meta property="og:image" content="https://talynd.com/assets/og-talynd.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Talynd">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=2495a428">
+  <style>
+    /* ============================================================
+       APP LATEN MAKEN (17-12): dienstpagina in de stijl van Diensten
+       ============================================================ */
+    .dpage { background: var(--white); }
+
+    /* ---- HERO: één mint vlak, drie echte apps komen onderuit omhoog ---- */
+    .dhero-wrap { max-width: var(--container); margin: 0 auto; padding: calc(34px + 14px - 4px) var(--pad-x) 0; }
+    .dhero { position: relative; background: var(--light-forest); border-radius: var(--radius-section); padding: clamp(48px, 5vw, 72px) clamp(28px, 4vw, 56px) 0; text-align: center; overflow: hidden; }
+    .dhero.apphero { padding-bottom: 0; }
+    .dhero__inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+    .dhero__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.02em; color: var(--deep-teal); margin: 0 auto 20px; text-wrap: balance; }
+    .dhero__sub { font-size: 18px; line-height: 1.6; color: var(--gray-6); max-width: 560px; margin: 0 auto; text-wrap: pretty; }
+    .apphero__knop { margin-top: 28px; }
+    .apphero__rij { position: relative; height: clamp(330px, 32vw, 440px); margin-top: clamp(36px, 4vw, 56px); }
+    .apphero .ip { bottom: auto; width: clamp(210px, 20.5vw, 280px); }
+    .apphero .ip--midden { top: 0; z-index: 2; }
+    .apphero .ip--links, .apphero .ip--rechts { top: 64px; width: clamp(190px, 18.4vw, 250px); }
+    .apphero .ip--links { left: calc(50% - clamp(220px, 22vw, 304px)); }
+    .apphero .ip--rechts { left: calc(50% + clamp(220px, 22vw, 304px)); }
+    .ip__scherm > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .ip__scherm > img.tel__img--onder { height: calc(100% - 13cqw); margin-top: 13cqw; }
+    /* Binnenkomen: één keer, de buitenste telefoons schuiven achter de middelste vandaan */
+    @media (prefers-reduced-motion: no-preference) {
+      .apphero .ip--midden { animation: tel-op 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+      .apphero .ip--links { animation: tel-links 0.9s 0.12s cubic-bezier(0.22,1,0.36,1) both; }
+      .apphero .ip--rechts { animation: tel-rechts 0.9s 0.12s cubic-bezier(0.22,1,0.36,1) both; }
+      @keyframes tel-op { from { transform: translateY(70px); } to { transform: none; } }
+      @keyframes tel-links { from { transform: translate(90px, 90px); } to { transform: none; } }
+      @keyframes tel-rechts { from { transform: translate(-90px, 90px); } to { transform: none; } }
+    }
+
+    /* ---- SOORTEN APPS ---- */
+    .apppagina h2 { font-weight: 400; text-wrap: balance; }
+    .appsoort__kop { max-width: 640px; margin-bottom: 40px; }
+    .appsoort__kop h2 { margin-bottom: 14px; }
+    .apptegels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .apptegel { position: relative; overflow: hidden; border-radius: var(--radius-section); display: grid; }
+    .apptegel--cs { grid-column: 1 / -1; grid-template-columns: 0.82fr 1fr; background: var(--light-blue); min-height: 480px; }
+    .apptegel--rc, .apptegel--via { grid-template-columns: 1fr 0.86fr; min-height: 470px; }
+    .apptegel--rc .apptegel__tekst, .apptegel--via .apptegel__tekst { padding-right: 14px; }
+    .apptegel--rc { background: var(--orange); }
+    .apptegel--via { background: var(--gray-2); }
+    .apptegel__tekst { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 40px 0 40px 40px; }
+    .apptegel__naam { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; color: var(--black); margin-bottom: 26px; }
+    .apptegel__naam img { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 8px 18px -8px rgba(4,14,31,0.4); }
+    .apptegel h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -0.015em; color: var(--black); margin-bottom: 14px; text-wrap: balance; }
+    .apptegel__tekst > p:not(.apptegel__naam) { font-size: 16px; line-height: 1.6; color: var(--gray-6); max-width: 400px; text-wrap: pretty; }
+    .apptegel__acties { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: auto; padding-top: 28px; }
+    /* Filmknop: zelfde maat als de winkelknop ernaast, met een beeld uit de film zelf */
+    .filmknop { position: relative; display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 15px 0 4px; border: 0; border-radius: 30px; background: var(--white); color: var(--black); font-family: var(--font-body); font-size: 13.5px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background 0.2s ease, transform 0.15s ease; }
+    .filmknop::after { content: ""; position: absolute; inset: -5px 0; }
+    .filmknop small { font-size: 12.5px; font-weight: 400; color: var(--gray-5); font-variant-numeric: tabular-nums; }
+    .filmknop__beeld { position: relative; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; overflow: hidden; background: var(--black); color: var(--white); }
+    .filmknop__beeld img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.72; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); }
+    .filmknop__beeld svg { position: relative; width: 9px; height: 10px; margin-left: 1px; }
+    .filmknop:active { transform: scale(0.97); }
+    .filmknop:focus-visible { outline: 2px solid var(--dark-teal); outline-offset: 3px; }
+    @media (hover: hover) { .filmknop:hover { background: var(--pale-teal); transform: translateY(-1px); } .filmknop:hover .filmknop__beeld img { transform: scale(1.18); } }
+    .apptegel__beeld { position: relative; min-height: 300px; }
+    .apptegel .ip { bottom: auto; top: 44px; width: 250px; }
+    .apptegel--cs .ip--a { left: 30%; top: 108px; }
+    .apptegel--cs .ip--b { left: 70%; top: 48px; }
+
+    /* ---- STAPPEN: hetzelfde scherm van schets naar werkend naar store ---- */
+    .appstap__raster { display: grid; grid-template-columns: 1fr 1.1fr; grid-template-areas: "kop beeld" "lijst beeld"; grid-template-rows: auto 1fr; column-gap: clamp(40px, 6vw, 88px); align-items: start; }
+    .appstap__kop { grid-area: kop; padding-top: clamp(0px, 4vw, 56px); }
+    .appstap__kop h2 { max-width: 460px; margin-bottom: 34px; }
+    .stappen { grid-area: lijst; list-style: none; }
+    .stap { border-top: 1px solid var(--gray-2); }
+    .stap:last-child { border-bottom: 1px solid var(--gray-2); }
+    .stap__knop { width: 100%; min-height: 64px; padding: 18px 0; border: 0; background: none; text-align: left; cursor: pointer; font-family: var(--font-body); font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--gray-5); transition: color 0.2s ease; }
+    .stap__knop:hover, .stap.is-open .stap__knop { color: var(--black); }
+    .stap__uit { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s 0.32s; }
+    .stap__uit p { overflow: hidden; font-size: 16px; line-height: 1.6; color: var(--gray-6); max-width: 430px; }
+    .stap.is-open .stap__uit { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s; }
+    .stap.is-open .stap__uit p { padding-bottom: 24px; }
+    .appstap__beeld { grid-area: beeld; position: relative; height: 560px; border-radius: var(--radius-section); overflow: hidden; background: var(--pale-teal); }
+    .appstap__telefoon, .appstap__store { position: absolute; inset: 0; transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+    .appstap .ip--stap { bottom: auto; top: 54px; width: 310px; }
+    .schets { position: absolute; z-index: 2; left: 0; top: 13cqw; width: 100%; height: auto; aspect-ratio: 780 / 1688; clip-path: inset(0 0 0 0); transition: clip-path 0.6s cubic-bezier(0.65,0,0.2,1); }
+    .schets__vel { fill: #fdfdfb; }
+    .schets__lijn { fill: none; stroke: #8d97a7; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .schets__tekst { stroke: #cdd3dc; stroke-width: 13; }
+    .schets__balk rect:first-child { fill: #fdfdfb; }
+    .appstap__beeld[data-stand="0"] .schets { clip-path: inset(35.1% 0 0 0); }
+    .appstap__beeld:not([data-stand="0"]) .schets { clip-path: inset(100% 0 0 0); }
+    .appstap__store { opacity: 0; transform: translateY(24px); display: grid; place-items: center; }
+    .appstap__beeld[data-stand="2"] .appstap__store { opacity: 1; transform: none; }
+    .appstap__beeld[data-stand="2"] .appstap__telefoon { opacity: 0; transform: translateY(-24px); }
+    .winkel { width: min(84%, 520px); }
+    .winkel__kop { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .winkel__kop img { width: 72px; height: 72px; border-radius: 17px; box-shadow: 0 10px 22px -10px rgba(4,14,31,0.45); }
+    .winkel__kop p { display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.35; color: var(--gray-6); }
+    .winkel__kop b { font-size: 20px; font-weight: 600; color: var(--black); }
+    .winkel__rij { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .winkel__rij img { width: 100%; height: auto; border-radius: 16px; }
+
+    /* ---- KLANT ---- */
+    .appquote { padding: 0 0 var(--section-y); }
+    .dquote-card { background: var(--light-blue); border-radius: var(--radius-section); padding: clamp(32px, 5vw, 72px); }
+    .dquote-card__text { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 2.5vw, 34px); line-height: 1.3; color: var(--black); letter-spacing: -0.01em; margin-bottom: 32px; text-wrap: pretty; }
+    .dquote-card figcaption { display: flex; align-items: center; gap: 14px; }
+    .dquote-card__avatar { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; }
+    .dquote-card__avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .dquote-card__author { font-size: 14px; font-weight: 600; color: var(--black); }
+    .dquote-card__company a { position: relative; font-size: 14px; color: var(--gray-6); text-decoration: underline; text-underline-offset: 3px; }
+    .dquote-card__company a::after { content: ""; position: absolute; inset: -12px 0; }
+
+    /* ---- VRAGEN (zelfde ontwerp als Diensten) ---- */
+    .faq { padding: 0 0 var(--section-y); }
+    .faq__head { text-align: center; margin-bottom: clamp(28px, 4vw, 48px); }
+    .faq__wrap { max-width: 860px; margin: 0 auto; }
+    .faq-block { border-bottom: 1px solid var(--gray-2); }
+    .faq-block:first-child { border-top: 1px solid var(--gray-2); }
+    .faq-header { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+    .faq-q { font-family: var(--font-body); font-size: clamp(17px, 1.5vw, 20px); font-weight: 500; line-height: 1.3; color: var(--black); }
+    .faq-icon { position: relative; width: 22px; height: 22px; flex-shrink: 0; }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; top: 50%; left: 50%; background: var(--black); border-radius: 2px; transform: translate(-50%, -50%); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .faq-icon::before { width: 16px; height: 2px; }
+    .faq-icon::after { width: 2px; height: 16px; }
+    .faq-block.open .faq-icon::after { opacity: 0; transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s 0.32s; }
+    .faq-a > div { overflow: hidden; }
+    .faq-block.open .faq-a { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s; }
+    .faq-a p { font-size: 16px; line-height: 1.7; color: var(--gray-6); max-width: 65ch; padding-bottom: 28px; }
+    .stap__knop:focus-visible, .faq-header:focus-visible { outline: 2px solid var(--dark-teal); outline-offset: 2px; border-radius: 4px; }
+    .apppagina .cta-wrap { padding-top: 0; }
+
+    /* ---- SMALLER ---- */
+    @media (max-width: 1100px) {
+      .apptegel--rc, .apptegel--via { grid-template-columns: 1fr; }
+      .apptegel--rc .apptegel__tekst, .apptegel--via .apptegel__tekst { padding: 32px 32px 0; }
+      .apptegel--rc .apptegel__beeld, .apptegel--via .apptegel__beeld { height: 340px; }
+      .apptegel__acties { margin-top: 0; padding-top: 22px; }
+      .apptegel--cs .ip { width: 220px; }
+    }
+    @media (max-width: 900px) {
+      .appstap__raster { grid-template-columns: 1fr; grid-template-areas: "kop" "beeld" "lijst"; grid-template-rows: none; row-gap: 24px; }
+      .appstap__kop { padding-top: 0; }
+      .appstap__kop h2 { margin-bottom: 0; }
+      .appstap__beeld { height: 440px; width: 100%; }
+      .appstap .ip--stap { width: 250px; top: 40px; }
+      .winkel { width: min(86%, 430px); }
+      .winkel__kop { margin-bottom: 18px; }
+      .stap:first-child { border-top: 0; }
+    }
+    @media (max-width: 760px) {
+      .dhero-wrap { padding-top: calc(34px + 14px + 18px); }
+      .dhero.apphero { padding: 40px 22px 0; }
+      .dhero__title { font-size: clamp(34px, 10vw, 44px); margin-bottom: 16px; }
+      .dhero__sub { font-size: 16px; }
+      .apphero__knop { margin-top: 24px; }
+      .apphero__rij { height: 300px; margin: 34px -22px 0; }
+      .apphero .ip--midden { width: 190px; }
+      .apphero .ip--links, .apphero .ip--rechts { width: 160px; top: 48px; }
+      .apphero .ip--links { left: calc(50% - 138px); }
+      .apphero .ip--rechts { left: calc(50% + 138px); }
+      .appsoort__kop { margin-bottom: 28px; }
+      .apptegels { grid-template-columns: 1fr; gap: 14px; }
+      .apptegel--cs { grid-template-columns: 1fr; min-height: 0; }
+      .apptegel--rc, .apptegel--via { min-height: 0; }
+      .apptegel .apptegel__tekst { padding: 26px 24px 0; }
+      .apptegel__naam { margin-bottom: 20px; }
+      .apptegel__acties { gap: 16px 8px; }   /* klikvlakken van winkelknop en filmknop uit elkaar */
+      .filmknop { gap: 8px; padding-right: 13px; }
+      .apptegel .apptegel__beeld { height: 320px; min-height: 0; }
+      .apptegel .ip { width: 210px; top: 34px; }
+      .apptegel--cs .ip { width: 178px; }
+      .apptegel--cs .ip--a { left: 27%; top: 62px; }
+      .apptegel--cs .ip--b { left: 73%; top: 30px; }
+      .winkel__rij { gap: 8px; }
+      .winkel__rij img { border-radius: 10px; }
+      .faq-header { padding: 20px 0; }
+      .faq-q { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .schets, .appstap__telefoon, .appstap__store, .stap__uit, .faq-a { transition: none !important; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "App laten maken",
+    "serviceType": "App-ontwikkeling voor iOS en Android",
+    "description": "App laten maken voor je klanten of je team? Talynd ontwerpt en bouwt de app en zet hem in de App Store en Google Play. Bekijk drie apps die we maakten.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Talynd",
+      "url": "https://talynd.com",
+      "logo": "https://talynd.com/icon-512.png"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Netherlands"
+    },
+    "url": "https://talynd.com/app-laten-maken"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://talynd.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Diensten",
+        "item": "https://talynd.com/diensten"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "App laten maken",
+        "item": "https://talynd.com/app-laten-maken"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wat kost een app laten maken?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dat hangt vooral af van wat de app moet kunnen. Een app met één soort gebruiker kost minder dan een app met betalingen en een beheer voor je team. Na de gratis kennismaking krijg je een offerte met een vaste prijs. Zo ken je de kosten voordat we beginnen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hoe lang duurt het om een app te laten maken?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Een eerste versie kan binnen een paar weken klaar zijn. CS Planning stond binnen vier weken na akkoord in de App Store. Een app met betalingen en een ledenportaal vraagt meer tijd. Voor de start weet je welke datum we aanhouden."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kan ik een app laten maken voor iPhone en Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. We bouwen één app die op iOS en Android werkt, dus je onderhoudt geen twee losse apps. Beginnen met alleen een iOS-app kan ook. Android komt er dan later bij."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wat is het verschil tussen een app en een webapp?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Een webapp open je in de browser en een app installeer je uit de App Store of Google Play. Voor een klantportaal of rekentool is een webapp vaak genoeg en die bouwen we ook. Een app uit de stores is handiger als mensen hem elke week gebruiken of meldingen moeten krijgen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wat kost het om een app in de App Store te zetten?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Apple rekent 99 dollar per jaar voor een ontwikkelaarsaccount. Bij Google Play betaal je eenmalig 25 dollar. Het indienen en de goedkeuring regelen wij."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Van wie is de app als hij klaar is?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Van jou. Met een eigen ontwikkelaarsaccount staat hij in de stores op naam van je bedrijf. Zonder eigen account kan hij via ons account live en later naar dat van jou verhuizen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kan de app koppelen met de systemen die we al gebruiken?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Meestal wel. We koppelden eerder onder andere Pipedrive, Mollie en een database met woningen. Of jouw systeem een koppeling toelaat zoeken we uit voordat je ergens ja op zegt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Heeft een app onderhoud nodig?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Apple en Google vernieuwen hun systemen elk jaar, dus een app heeft af en toe een update nodig. Onderhoud en nieuwe functies spreken we apart met je af."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Werken jullie alleen in Amsterdam?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nee, we werken voor bedrijven door heel Nederland. Ons kantoor staat in Amsterdam en voor een gesprek komen we ook naar Haarlem, Alkmaar of Utrecht."
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="dpage apppagina">
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar--boxed" id="navbar">
+    <div class="navbar__inner">
+      <a href="/" class="navbar__logo"><img src="assets/logos/talynd-white.webp" alt="Talynd" width="120" height="33" /></a>
+      <div class="navbar__nav">
+        <a href="diensten">Diensten</a>
+        <a href="concurrentie-check">Concurrentie-check</a>
+        <a href="portfolio">Portfolio</a>
+        <a href="over-ons">Over ons</a>
+        <a href="contact">Contact</a>
+      </div>
+      <div class="navbar__spacer"></div>
+      <a href="contact" class="navbar__cta-btn">Gratis kennismaking</a>
+      <button class="navbar__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="navbar__mobile" id="navMobile">
+        <a href="diensten">Diensten</a>
+        <a href="concurrentie-check">Concurrentie-check</a>
+        <a href="portfolio">Portfolio</a>
+        <a href="over-ons">Over ons</a>
+        <a href="contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <div class="dhero-wrap">
+    <header class="dhero apphero">
+      <div class="dhero__inner">
+        <h1 class="dhero__title fade-in-up">App laten maken voor je bedrijf</h1>
+        <p class="dhero__sub fade-in-up" data-delay="1">Een app voor je klanten of je team. Wij ontwerpen en bouwen de app en zetten hem in de App Store en Google Play.</p>
+        <form class="mailstart apphero__knop fade-in-up" action="contact#kennismaken" data-delay="2" data-mailstart novalidate>
+          <div class="mailstart__balk">
+            <div class="mailstart__veld">
+              <label for="ms-hero">E-mailadres</label>
+              <input type="email" id="ms-hero" autocomplete="email" inputmode="email" placeholder="naam@bedrijf.nl" required />
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">Gratis kennismaking</button>
+          </div>
+          <p class="mailstart__fout" id="ms-hero-fout" role="alert"></p>
+        </form>
+      </div>
+      <div class="apphero__rij" role="img" aria-label="Drie apps die Talynd maakte: VIA Vastgoed, CS Planning en Reformed Collective">
+        <div class="ip ip--links"><div class="ip__rand"><div class="ip__scherm" style="background:#f2efe7"><div class="ip__status ip__status--donker" aria-hidden="true"><span>9:41</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.2c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c-.4 0-.8.2-1.1.5L8 11.4l1.1-1.3a1.6 1.6 0 0 0-1.1-.5z"/></svg><span class="ip__batterij"><i></i></span></span></div><span class="ip__eiland"></span><img class="tel__img--onder" src="assets/via-app-1-v2.webp" alt="" width="780" height="1560"  decoding="async" /></div></div></div>
+        <div class="ip ip--midden"><div class="ip__rand"><div class="ip__scherm"><span class="ip__eiland"></span><img src="assets/app-pagina/cs-vandaag.webp" alt="" width="786" height="1704" fetchpriority="high" decoding="async" /></div></div></div>
+        <div class="ip ip--rechts"><div class="ip__rand"><div class="ip__scherm"><div class="ip__status ip__status--licht" aria-hidden="true"><span>9:41</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.2c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c-.4 0-.8.2-1.1.5L8 11.4l1.1-1.3a1.6 1.6 0 0 0-1.1-.5z"/></svg><span class="ip__batterij"><i></i></span></span></div><span class="ip__eiland"></span><img src="assets/rc-store-planning.webp" alt="" width="1000" height="2164"  decoding="async" /></div></div></div>
+      </div>
+    </header>
+  </div>
+
+  <!-- ============ SOORTEN APPS ============ -->
+  <section class="section appsoort">
+    <div class="container">
+      <div class="appsoort__kop fade-in-up">
+        <h2>Welke app wil je laten maken?</h2>
+        <p class="lead">Deze drie maakten we al en ze staan gewoon in de stores.</p>
+      </div>
+      <div class="apptegels">
+        <article class="apptegel apptegel--cs case fade-in-up">
+          <div class="apptegel__tekst">
+            <p class="apptegel__naam"><img src="assets/app-icon-cs-planning.png" alt="" width="44" height="44" data-appfilm-icoon />CS Planning</p>
+            <h3>Planningsapp voor je personeel</h3>
+            <p>Medewerkers zien hun diensten, melden zich aan voor een open dienst en dienen hun uren in. De planner heeft een eigen beheer en bekijkt met de schakelaar bovenin één team of beide teams samen.</p>
+            <div class="apptegel__acties">
+              <a class="store-btn" href="https://apps.apple.com/nl/app/cs-planning/id6831925043" target="_blank" rel="noopener" aria-label="CS Planning in de App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>App Store</span></a>
+              <button class="filmknop" type="button" data-appfilm="cs" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van CS Planning, 24 seconden"><span class="filmknop__beeld"><img src="assets/app-pagina/film-cs.webp" alt="" width="96" height="96" loading="lazy" decoding="async" /><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.9v10.2c0 .8.9 1.3 1.6.9l8-5.1c.6-.4.6-1.3 0-1.7l-8-5.1C2.4.6 1.5 1.1 1.5 1.9z" fill="currentColor"/></svg></span>Bekijk de film<small>0:24</small></button>
+            </div>
+          </div>
+          <div class="apptegel__beeld" aria-hidden="true"><div class="ip ip--a"><div class="ip__rand"><div class="ip__scherm"><span class="ip__eiland"></span><img src="assets/app-pagina/cs-mijn-diensten.webp" alt="" width="786" height="1704" loading="lazy" decoding="async" /></div></div></div><div class="ip ip--b"><div class="ip__rand"><div class="ip__scherm"><span class="ip__eiland"></span><img src="assets/app-pagina/cs-beheer-beide.webp" alt="" width="786" height="1704" loading="lazy" decoding="async" /></div></div></div></div>
+        </article>
+        <article class="apptegel apptegel--rc case fade-in-up">
+          <div class="apptegel__tekst">
+            <p class="apptegel__naam"><img src="assets/app-icon-rc.png" alt="" width="44" height="44" data-appfilm-icoon />Reformed Collective</p>
+            <h3>Boekingsapp voor je studio</h3>
+            <p>Leden boeken hun les en kopen credits of een abonnement. Een actie of cadeaubon staat in dezelfde shop.</p>
+            <div class="apptegel__acties">
+              <a class="store-btn" href="https://apps.apple.com/nl/app/reformed-collective/id6790157228" target="_blank" rel="noopener" aria-label="Reformed Collective in de App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>App Store</span></a>
+              <button class="filmknop" type="button" data-appfilm="rc" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van Reformed Collective, 21 seconden"><span class="filmknop__beeld"><img src="assets/app-pagina/film-rc.webp" alt="" width="96" height="96" loading="lazy" decoding="async" /><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.9v10.2c0 .8.9 1.3 1.6.9l8-5.1c.6-.4.6-1.3 0-1.7l-8-5.1C2.4.6 1.5 1.1 1.5 1.9z" fill="currentColor"/></svg></span>Bekijk de film<small>0:21</small></button>
+            </div>
+          </div>
+          <div class="apptegel__beeld" aria-hidden="true"><div class="ip ip--a"><div class="ip__rand"><div class="ip__scherm"><span class="ip__eiland"></span><img src="assets/app-pagina/rc-shop-actie.webp" alt="" width="786" height="1704" loading="lazy" decoding="async" /></div></div></div></div>
+        </article>
+        <article class="apptegel apptegel--via case fade-in-up">
+          <div class="apptegel__tekst">
+            <p class="apptegel__naam"><img src="assets/app-icon-via.png" alt="" width="44" height="44" data-appfilm-icoon />VIA Vastgoed</p>
+            <h3>App met je aanbod voor kopers</h3>
+            <p>Kopers zoeken een woning op de kaart en rekenen uit wat ze kunnen betalen.</p>
+            <div class="apptegel__acties">
+              <a class="store-btn" href="https://apps.apple.com/nl/app/via-vastgoed/id6803245255" target="_blank" rel="noopener" aria-label="VIA Vastgoed in de App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>App Store</span></a><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.viavastgoed.app" target="_blank" rel="noopener" aria-label="VIA Vastgoed op Google Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg><span>Google Play</span></a>
+              <button class="filmknop" type="button" data-appfilm="via" aria-haspopup="dialog" aria-controls="appFilm" aria-label="Bekijk de film van VIA Vastgoed, 26 seconden"><span class="filmknop__beeld"><img src="assets/app-pagina/film-via.webp" alt="" width="96" height="96" loading="lazy" decoding="async" /><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.9v10.2c0 .8.9 1.3 1.6.9l8-5.1c.6-.4.6-1.3 0-1.7l-8-5.1C2.4.6 1.5 1.1 1.5 1.9z" fill="currentColor"/></svg></span>Bekijk de film<small>0:26</small></button>
+            </div>
+          </div>
+          <div class="apptegel__beeld" aria-hidden="true"><div class="ip ip--a"><div class="ip__rand"><div class="ip__scherm" style="background:#f2efe7"><div class="ip__status ip__status--donker" aria-hidden="true"><span>9:41</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.2c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c-.4 0-.8.2-1.1.5L8 11.4l1.1-1.3a1.6 1.6 0 0 0-1.1-.5z"/></svg><span class="ip__batterij"><i></i></span></span></div><span class="ip__eiland"></span><img class="tel__img--onder" src="assets/via-app-3-v2.webp" alt="" width="780" height="1560" loading="lazy" decoding="async" /></div></div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STAPPEN ============ -->
+  <section class="section appstap">
+    <div class="container appstap__raster">
+      <div class="appstap__kop fade-in-up">
+        <h2>App laten ontwikkelen in drie stappen</h2>
+      </div>
+      <ol class="stappen fade-in-up"><li class="stap is-open"><h3><button type="button" class="stap__knop" aria-expanded="true" aria-controls="stap-0" data-stap="0">Schermen ontwerpen</button></h3><div class="stap__uit" id="stap-0"><p>Na een gesprek bij jou op locatie tekenen we de schermen uit. Jij ziet hoe de app wordt voordat er iets gebouwd is.</p></div></li><li class="stap"><h3><button type="button" class="stap__knop" aria-expanded="false" aria-controls="stap-1" data-stap="1">Bouwen en meetesten</button></h3><div class="stap__uit" id="stap-1"><p>Tijdens de bouw staat de app al op je eigen telefoon. Je gebruikt hem en zegt wat er anders moet.</p></div></li><li class="stap"><h3><button type="button" class="stap__knop" aria-expanded="false" aria-controls="stap-2" data-stap="2">In de stores zetten</button></h3><div class="stap__uit" id="stap-2"><p>Wij maken de teksten en beelden voor de winkel en regelen de goedkeuring door Apple en Google.</p></div></li></ol>
+      <div class="appstap__beeld fade-in-up" data-stand="0" aria-hidden="true">
+        <div class="appstap__telefoon"><div class="ip ip--stap "><div class="ip__rand"><div class="ip__scherm" style="background:#004473"><div class="ip__status ip__status--licht" aria-hidden="true"><span>9:41</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.2c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c-.4 0-.8.2-1.1.5L8 11.4l1.1-1.3a1.6 1.6 0 0 0-1.1-.5z"/></svg><span class="ip__batterij"><i></i></span></span></div><span class="ip__eiland"></span><img class="tel__img--onder" src="assets/app-pagina/cs-open-diensten.webp" alt="" width="780" height="1688" loading="lazy" decoding="async" /><svg class="schets" viewBox="0 0 780 1688" aria-hidden="true"><rect class="schets__vel" width="780" height="1688"/><path class="schets__lijn schets__tekst" d="M206 640h330M206 688h270M206 736h370M206 786h170M206 883h330M206 931h270M206 979h370M206 1029h170M206 1127h330M206 1175h270M206 1223h370M206 1273h170M206 1370h330M206 1418h270M206 1466h370M206 1516h170"/><g class="schets__lijn"><path d="M40 592V1548a40 40 0 0 0 40 40H700a40 40 0 0 0 40-40V592"/><rect x="72" y="660" width="100" height="106" rx="24"/><path d="M684 704l12 10-12 10"/><path d="M40 592h700"/><rect x="72" y="903" width="100" height="106" rx="24"/><path d="M684 947l12 10-12 10"/><path d="M40 835h700"/><rect x="72" y="1147" width="100" height="106" rx="24"/><path d="M684 1191l12 10-12 10"/><path d="M40 1079h700"/><rect x="72" y="1390" width="100" height="106" rx="24"/><path d="M684 1434l12 10-12 10"/><path d="M40 1322h700"/></g><g class="schets__lijn schets__balk"><rect x="32" y="1544" width="716" height="122" rx="61"/><rect x="44" y="1556" width="310" height="96" rx="48"/><circle cx="422" cy="1604" r="20"/><circle cx="550" cy="1604" r="20"/><circle cx="676" cy="1604" r="20"/></g></svg></div></div></div></div>
+        <div class="appstap__store">
+          <div class="winkel">
+            <div class="winkel__kop"><img src="assets/app-icon-cs-planning.png" alt="" width="72" height="72" loading="lazy" /><p><b>CS Planning</b><span>Personeelsplanning</span></p></div>
+            <div class="winkel__rij"><img src="assets/app-pagina/cs-store-1.webp" alt="" width="620" height="1347" loading="lazy" /><img src="assets/app-pagina/cs-store-2.webp" alt="" width="620" height="1347" loading="lazy" /><img src="assets/app-pagina/cs-store-3.webp" alt="" width="620" height="1347" loading="lazy" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KLANT ============ -->
+  <section class="appquote">
+    <div class="container">
+      <figure class="dquote-card fade-in-up">
+        <blockquote class="dquote-card__text">We hadden een harde deadline voor onze launch. Talynd heeft de website en de app op tijd staan gekregen en alles wat ik doorgaf was meteen gefixt. Ik hoefde niet op een algemeen boekingsplatform, ik heb nu gewoon mijn eigen app.</blockquote>
+        <figcaption>
+          <div class="dquote-card__avatar"><img src="assets/logo-rc-avatar.png" alt="" width="48" height="48" loading="lazy" /></div>
+          <div><p class="dquote-card__author">Saar</p><p class="dquote-card__company"><a href="portfolio#reformed-collective">Reformed Collective, bekijk de case</a></p></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq">
+    <div class="container">
+      <div class="faq__head fade-in-up"><h2>Vragen over een app laten maken</h2></div>
+      <div class="faq__wrap fade-in-up">
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-0"><span class="faq-q">Wat kost een app laten maken?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-0"><div><p>Dat hangt vooral af van wat de app moet kunnen. Een app met één soort gebruiker kost minder dan een app met betalingen en een beheer voor je team. Na de gratis kennismaking krijg je een offerte met een vaste prijs. Zo ken je de kosten voordat we beginnen.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-1"><span class="faq-q">Hoe lang duurt het om een app te laten maken?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-1"><div><p>Een eerste versie kan binnen een paar weken klaar zijn. CS Planning stond binnen vier weken na akkoord in de App Store. Een app met betalingen en een ledenportaal vraagt meer tijd. Voor de start weet je welke datum we aanhouden.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-2"><span class="faq-q">Kan ik een app laten maken voor iPhone en Android?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-2"><div><p>Ja. We bouwen één app die op iOS en Android werkt, dus je onderhoudt geen twee losse apps. Beginnen met alleen een iOS-app kan ook. Android komt er dan later bij.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-3"><span class="faq-q">Wat is het verschil tussen een app en een webapp?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-3"><div><p>Een webapp open je in de browser en een app installeer je uit de App Store of Google Play. Voor een klantportaal of rekentool is een webapp vaak genoeg en die bouwen we ook. Een app uit de stores is handiger als mensen hem elke week gebruiken of meldingen moeten krijgen.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-4"><span class="faq-q">Wat kost het om een app in de App Store te zetten?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-4"><div><p>Apple rekent 99 dollar per jaar voor een ontwikkelaarsaccount. Bij Google Play betaal je eenmalig 25 dollar. Het indienen en de goedkeuring regelen wij.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-5"><span class="faq-q">Van wie is de app als hij klaar is?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-5"><div><p>Van jou. Met een eigen ontwikkelaarsaccount staat hij in de stores op naam van je bedrijf. Zonder eigen account kan hij via ons account live en later naar dat van jou verhuizen.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-6"><span class="faq-q">Kan de app koppelen met de systemen die we al gebruiken?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-6"><div><p>Meestal wel. We koppelden eerder onder andere Pipedrive, Mollie en een database met woningen. Of jouw systeem een koppeling toelaat zoeken we uit voordat je ergens ja op zegt.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-7"><span class="faq-q">Heeft een app onderhoud nodig?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-7"><div><p>Ja. Apple en Google vernieuwen hun systemen elk jaar, dus een app heeft af en toe een update nodig. Onderhoud en nieuwe functies spreken we apart met je af.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-8"><span class="faq-q">Werken jullie alleen in Amsterdam?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-8"><div><p>Nee, we werken voor bedrijven door heel Nederland. Ons kantoor staat in Amsterdam en voor een gesprek komen we ook naar Haarlem, Alkmaar of Utrecht.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA (dark teal) ============ -->
+  <div class="cta-wrap">
+    <div class="container">
+      <div class="cta fade-in-up">
+        <div class="wm wm--cta wm--cta-sub" aria-hidden="true">
+  <!-- include:mark -->
+<svg class="wm__svg" viewBox="100 100 312 312" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path class="wm__v1" d="M256 256 L256 102 A154 154 0 0 1 410 256 Z"/><path class="wm__v2" d="M256 256 L256 410 A154 154 0 0 1 102 256 Z"/><rect class="wm__v3" x="154" y="154" width="102" height="102"/><rect class="wm__v4" x="256" y="256" width="102" height="102"/><rect class="wm__v5" x="256" y="154" width="102" height="102"/><rect class="wm__v6" x="154" y="256" width="102" height="102"/><path class="wm__omtrek" d="M154 154 L256 154 L256 102 A154 154 0 0 1 410 256 L358 256 L358 358 L256 358 L256 410 A154 154 0 0 1 102 256 L154 256 Z"/><path class="wm__binnen" d="M256 154 L256 358 M154 256 L358 256 M154 154 L358 154 M358 256 L358 358 M154 256 L154 358 M154 358 L256 358"/></svg>
+  <!-- /include:mark -->
+        </div>
+        <div class="cta__inner">
+          <h2>Heb je een idee voor een app?</h2>
+          <p>Vertel wat hij moet kunnen. Wij zeggen eerlijk of een app het juiste antwoord is.</p>
+          <form class="mailstart mailstart--donker" action="contact#kennismaken" data-mailstart novalidate>
+          <div class="mailstart__balk">
+            <div class="mailstart__veld">
+              <label for="ms-slot">E-mailadres</label>
+              <input type="email" id="ms-slot" autocomplete="email" inputmode="email" placeholder="naam@bedrijf.nl" required />
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">Gratis kennismaking</button>
+          </div>
+          <p class="mailstart__fout" id="ms-slot-fout" role="alert"></p>
+        </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wm wm--footer" aria-hidden="true">
+  <!-- include:mark -->
+<svg class="wm__svg" viewBox="100 100 312 312" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path class="wm__v1" d="M256 256 L256 102 A154 154 0 0 1 410 256 Z"/><path class="wm__v2" d="M256 256 L256 410 A154 154 0 0 1 102 256 Z"/><rect class="wm__v3" x="154" y="154" width="102" height="102"/><rect class="wm__v4" x="256" y="256" width="102" height="102"/><rect class="wm__v5" x="256" y="154" width="102" height="102"/><rect class="wm__v6" x="154" y="256" width="102" height="102"/><path class="wm__omtrek" d="M154 154 L256 154 L256 102 A154 154 0 0 1 410 256 L358 256 L358 358 L256 358 L256 410 A154 154 0 0 1 102 256 L154 256 Z"/><path class="wm__binnen" d="M256 154 L256 358 M154 256 L358 256 M154 154 L358 154 M358 256 L358 358 M154 256 L154 358 M154 358 L256 358"/></svg>
+  <!-- /include:mark -->
+    </div>
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <p class="footer__tagline">Wij bouwen het. Jij houdt het.</p>
+          <p class="footer__tagline footer__tagline--sub">Twee mensen uit Amsterdam die het herhaalwerk in je bedrijf overnemen.</p>
+          <p class="footer__slot">Tot uw dienst.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Portfolio</h4>
+          <a href="portfolio#zeker-wonen">Zeker Wonen Fondsen</a>
+          <a href="portfolio#via-vastgoed">VIA Vastgoed</a>
+          <a href="portfolio#yns">YNS Spain</a>
+          <a href="portfolio#reformed-collective">Reformed Collective</a>
+          <a href="portfolio#cs-cleaning">CS Cleaning Service</a>
+          <a href="portfolio">Alle cases</a>
+        </div>
+        <div class="footer__col">
+          <h4>Bedrijf</h4>
+          <a href="diensten">Diensten</a>
+          <a href="over-ons">Over ons</a>
+          <a href="concurrentie-check">Concurrentie-check</a>
+          <a href="contact">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <a href="mailto:info@talynd.com">info@talynd.com</a>
+          <a href="tel:+31850043927">+31 85 004 3927</a>
+          <a href="https://www.instagram.com/talynd.ai/" target="_blank" rel="noopener" class="footer__soc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <a href="https://www.linkedin.com/company/talynd/" target="_blank" rel="noopener" class="footer__soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__legal-wrap">
+          <p class="footer__legal">© 2026 Talynd · KVK 99836882 · H.J.E. Wenckebachweg 6, 1096 AN Amsterdam</p>
+          <nav class="footer__legal-links">
+            <a href="beveiliging">Beveiliging</a>
+            <a href="voorwaarden">Voorwaarden</a>
+            <a href="privacybeleid">Privacybeleid</a>
+          </nav>
+        </div>
+        <nav class="footer__legal-links" aria-label="Meer over ons werk">
+          <a href="app-laten-maken" class="footer__meer">App laten maken</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer__close">
+      <div class="footer__wm" aria-hidden="true"><span>Talynd</span></div>
+    </div>
+  </footer>
+
+  <!-- Film van een app: opent uit het icoon -->
+  <dialog class="appfilm" id="appFilm" aria-label="Film: de app CS Planning" style="--appfilm-poster: url(/assets/video/cs-planning-v6n-poster.jpg)">
+    <div class="appfilm__doos">
+      <video class="appfilm__video" playsinline preload="none" poster="assets/video/cs-planning-v6n-poster.jpg" width="720" height="1280">
+        <source src="assets/video/cs-planning-v6n.mp4" type="video/mp4">
+      </video>
+      <span class="appfilm__balk" aria-hidden="true"><i></i></span>
+      <button class="appfilm__geluid" type="button" aria-label="Geluid uit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4z" fill="currentColor" stroke="none"/><path class="golf" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="kruis" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    </div>
+    <button class="appfilm__sluit" type="button" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+  </dialog>
+
+  <script src="js/main.js?v=5957c073"></script>
+  <script>
+    /* ---------- Vragen: één tegelijk open ---------- */
+    document.querySelectorAll(".faq-header").forEach(function (knop) {
+      knop.addEventListener("click", function () {
+        var open = knop.getAttribute("aria-expanded") === "true";
+        document.querySelectorAll('.faq-header[aria-expanded="true"]').forEach(function (k) { k.setAttribute("aria-expanded", "false"); k.closest(".faq-block").classList.remove("open"); });
+        if (!open) { knop.setAttribute("aria-expanded", "true"); knop.closest(".faq-block").classList.add("open"); }
+      });
+    });
+    /* ---------- Stappen: van schets naar werkend scherm naar store ---------- */
+    (function () {
+      var beeld = document.querySelector(".appstap__beeld"), knoppen = document.querySelectorAll(".stap__knop");
+      knoppen.forEach(function (knop) {
+        knop.addEventListener("click", function () {
+          knoppen.forEach(function (k) { var aan = k === knop; k.setAttribute("aria-expanded", String(aan)); k.closest(".stap").classList.toggle("is-open", aan); });
+          beeld.dataset.stand = knop.dataset.stap;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

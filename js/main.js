@@ -550,3 +550,25 @@ function animateCount(el) {
     bol.addEventListener("animationend", (e) => { if (e.animationName === "gb-draai") bol.classList.remove("is-draai"); });
   });
 })();
+
+/* ---------- Mailbalk (17-12): het adres reist mee naar het contactformulier ----------
+   In de sessie van dit tabblad en nooit in de url. contact.html leest het en wist het meteen. */
+(function () {
+  document.querySelectorAll("[data-mailstart]").forEach((form) => {
+    const veld = form.querySelector("input[type=email]"), fout = form.querySelector(".mailstart__fout");
+    const zetFout = (tekst) => {
+      form.classList.toggle("is-fout", !!tekst); fout.textContent = tekst;
+      if (tekst) { veld.setAttribute("aria-invalid", "true"); veld.setAttribute("aria-describedby", fout.id); }
+      else { veld.removeAttribute("aria-invalid"); veld.removeAttribute("aria-describedby"); }
+    };
+    form.querySelector(".mailstart__veld").addEventListener("click", () => veld.focus());
+    veld.addEventListener("input", () => zetFout(""));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const adres = veld.value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(adres)) { zetFout("Vul je e-mailadres in"); veld.focus(); return; }
+      try { sessionStorage.setItem("talynd_mail", adres); } catch (err) { /* geen opslag: dan vult iemand het op de contactpagina zelf in */ }
+      location.href = form.getAttribute("action");
+    });
+  });
+})();

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap"></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=5fce2696">
+  <link rel="stylesheet" href="css/styles.css?v=2495a428">
   <style>
     /* ============================================================
        CONTACT — Talynd (cambio careers: white hero + one photo)
@@ -76,6 +76,7 @@
 
     /* right — form card */
     .cform-card { background: var(--gray-0); border: 1px solid var(--gray-2); border-radius: var(--radius-section); padding: clamp(28px, 3vw, 44px); }
+    #kennismaken { scroll-margin-top: 96px; }
     .cform-card__head { margin-bottom: 26px; }
     .cform-card__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.12; letter-spacing: -0.015em; color: var(--black); margin-bottom: 8px; }
     .cform-card__sub { font-size: 14.5px; line-height: 1.55; color: var(--gray-5); }
@@ -194,8 +195,8 @@
       <div class="contact-grid">
 
         <!-- FORM -->
-        <div class="cform-card fade-in-up" data-delay="1">
-          <form class="cform" id="contactForm" novalidate>
+        <div class="cform-card fade-in-up" id="kennismaken" data-delay="1">
+          <form class="cform" id="contactForm" method="POST" action="https://formspree.io/f/mbdedboa" novalidate>
             <div class="cform-card__head">
               <h2 class="cform-card__title">Gratis kennismaking</h2>
               <p class="cform-card__sub">Vertel kort waar je tegenaan loopt. Dan weten we waar het gesprek over gaat.</p>
@@ -203,21 +204,21 @@
             <div class="cform__row">
               <div class="cfield">
                 <label for="cf-name">Naam *</label>
-                <input type="text" id="cf-name" name="name" placeholder="Voor- en achternaam" required />
+                <input type="text" id="cf-name" name="name" autocomplete="name" placeholder="Voor- en achternaam" required />
               </div>
               <div class="cfield">
                 <label for="cf-company">Bedrijf</label>
-                <input type="text" id="cf-company" name="company" placeholder="Bedrijfsnaam" />
+                <input type="text" id="cf-company" name="company" autocomplete="organization" placeholder="Bedrijfsnaam" />
               </div>
             </div>
             <div class="cform__row">
               <div class="cfield">
                 <label for="cf-email">E-mail *</label>
-                <input type="email" id="cf-email" name="email" placeholder="naam@bedrijf.nl" required />
+                <input type="email" id="cf-email" name="email" autocomplete="email" placeholder="naam@bedrijf.nl" required />
               </div>
               <div class="cfield">
                 <label for="cf-phone">Telefoon *</label>
-                <input type="tel" id="cf-phone" name="phone" placeholder="06 12 34 56 78" required />
+                <input type="tel" id="cf-phone" name="phone" autocomplete="tel" placeholder="06 12 34 56 78" required />
               </div>
             </div>
             <div class="cfield">
@@ -341,6 +342,9 @@
             <a href="privacybeleid">Privacybeleid</a>
           </nav>
         </div>
+        <nav class="footer__legal-links" aria-label="Meer over ons werk">
+          <a href="app-laten-maken" class="footer__meer">App laten maken</a>
+        </nav>
       </div>
     </div>
     <div class="footer__close">
@@ -348,7 +352,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=2f493e25"></script>
+  <script src="js/main.js?v=5957c073"></script>
   <script>
     /* ---------- Values video: ensure autoplay loop ---------- */
     (function () {
@@ -360,6 +364,17 @@
       v.addEventListener("loadeddata", tryPlay);
       v.addEventListener("canplay", tryPlay);
       document.addEventListener("visibilitychange", function () { if (!document.hidden) tryPlay(); });
+    })();
+
+    /* ---------- Adres uit de mailbalk overnemen (zie js/main.js), daarna meteen wissen ---------- */
+    (function () {
+      var adres = "";
+      try { adres = sessionStorage.getItem("talynd_mail") || ""; sessionStorage.removeItem("talynd_mail"); } catch (e) { return; }
+      if (!adres) return;
+      document.getElementById("cf-email").value = adres;
+      document.getElementById("cf-subject").value = "Gratis kennismaking plannen";
+      /* Pas na het laden: het springen naar #kennismaken haalt de focus anders weer weg */
+      window.addEventListener("load", function () { setTimeout(function () { if (document.activeElement === document.body) document.getElementById("cf-name").focus({ preventScroll: true }); }, 60); });
     })();
 
     /* ---------- Contact form: Formspree ---------- */
