@@ -25,6 +25,7 @@ Niet de juiste partij voor alleen een adviesrapport zonder dat er iets gebouwd w
 - [App laten maken](https://talynd.com/app-laten-maken.md): een app voor klanten of personeel op iOS en Android, drie voorbeelden uit de stores en hoe het bouwen gaat
 - [Maatwerk software en klantportalen](https://talynd.com/maatwerk-software.md): planningssoftware, een klantportaal, een beheerportaal en een rekentool die we bouwden, en hoe we van Excel naar eigen software gaan
 - [AI-automatisering voor bedrijven](https://talynd.com/ai-automatisering.md): aanvragen opvolgen, klantvragen beantwoorden en processen automatiseren, drie voorbeelden bij klanten en hoe we het stap voor stap invoeren
+- [AI agents voor bedrijven](https://talynd.com/ai-agents.md): wat een AI agent is, het verschil met een chatbot en een automatisering, hoe de agent van VIA Vastgoed werkt en wat hij zelf mag
 - [Gratis concurrentie-check](https://talynd.com/concurrentie-check.md): vul je website in en zie hoe je ervoor staat naast je concurrenten: beste verkoopkanaal, advertenties, Google, bezoekers en ChatGPT
 - [Portfolio](https://talynd.com/portfolio.md): vijf cases, Zeker Wonen Fondsen, VIA Vastgoed, YNS Spain, Reformed Collective en CS Cleaning
 - [Over ons](https://talynd.com/over-ons.md): wie we zijn en hoe we werken

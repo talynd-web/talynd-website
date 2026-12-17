@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI agents voor bedrijven in Nederland | Talynd</title>
+  <meta name="description" content="AI agent laten maken voor je bedrijf? Talynd bouwt agents die opzoeken, doorvragen en afspraken klaarzetten in je eigen systemen. Bekijk een echt voorbeeld.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://talynd.com/ai-agents">
+  <link rel="alternate" type="text/markdown" href="/ai-agents.md">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://talynd.com/ai-agents">
+  <meta property="og:title" content="AI agents voor bedrijven in Nederland | Talynd">
+  <meta property="og:description" content="AI agent laten maken voor je bedrijf? Talynd bouwt agents die opzoeken, doorvragen en afspraken klaarzetten in je eigen systemen. Bekijk een echt voorbeeld.">
+  <meta property="og:image" content="https://talynd.com/assets/og-ai-agents.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Talynd">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=1d9f4e2d">
+  <style>
+    /* ============================================================
+       AI AGENTS (17-12): zelfde opbouw als App laten maken
+       ============================================================ */
+    .dpage { background: var(--white); }
+
+    /* ---- HERO: één mint vlak ---- */
+    .dhero-wrap { max-width: var(--container); margin: 0 auto; padding: calc(34px + 14px - 4px) var(--pad-x) 0; }
+    .dhero { position: relative; background: var(--light-forest); border-radius: var(--radius-section); padding: clamp(48px, 5vw, 72px) clamp(28px, 4vw, 56px) 0; text-align: center; overflow: hidden; }
+    .dhero__inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+    .dhero__title { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.02em; color: var(--deep-teal); margin: 0 auto 20px; text-wrap: balance; }
+    .dhero__sub { font-size: 18px; line-height: 1.6; color: var(--gray-6); max-width: 560px; margin: 0 auto; text-wrap: pretty; }
+    .apphero__knop { margin-top: 28px; }
+    .ip__scherm > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+    .apppagina h2 { font-weight: 400; text-wrap: balance; }
+
+    /* ---- STAPPEN ---- */
+    .appstap__raster { display: grid; grid-template-columns: 1fr 1.1fr; grid-template-areas: "kop beeld" "lijst beeld"; grid-template-rows: auto 1fr; column-gap: clamp(40px, 6vw, 88px); align-items: start; }
+    .appstap__kop { grid-area: kop; padding-top: clamp(0px, 4vw, 56px); }
+    .appstap__kop h2 { max-width: 460px; margin-bottom: 34px; }
+    .stappen { grid-area: lijst; list-style: none; }
+    .stap { border-top: 1px solid var(--gray-2); }
+    .stap:last-child { border-bottom: 1px solid var(--gray-2); }
+    .stap__knop { width: 100%; min-height: 64px; padding: 18px 0; border: 0; background: none; text-align: left; cursor: pointer; font-family: var(--font-body); font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--gray-5); transition: color 0.2s ease; }
+    .stap__knop:hover, .stap.is-open .stap__knop { color: var(--black); }
+    .stap__uit { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s 0.32s; }
+    .stap__uit p { overflow: hidden; font-size: 16px; line-height: 1.6; color: var(--gray-6); max-width: 430px; }
+    .stap.is-open .stap__uit { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s; }
+    .stap.is-open .stap__uit p { padding-bottom: 24px; }
+    .appstap__beeld { grid-area: beeld; position: relative; height: 560px; border-radius: var(--radius-section); overflow: hidden; background: var(--pale-teal); }
+
+
+    /* ---- VRAGEN (zelfde ontwerp als Diensten) ---- */
+    .faq { padding: 0 0 var(--section-y); }
+    .faq__head { text-align: center; margin-bottom: clamp(28px, 4vw, 48px); }
+    .faq__wrap { max-width: 860px; margin: 0 auto; }
+    .faq-block { border-bottom: 1px solid var(--gray-2); }
+    .faq-block:first-child { border-top: 1px solid var(--gray-2); }
+    .faq-header { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+    .faq-q { font-family: var(--font-body); font-size: clamp(17px, 1.5vw, 20px); font-weight: 500; line-height: 1.3; color: var(--black); }
+    .faq-icon { position: relative; width: 22px; height: 22px; flex-shrink: 0; }
+    .faq-icon::before, .faq-icon::after { content: ""; position: absolute; top: 50%; left: 50%; background: var(--black); border-radius: 2px; transform: translate(-50%, -50%); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .faq-icon::before { width: 16px; height: 2px; }
+    .faq-icon::after { width: 2px; height: 16px; }
+    .faq-block.open .faq-icon::after { opacity: 0; transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s 0.32s; }
+    .faq-a > div { overflow: hidden; }
+    .faq-block.open .faq-a { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.32s cubic-bezier(0.22,1,0.36,1), visibility 0s; }
+    .faq-a p { font-size: 16px; line-height: 1.7; color: var(--gray-6); max-width: 65ch; padding-bottom: 28px; }
+    .stap__knop:focus-visible, .faq-header:focus-visible { outline: 2px solid var(--dark-teal); outline-offset: 2px; border-radius: 4px; }
+    .apppagina .cta-wrap { padding-top: 0; }
+
+    /* ---- SMALLER ---- */
+    @media (max-width: 900px) {
+      .appstap__raster { grid-template-columns: 1fr; grid-template-areas: "kop" "beeld" "lijst"; grid-template-rows: none; row-gap: 24px; }
+      .appstap__kop { padding-top: 0; }
+      .appstap__kop h2 { margin-bottom: 0; }
+      .appstap__beeld { height: 440px; width: 100%; }
+      .stap:first-child { border-top: 0; }
+    }
+    @media (max-width: 760px) {
+      .dhero-wrap { padding-top: calc(34px + 14px + 18px); }
+      .dhero__title { font-size: clamp(34px, 10vw, 44px); margin-bottom: 16px; }
+      .dhero__sub { font-size: 16px; }
+      .apphero__knop { margin-top: 24px; }
+      .faq-header { padding: 20px 0; }
+      .faq-q { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .stap__uit, .faq-a { transition: none !important; } }
+
+    /* ---- VENSTER: een echt scherm van een laptop, zonder nagemaakte browserbalk ---- */
+    .venster { position: absolute; overflow: hidden; border-radius: 14px; background: var(--white); box-shadow: 0 0 0 1px rgba(4,14,31,0.07), 0 30px 60px -28px rgba(4,14,31,0.42); }
+    .venster img { display: block; width: 100%; height: auto; }
+    .tegelknop { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 15px; border-radius: 30px; background: var(--white); color: var(--black); font-size: 13.5px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; transition: background 0.2s ease, transform 0.15s ease; }
+    .tegelknop::after { content: ""; position: absolute; inset: -5px 0; }
+    .tegelknop svg { width: 15px; height: 15px; transition: transform 0.2s ease; }
+    .tegelknop:active { transform: scale(0.97); }
+    .tegelknop:focus-visible { outline: 2px solid var(--dark-teal); outline-offset: 3px; }
+    @media (hover: hover) { .tegelknop:hover { background: var(--pale-teal); } .tegelknop:hover svg { transform: translateX(2px); } }
+
+    /* ---- HERO: tekst links, rechts het gesprek dat gewoon doorloopt ---- */
+    .dhero.aghero { display: grid; grid-template-columns: 1.12fr 0.88fr; align-items: center; gap: clamp(32px, 5vw, 80px); padding: clamp(40px, 3.6vw, 52px) clamp(28px, 5vw, 76px); text-align: left; }
+    .aghero .dhero__inner { max-width: 580px; margin: 0; }
+    .aghero .dhero__title, .aghero .dhero__sub { margin-left: 0; margin-right: 0; }
+    .aghero .dhero__sub { max-width: 480px; }
+    .aghero .mailstart { margin-left: 0; margin-right: 0; }
+    .gesprek { position: relative; justify-self: end; width: min(100%, 372px); }
+    .gesprek__film { overflow: hidden; border-radius: 18px; aspect-ratio: 430 / 750; background: #faf6ee; box-shadow: 0 0 0 1px rgba(4,14,31,0.07), 0 34px 64px -30px rgba(4,14,31,0.5); }
+    .gesprek__film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .gesprek__knop { position: absolute; right: calc(100% + 12px); bottom: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--white); color: var(--black); cursor: pointer; transition: background 0.2s ease, transform 0.15s ease; }
+    .gesprek__knop:active { transform: scale(0.95); }
+    .gesprek__knop:focus-visible { outline: 2px solid var(--dark-teal); outline-offset: 3px; }
+    .gesprek__knop svg { width: 14px; height: 14px; }
+    .gesprek__knop .start, .gesprek__knop.is-stil .stop { display: none; }
+    .gesprek__knop.is-stil .start { display: block; margin-left: 2px; }
+    @media (hover: hover) { .gesprek__knop:hover { background: var(--pale-teal); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .gesprek { animation: ag-op 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+      @keyframes ag-op { from { transform: translateY(60px); } to { transform: none; } }
+    }
+
+    /* ---- WAT IS EEN AI AGENT ---- */
+    .watis__kop { display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px clamp(40px, 6vw, 88px); align-items: start; margin-bottom: 52px; }
+    .watis__kop p { font-size: 18px; line-height: 1.65; color: var(--gray-6); max-width: 560px; text-wrap: pretty; }
+    .watis__kop p + p { margin-top: 14px; }
+    .verschil caption { padding-bottom: 22px; text-align: left; font-size: 18px; line-height: 1.45; font-weight: 500; color: var(--black); text-wrap: pretty; }
+    .proctabel { width: 100%; border-collapse: collapse; text-align: left; }
+    .proctabel th, .proctabel td { padding: 24px 32px 24px 0; border-bottom: 1px solid var(--gray-2); vertical-align: top; font-size: 16px; line-height: 1.55; color: var(--gray-6); font-weight: 400; text-wrap: pretty; }
+    .proctabel thead th { padding: 0 32px 14px 0; font-size: 15px; font-weight: 500; color: var(--black); }
+    .proctabel tbody th { width: 21%; font-size: 18px; line-height: 1.35; font-weight: 500; color: var(--black); }
+    .proctabel td:nth-child(2) { width: 46%; }
+    .proctabel td:last-child, .proctabel th:last-child { padding-right: 0; }
+
+    /* ---- HOE WERKT HIJ: hetzelfde gesprek op drie momenten ---- */
+    .agstap { padding-top: 0; }
+    .agstap .appstap__kop h2 { margin-bottom: 16px; }
+    .agstap .appstap__kop p { font-size: 17px; line-height: 1.6; color: var(--gray-6); max-width: 440px; text-wrap: pretty; }
+    .agstap .appstap__kop .tegelknop { margin: 22px 0 34px; height: 44px; padding: 0 20px; font-size: 15px; background: var(--pale-teal); }
+    @media (hover: hover) { .agstap .appstap__kop .tegelknop:hover { background: var(--light-forest); } }
+    .agstap .appstap__beeld { height: 700px; background: var(--light-blue); }
+    .agstap .ip--stap { top: 28px; bottom: auto; width: 297px; }
+    .agstap .ip__scherm > img { position: absolute; left: 0; top: 13cqw; height: calc(100% - 13cqw); opacity: 0; transition: opacity 0.3s ease; }
+    .agstap .appstap__beeld[data-stand="0"] .m0, .agstap .appstap__beeld[data-stand="1"] .m1, .agstap .appstap__beeld[data-stand="2"] .m2 { opacity: 1; }
+
+    /* ---- VOORBEELDEN ---- */
+    .agvoor { padding-top: 0; }
+    .agvoor h2 { max-width: 620px; margin-bottom: 40px; }
+    .voorbeelden { display: grid; grid-template-columns: 1fr 1fr; gap: 44px clamp(40px, 6vw, 88px); }
+    .voorbeeld h3 { margin-bottom: 10px; font-family: var(--font-display); font-weight: 400; font-size: clamp(23px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.01em; color: var(--black); }
+    .voorbeeld p { font-size: 17px; line-height: 1.6; color: var(--gray-6); max-width: 500px; text-wrap: pretty; }
+
+    /* ---- GRENZEN ---- */
+    .grens { padding-top: 0; }
+    .grens__raster { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+    .grens__beeld { position: relative; height: 640px; border-radius: var(--radius-section); overflow: hidden; background: var(--orange); }
+    .grens__beeld .venster { left: 50%; top: 50%; width: min(76%, 340px); translate: -50% -50%; border-radius: 18px; }
+    .grens__tekst h2 { margin-bottom: 30px; }
+    .grens__tekst dt { font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--black); }
+    .grens__tekst dd { margin: 6px 0 0; font-size: 16px; line-height: 1.6; color: var(--gray-6); max-width: 440px; text-wrap: pretty; }
+    .grens__tekst dl > div + div { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--gray-2); }
+
+    @media (max-width: 1000px) {
+      .dhero.aghero { gap: 36px; }
+      .gesprek { width: min(100%, 340px); }
+      .aghero .mailstart { max-width: 420px; }
+    }
+    /* smalle tablet: knop onder het veld, anders past een e-mailadres er niet in */
+    @media (min-width: 761px) and (max-width: 940px) {
+      .aghero .mailstart__balk { flex-direction: column; align-items: stretch; gap: 10px; padding: 0; border: 0; background: none; border-radius: 0; box-shadow: none; }
+      .aghero .mailstart__veld { padding: 8px 20px 9px; border-radius: 30px; background: var(--white); border: 1px solid transparent; }
+      .aghero .mailstart__veld:focus-within { border-color: var(--dark-teal); box-shadow: 0 0 0 3px rgba(0,132,125,0.14); }
+      .aghero .mailstart.is-fout .mailstart__veld { border-color: #c0392b; box-shadow: none; }
+      .aghero .mailstart .btn { justify-content: center; }
+    }
+    @media (max-width: 900px) {
+      .watis__kop { grid-template-columns: 1fr; margin-bottom: 40px; }
+      .agstap .appstap__kop .tegelknop { margin-bottom: 0; }
+      .grens__raster { grid-template-columns: 1fr; gap: 32px; }
+      .grens__beeld { height: 640px; }
+    }
+    @media (max-width: 760px) {
+      .dhero.aghero { grid-template-columns: 1fr; gap: 34px; padding: 40px 22px 72px; }
+      .aghero .dhero__inner { max-width: none; }
+      .gesprek { justify-self: center; width: min(100%, 320px); }
+      .gesprek__knop { right: auto; left: 50%; bottom: -8px; translate: -50% 100%; }
+      .watis__kop { margin-bottom: 32px; gap: 16px; }
+      .watis__kop p { font-size: 16px; }
+      .verschil caption { display: block; padding-bottom: 16px; }
+      .proctabel, .proctabel tbody, .proctabel tr, .proctabel th, .proctabel td { display: block; width: auto; }
+      .proctabel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .proctabel tr { padding: 20px 0; border-bottom: 1px solid var(--gray-2); }
+      .proctabel tbody tr:first-child { border-top: 1px solid var(--gray-2); }
+      .proctabel tbody th, .proctabel tbody td, .proctabel td:nth-child(2) { width: auto; padding: 0; border: 0; }
+      .proctabel tbody th { margin-bottom: 8px; }
+      .proctabel td + td { margin-top: 8px; }
+      .proctabel td::before { content: attr(data-kop) " "; color: var(--black); font-weight: 500; }
+      .agstap .appstap__beeld { height: 660px; }
+      .agstap .ip--stap { width: 284px; top: 22px; }
+      .agvoor h2 { margin-bottom: 28px; }
+      .voorbeelden { grid-template-columns: 1fr; gap: 28px; }
+      .voorbeeld p { font-size: 16px; }
+      .grens__beeld { height: 530px; }
+      .grens__beeld .venster { width: 288px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .agstap .ip__scherm > img { transition: none; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "AI agents voor bedrijven",
+    "serviceType": "AI agent laten maken",
+    "description": "AI agent laten maken voor je bedrijf? Talynd bouwt agents die opzoeken, doorvragen en afspraken klaarzetten in je eigen systemen. Bekijk een echt voorbeeld.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Talynd",
+      "url": "https://talynd.com",
+      "logo": "https://talynd.com/icon-512.png"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Netherlands"
+    },
+    "url": "https://talynd.com/ai-agents"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://talynd.com"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Diensten",
+        "item": "https://talynd.com/diensten"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI agents",
+        "item": "https://talynd.com/ai-agents"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Wat kost een AI agent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dat hangt af van in hoeveel systemen hij moet werken en wat hij zelf mag doen. Na het eerste gesprek krijg je een vaste prijs voor de bouw. Als hij draait betaal je ook voor het gebruik, dus een agent die veel gesprekken voert kost meer per maand."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kan ik zelf een AI agent maken?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Voor een klusje van jezelf kom je met een kant-en-klaar programma een heel eind. Het wordt lastiger als klanten met de agent praten of als hij in je CRM mag schrijven. Dan moet je ook regelen wat hij niet mag en wie het overneemt als hij vastloopt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wat is het verschil tussen een AI assistent en een AI agent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Een AI assistent helpt jou terwijl jij aan het werk bent, bijvoorbeeld met een tekst of een samenvatting. Een AI agent voert de taak zelf uit. Hij komt pas bij je terug als het klaar is of als hij iets niet weet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Wat is agentic AI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Agentic AI is de verzamelnaam voor AI die zelf stappen zet om een doel te halen. Een AI agent is daar één voorbeeld van. Hij heeft een eigen taak en eigen rechten."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Werkt een AI agent ook via WhatsApp?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja, via een zakelijk WhatsApp-nummer. Je klant stuurt een gewoon bericht en een collega kan het gesprek overnemen. Voor een deel van de berichten rekent WhatsApp zelf kosten."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Moet ik vertellen dat klanten met AI praten?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Sinds 2 augustus 2026 moeten mensen volgens de Europese AI-wet weten dat ze met AI praten, behalve als dat al duidelijk is. In de chat van VIA Vastgoed staat het bovenaan."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is een AI agent veilig?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hij kan alleen bij de gegevens die wij voor hem openzetten. Wij geven hem niet meer dan zijn taak nodig heeft. We leggen vast welke stappen hij zet. Zo kun je achteraf zien waar een antwoord vandaan kwam."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hoe lang duurt het om een AI agent te laten bouwen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Een eerste versie voor één taak kan binnen een paar weken draaien. Daarna stelt je team er eerst zelf vragen aan. Klanten komen er pas bij als jullie de antwoorden goed vinden."
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="dpage apppagina">
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar navbar--boxed" id="navbar">
+    <div class="navbar__inner">
+      <a href="/" class="navbar__logo"><img src="assets/logos/talynd-white.webp" alt="Talynd" width="120" height="33" /></a>
+      <div class="navbar__nav">
+        <a href="diensten">Diensten</a>
+        <a href="concurrentie-check">Concurrentie-check</a>
+        <a href="portfolio">Portfolio</a>
+        <a href="over-ons">Over ons</a>
+        <a href="contact">Contact</a>
+      </div>
+      <div class="navbar__spacer"></div>
+      <a href="contact" class="navbar__cta-btn">Gratis kennismaking</a>
+      <button class="navbar__toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMobile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="navbar__mobile" id="navMobile">
+        <a href="diensten">Diensten</a>
+        <a href="concurrentie-check">Concurrentie-check</a>
+        <a href="portfolio">Portfolio</a>
+        <a href="over-ons">Over ons</a>
+        <a href="contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <div class="dhero-wrap">
+    <header class="dhero aghero">
+      <div class="dhero__inner">
+        <h1 class="dhero__title fade-in-up">AI agents voor bedrijven</h1>
+        <p class="dhero__sub fade-in-up" data-delay="1">Een AI agent zoekt iets op, vraagt door en regelt de volgende stap. Wij bouwen hem in de systemen die je al gebruikt.</p>
+        <form class="mailstart apphero__knop fade-in-up" data-delay="2" action="contact#kennismaken" data-mailstart novalidate>
+          <div class="mailstart__balk">
+            <div class="mailstart__veld">
+              <label for="ag-hero">E-mailadres</label>
+              <input type="email" id="ag-hero" autocomplete="email" inputmode="email" placeholder="naam@bedrijf.nl" required />
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">Gratis kennismaking</button>
+          </div>
+          <p class="mailstart__fout" id="ag-hero-fout" role="alert"></p>
+        </form>
+      </div>
+      <div class="gesprek">
+        <div class="gesprek__film" role="img" aria-label="Een klant vraagt de AI agent van VIA Vastgoed om een woning bij Estepona. De agent laat twee projecten zien, vraagt door en toont vrije momenten voor een gesprek.">
+          <video autoplay muted loop playsinline preload="auto" poster="assets/agents/via-agent-gesprek.webp" width="860" height="1500" aria-hidden="true"><source src="assets/agents/via-agent-gesprek.mp4" type="video/mp4" /></video>
+        </div>
+        <button class="gesprek__knop" type="button" aria-label="Zet het gesprek stil"><svg class="stop" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h2.8v11H3zM8.2 1.5H11v11H8.2z" fill="currentColor"/></svg><svg class="start" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1.4v11.2L12 7z" fill="currentColor"/></svg></button>
+      </div>
+    </header>
+  </div>
+
+  <!-- ============ WAT IS EEN AI AGENT ============ -->
+  <section class="section watis">
+    <div class="container">
+      <div class="watis__kop fade-in-up">
+        <h2>Wat is een AI agent?</h2>
+        <div>
+          <p>Een AI agent is software die een taak krijgt en zelf bepaalt welke stappen daarvoor nodig zijn. Hij kan iets opzoeken in je systemen, een vraag terugstellen en daarna iets vastleggen.</p>
+        </div>
+      </div>
+      <table class="proctabel verschil fade-in-up">
+        <caption>Stel dat een klant zijn afspraak een week wil verzetten</caption>
+        <thead><tr><th scope="col">Wie antwoordt</th><th scope="col">Wat er gebeurt</th><th scope="col">Waar het bij past</th></tr></thead>
+        <tbody><tr><th scope="row">Chatbot</th><td data-kop="Reactie:">Geeft het antwoord dat vooraf is geschreven. Je klant moet daarna nog steeds bellen.</td><td data-kop="Past bij:">Vragen die altijd hetzelfde antwoord hebben</td></tr><tr><th scope="row">Automatisering</th><td data-kop="Reactie:">Zet de vraag door naar je planning. Iemand van je team verzet de afspraak.</td><td data-kop="Past bij:">Werk dat altijd dezelfde stappen volgt</td></tr><tr><th scope="row">AI agent</th><td data-kop="Reactie:">Zoekt de afspraak op, kijkt wat er vrij is en stelt een nieuw moment voor.</td><td data-kop="Past bij:">Vragen die elke keer net anders zijn</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ HOE WERKT HIJ ============ -->
+  <section class="section appstap agstap">
+    <div class="container appstap__raster">
+      <div class="appstap__kop fade-in-up">
+        <h2>Hoe werkt een AI agent?</h2>
+        <p>Dit is de agent die we voor VIA Vastgoed bouwden. Hij helpt mensen die een woning in Spanje zoeken.</p>
+        <a class="tegelknop" href="https://viavastgoed.com" target="_blank" rel="noopener" aria-label="Stel hem een vraag op de site van VIA Vastgoed">Stel hem een vraag<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <ol class="stappen fade-in-up"><li class="stap is-open"><h3><button type="button" class="stap__knop" aria-expanded="true" aria-controls="stap-0" data-stap="0">Hij zoekt het op</button></h3><div class="stap__uit" id="stap-0"><p>Je klant typt gewoon wat hij zoekt. De agent haalt de projecten uit de database en noemt alleen wat daar echt in staat.</p></div></li><li class="stap"><h3><button type="button" class="stap__knop" aria-expanded="false" aria-controls="stap-1" data-stap="1">Hij vraagt door</button></h3><div class="stap__uit" id="stap-1"><p>Hij onthoudt wat iemand eerder vertelde. Zo komt hij op iets uit wat past, zonder dat je klant filters hoeft in te vullen.</p></div></li><li class="stap"><h3><button type="button" class="stap__knop" aria-expanded="false" aria-controls="stap-2" data-stap="2">Hij zet de afspraak klaar</button></h3><div class="stap__uit" id="stap-2"><p>Hij laat zien wanneer de adviseurs vrij zijn en legt het gekozen moment vast. Het team krijgt de afspraak in het CRM en bevestigt hem.</p></div></li></ol>
+      <div class="appstap__beeld fade-in-up" data-stand="0" aria-hidden="true">
+        <div class="ip ip--stap"><div class="ip__rand"><div class="ip__scherm" style="background:#505154"><div class="ip__status ip__status--licht"><span>9:41</span><span class="ip__iconen"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.8"/><rect x="10" y="3" width="3" height="9" rx="0.8"/><rect x="15" y="0" width="3" height="12" rx="0.8"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .6 10.4 10.4 0 0 0 .8 3.5L2 4.8a8.6 8.6 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4.2c-1.8 0-3.4.7-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zm0 3.6c-.4 0-.8.2-1.1.5L8 11.4l1.1-1.3a1.6 1.6 0 0 0-1.1-.5z"/></svg><span class="ip__batterij"><i></i></span></span></div><span class="ip__eiland"></span><img class="m0" src="assets/agents/via-agent-zoekt.webp" alt="" width="786" height="1576" loading="lazy" decoding="async" /><img class="m1" src="assets/agents/via-agent-vraagt-door.webp" alt="" width="786" height="1576" loading="lazy" decoding="async" /><img class="m2" src="assets/agents/via-agent-afspraak.webp" alt="" width="786" height="1576" loading="lazy" decoding="async" /></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VOORBEELDEN ============ -->
+  <section class="section agvoor">
+    <div class="container">
+      <h2 class="fade-in-up">Wat kan een AI agent doen in jouw bedrijf?</h2>
+      <div class="voorbeelden fade-in-up"><div class="voorbeeld"><h3>Installatiebedrijf</h3><p>Leest een storingsmelding, zoekt het onderhoudscontract erbij en stelt een monteur voor die in de buurt is.</p></div><div class="voorbeeld"><h3>Webwinkel</h3><p>Zoekt de bestelling op, ziet waar het pakket is en zet een retour klaar als die binnen je voorwaarden valt.</p></div><div class="voorbeeld"><h3>Administratiekantoor</h3><p>Ziet welke stukken een klant nog mist en vraagt ernaar tot alles binnen is.</p></div><div class="voorbeeld"><h3>Bij Talynd zelf</h3><p>Onze agents lezen twee keer per week het vaknieuws. Dinsdag en donderdag om zeven uur ligt er een briefing klaar.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ============ GRENZEN ============ -->
+  <section class="section grens">
+    <div class="container grens__raster">
+      <div class="grens__beeld fade-in-up" role="img" aria-label="Een klant vraagt hoeveel hij kan lenen. De agent geeft daar geen advies over en verwijst naar een adviseur.">
+        <div class="venster "><img src="assets/agents/via-agent-grens.webp" alt="" width="860" height="1408" loading="lazy" decoding="async" /></div>
+      </div>
+      <div class="grens__tekst fade-in-up">
+        <h2>Jij bepaalt wat de agent zelf mag</h2>
+        <dl>
+          <div><dt>Dit doet hij zelf</dt><dd>Vragen beantwoorden, gegevens opzoeken en een afspraak klaarzetten.</dd></div>
+          <div><dt>Dit legt hij eerst voor</dt><dd>Een offerte, een uitzondering op je voorwaarden en alles wat geld kost.</dd></div>
+          <div><dt>Dit blijft bij je team</dt><dd>Klachten en persoonlijk advies. Bij VIA Vastgoed gaat een vraag over lenen altijd naar een adviseur.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq">
+    <div class="container">
+      <div class="faq__head fade-in-up"><h2>Vragen over AI agents</h2></div>
+      <div class="faq__wrap fade-in-up">
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-0"><span class="faq-q">Wat kost een AI agent?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-0"><div><p>Dat hangt af van in hoeveel systemen hij moet werken en wat hij zelf mag doen. Na het eerste gesprek krijg je een vaste prijs voor de bouw. Als hij draait betaal je ook voor het gebruik, dus een agent die veel gesprekken voert kost meer per maand.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-1"><span class="faq-q">Kan ik zelf een AI agent maken?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-1"><div><p>Ja. Voor een klusje van jezelf kom je met een kant-en-klaar programma een heel eind. Het wordt lastiger als klanten met de agent praten of als hij in je CRM mag schrijven. Dan moet je ook regelen wat hij niet mag en wie het overneemt als hij vastloopt.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-2"><span class="faq-q">Wat is het verschil tussen een AI assistent en een AI agent?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-2"><div><p>Een AI assistent helpt jou terwijl jij aan het werk bent, bijvoorbeeld met een tekst of een samenvatting. Een AI agent voert de taak zelf uit. Hij komt pas bij je terug als het klaar is of als hij iets niet weet.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-3"><span class="faq-q">Wat is agentic AI?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-3"><div><p>Agentic AI is de verzamelnaam voor AI die zelf stappen zet om een doel te halen. Een AI agent is daar één voorbeeld van. Hij heeft een eigen taak en eigen rechten.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-4"><span class="faq-q">Werkt een AI agent ook via WhatsApp?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-4"><div><p>Ja, via een zakelijk WhatsApp-nummer. Je klant stuurt een gewoon bericht en een collega kan het gesprek overnemen. Voor een deel van de berichten rekent WhatsApp zelf kosten.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-5"><span class="faq-q">Moet ik vertellen dat klanten met AI praten?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-5"><div><p>Ja. Sinds 2 augustus 2026 moeten mensen volgens de Europese AI-wet weten dat ze met AI praten, behalve als dat al duidelijk is. In de chat van VIA Vastgoed staat het bovenaan.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-6"><span class="faq-q">Is een AI agent veilig?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-6"><div><p>Hij kan alleen bij de gegevens die wij voor hem openzetten. Wij geven hem niet meer dan zijn taak nodig heeft. We leggen vast welke stappen hij zet. Zo kun je achteraf zien waar een antwoord vandaan kwam.</p></div></div>
+        </div>
+        <div class="faq-block">
+          <h3><button class="faq-header" type="button" aria-expanded="false" aria-controls="faq-7"><span class="faq-q">Hoe lang duurt het om een AI agent te laten bouwen?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-7"><div><p>Een eerste versie voor één taak kan binnen een paar weken draaien. Daarna stelt je team er eerst zelf vragen aan. Klanten komen er pas bij als jullie de antwoorden goed vinden.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA (dark teal) ============ -->
+  <div class="cta-wrap">
+    <div class="container">
+      <div class="cta fade-in-up">
+        <div class="wm wm--cta wm--cta-sub" aria-hidden="true">
+  <!-- include:mark -->
+<svg class="wm__svg" viewBox="100 100 312 312" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path class="wm__v1" d="M256 256 L256 102 A154 154 0 0 1 410 256 Z"/><path class="wm__v2" d="M256 256 L256 410 A154 154 0 0 1 102 256 Z"/><rect class="wm__v3" x="154" y="154" width="102" height="102"/><rect class="wm__v4" x="256" y="256" width="102" height="102"/><rect class="wm__v5" x="256" y="154" width="102" height="102"/><rect class="wm__v6" x="154" y="256" width="102" height="102"/><path class="wm__omtrek" d="M154 154 L256 154 L256 102 A154 154 0 0 1 410 256 L358 256 L358 358 L256 358 L256 410 A154 154 0 0 1 102 256 L154 256 Z"/><path class="wm__binnen" d="M256 154 L256 358 M154 256 L358 256 M154 154 L358 154 M358 256 L358 358 M154 256 L154 358 M154 358 L256 358"/></svg>
+  <!-- /include:mark -->
+        </div>
+        <div class="cta__inner">
+          <h2>Een AI agent laten maken?</h2>
+          <p>Vertel welke vraag of taak steeds terugkomt. In een gratis gesprek kijken we of een agent daar het beste bij past.</p>
+          <form class="mailstart mailstart--donker" action="contact#kennismaken" data-mailstart novalidate>
+          <div class="mailstart__balk">
+            <div class="mailstart__veld">
+              <label for="ag-slot">E-mailadres</label>
+              <input type="email" id="ag-slot" autocomplete="email" inputmode="email" placeholder="naam@bedrijf.nl" required />
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">Gratis kennismaking</button>
+          </div>
+          <p class="mailstart__fout" id="ag-slot-fout" role="alert"></p>
+        </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wm wm--footer" aria-hidden="true">
+  <!-- include:mark -->
+<svg class="wm__svg" viewBox="100 100 312 312" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path class="wm__v1" d="M256 256 L256 102 A154 154 0 0 1 410 256 Z"/><path class="wm__v2" d="M256 256 L256 410 A154 154 0 0 1 102 256 Z"/><rect class="wm__v3" x="154" y="154" width="102" height="102"/><rect class="wm__v4" x="256" y="256" width="102" height="102"/><rect class="wm__v5" x="256" y="154" width="102" height="102"/><rect class="wm__v6" x="154" y="256" width="102" height="102"/><path class="wm__omtrek" d="M154 154 L256 154 L256 102 A154 154 0 0 1 410 256 L358 256 L358 358 L256 358 L256 410 A154 154 0 0 1 102 256 L154 256 Z"/><path class="wm__binnen" d="M256 154 L256 358 M154 256 L358 256 M154 154 L358 154 M358 256 L358 358 M154 256 L154 358 M154 358 L256 358"/></svg>
+  <!-- /include:mark -->
+    </div>
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <p class="footer__tagline">Wij bouwen het. Jij houdt het.</p>
+          <p class="footer__tagline footer__tagline--sub">Twee mensen uit Amsterdam die het herhaalwerk in je bedrijf overnemen.</p>
+          <p class="footer__slot">Tot uw dienst.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Portfolio</h4>
+          <a href="portfolio#zeker-wonen">Zeker Wonen Fondsen</a>
+          <a href="portfolio#via-vastgoed">VIA Vastgoed</a>
+          <a href="portfolio#yns">YNS Spain</a>
+          <a href="portfolio#reformed-collective">Reformed Collective</a>
+          <a href="portfolio#cs-cleaning">CS Cleaning Service</a>
+          <a href="portfolio">Alle cases</a>
+        </div>
+        <div class="footer__col">
+          <h4>Bedrijf</h4>
+          <a href="diensten">Diensten</a>
+          <a href="over-ons">Over ons</a>
+          <a href="concurrentie-check">Concurrentie-check</a>
+          <a href="contact">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <a href="mailto:info@talynd.com">info@talynd.com</a>
+          <a href="tel:+31850043927">+31 85 004 3927</a>
+          <a href="https://www.instagram.com/talynd.ai/" target="_blank" rel="noopener" class="footer__soc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <a href="https://www.linkedin.com/company/talynd/" target="_blank" rel="noopener" class="footer__soc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__legal-wrap">
+          <p class="footer__legal">© 2026 Talynd · KVK 99836882 · H.J.E. Wenckebachweg 6, 1096 AN Amsterdam</p>
+          <nav class="footer__legal-links">
+            <a href="beveiliging">Beveiliging</a>
+            <a href="voorwaarden">Voorwaarden</a>
+            <a href="privacybeleid">Privacybeleid</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="footer__close">
+      <div class="footer__wm" aria-hidden="true"><span>Talynd</span></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=5957c073"></script>
+  <script>
+    /* ---------- Vragen: één tegelijk open ---------- */
+    document.querySelectorAll(".faq-header").forEach(function (knop) {
+      knop.addEventListener("click", function () {
+        var open = knop.getAttribute("aria-expanded") === "true";
+        document.querySelectorAll('.faq-header[aria-expanded="true"]').forEach(function (k) { k.setAttribute("aria-expanded", "false"); k.closest(".faq-block").classList.remove("open"); });
+        if (!open) { knop.setAttribute("aria-expanded", "true"); knop.closest(".faq-block").classList.add("open"); }
+      });
+    });
+    /* ---------- Stappen: hetzelfde gesprek op drie momenten ---------- */
+    (function () {
+      var beeld = document.querySelector(".appstap__beeld"), knoppen = document.querySelectorAll(".stap__knop");
+      knoppen.forEach(function (knop) {
+        knop.addEventListener("click", function () {
+          knoppen.forEach(function (k) { var aan = k === knop; k.setAttribute("aria-expanded", String(aan)); k.closest(".stap").classList.toggle("is-open", aan); });
+          beeld.dataset.stand = knop.dataset.stap;
+        });
+      });
+    })();
+    /* ---------- Gesprek: loopt door zolang het in beeld is, knop zet het stil ---------- */
+    (function () {
+      var film = document.querySelector(".gesprek video"), knop = document.querySelector(".gesprek__knop");
+      var stil = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function toon() { knop.classList.toggle("is-stil", stil); knop.setAttribute("aria-label", stil ? "Speel het gesprek af" : "Zet het gesprek stil"); }
+      function speel() { var p = film.play(); if (p) p.catch(function (fout) { if (fout.name === "NotAllowedError") { stil = true; toon(); } }); }
+      /* main.js start elke autoplay-film zelf; staat hij stil, dan blijft hij stil */
+      film.addEventListener("play", function () { if (stil) film.pause(); });
+      if (stil) film.pause();
+      toon();
+      knop.addEventListener("click", function () { stil = !stil; toon(); if (stil) film.pause(); else speel(); });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { if (!e[0].isIntersecting) film.pause(); else if (!stil) speel(); }, { threshold: 0.15 }).observe(film);
+    })();
+  </script>
+</body>
+</html>
