@@ -23,6 +23,7 @@ Niet de juiste partij voor alleen een adviesrapport zonder dat er iets gebouwd w
 - [Home](https://talynd.com/index.md): wat Talynd doet, in het kort
 - [Diensten](https://talynd.com/diensten.md): wat we bouwen en hoe een traject loopt
 - [App laten maken](https://talynd.com/app-laten-maken.md): een app voor klanten of personeel op iOS en Android, drie voorbeelden uit de stores en hoe het bouwen gaat
+- [Maatwerk software en klantportalen](https://talynd.com/maatwerk-software.md): planningssoftware, een klantportaal, een beheerportaal en een rekentool die we bouwden, en hoe we van Excel naar eigen software gaan
 - [Gratis concurrentie-check](https://talynd.com/concurrentie-check.md): vul je website in en zie hoe je ervoor staat naast je concurrenten: beste verkoopkanaal, advertenties, Google, bezoekers en ChatGPT
 - [Portfolio](https://talynd.com/portfolio.md): vijf cases, Zeker Wonen Fondsen, VIA Vastgoed, YNS Spain, Reformed Collective en CS Cleaning
 - [Over ons](https://talynd.com/over-ons.md): wie we zijn en hoe we werken

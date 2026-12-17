@@ -393,7 +393,6 @@ h3 { font-family: var(--font-body); font-weight: 600; }
 .footer__legal-links { display: inline-flex; align-items: center; gap: 20px; }
 .footer__legal-links a { font-size: 12px; color: var(--gray-4); text-decoration: none; transition: color 0.2s ease; }
 .footer__legal-links a:hover { color: var(--black); }
-.footer__meer { padding: 4px 0; }
 .footer__social { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--gray-5); transition: color 0.2s ease; }
 .footer__social:hover { color: var(--dark-teal); }
 .footer__social svg { width: 16px; height: 16px; }
